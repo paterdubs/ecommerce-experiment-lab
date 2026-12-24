@@ -1,0 +1,3 @@
+code,description,value,runs,mc_error
+L-own_label_sampled,"Chẩn đoán λ đúng: label_sampled, bộ sinh viết riêng",0.67,200,0.0332
+L-own_label_sampled-cons,"Số lượt trả consistent_with_random_assignment: label_sampled, bộ sinh viết riêng",66,200,

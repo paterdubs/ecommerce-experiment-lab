@@ -1,0 +1,3 @@
+source,url,item,value,what_was_tested
+"Diemert et al., arXiv 2111.10106",https://ar5iv.labs.arxiv.org/html/2111.10106,p-value of the classifier two-sample test (table 3 gives 0.13667),0.137,whether a classifier can predict treatment from the 12 features
+"Singh, arXiv 2604.06123v1",https://arxiv.org/html/2604.06123,propensity AUC,0.509,logistic regression predicting treatment from the 12 features

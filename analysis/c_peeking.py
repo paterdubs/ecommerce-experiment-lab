@@ -67,7 +67,7 @@ def design_rows() -> list[dict]:
 
 def control_counts() -> tuple[int, dict[str, int]]:
     """People and outcomes of the control group of segment A."""
-    moments = build.read_moments(config.INTERIM_DIR / build.MOMENTS_TABLE)
+    moments = build.read_moments(config.work_dir() / build.MOMENTS_TABLE)
     # Nobody in a control group saw an ad, so this one cell is the whole group.
     if ("A", 0, 1) in moments:
         raise ValueError("control group of segment A has exposed people")
@@ -85,7 +85,7 @@ def main() -> None:
     write_csv("c_aa_by_look.csv", by_look)
     write_csv("c_design.csv", design_rows())
 
-    frame = pq.read_table(config.INTERIM_DIR / build.ASOS_TABLE).to_pandas()
+    frame = pq.read_table(config.work_dir() / build.ASOS_TABLE).to_pandas()
     pairs, looks = c_asos.analyse(frame)
     write_csv("c_asos_pairs.csv", pairs.to_dict("records"))
     write_csv("c_asos_summary.csv", c_asos.summarise(pairs))

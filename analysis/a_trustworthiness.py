@@ -71,7 +71,7 @@ def group(data: Scan, segment: str, **wanted: int) -> Moments:
 
 def check_against_build(data: Scan) -> None:
     """The scan must give the same counts and sums as the table made by `explab build`."""
-    stored = build.read_moments(config.INTERIM_DIR / build.MOMENTS_TABLE)
+    stored = build.read_moments(config.work_dir() / build.MOMENTS_TABLE)
     for (segment, treatment, exposure), expected in stored.items():
         found = group(data, segment, treatment=treatment, exposure=exposure)
         expected = expected.select(build.FEATURES)
@@ -377,7 +377,7 @@ def limit_rows() -> list[dict]:
 
 def main() -> None:
     pa.set_cpu_count(3)
-    data = scan(config.INTERIM_DIR / build.CRITEO_TABLE)
+    data = scan(config.work_dir() / build.CRITEO_TABLE)
     check_against_build(data)
     names = (*SEGMENTS, ALL)
     rng = np.random.default_rng(SEED)

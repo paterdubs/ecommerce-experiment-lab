@@ -412,7 +412,7 @@ def pooling_rows(effects: list[dict]) -> list[dict]:
 
 
 def main() -> None:
-    cells = build.read_moments(config.INTERIM_DIR / build.MOMENTS_TABLE)
+    cells = build.read_moments(config.work_dir() / build.MOMENTS_TABLE)
     names = (*SEGMENTS, ALL)
     effects = [effect_row(cells, s, y) for y in build.OUTCOMES for s in names]
     write_csv("b_rates.csv", [row for s in names for row in rate_rows(cells, s)])

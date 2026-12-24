@@ -1,0 +1,1648 @@
+{
+  "tables": [
+    {
+      "name": "b_effects",
+      "source": "criteo",
+      "rows": 18,
+      "file": "b_effects.csv",
+      "bytes": 10611,
+      "sha256": "fbe2252292a04f7b00cb50076a62553c1c52eb878f4bff271e0e1a744f2f0dfc",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "n_treatment",
+          "type": "int"
+        },
+        {
+          "name": "n_control",
+          "type": "int"
+        },
+        {
+          "name": "n_exposed",
+          "type": "int"
+        },
+        {
+          "name": "exposed_share_of_treatment",
+          "type": "float"
+        },
+        {
+          "name": "control_rate",
+          "type": "float"
+        },
+        {
+          "name": "treatment_rate",
+          "type": "float"
+        },
+        {
+          "name": "diff_t_minus_c",
+          "type": "float"
+        },
+        {
+          "name": "diff_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "diff_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "diff_over_exposed_share",
+          "type": "float"
+        },
+        {
+          "name": "diff_over_exposed_share_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "diff_over_exposed_share_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "naive",
+          "type": "float"
+        },
+        {
+          "name": "naive_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace",
+          "type": "float"
+        },
+        {
+          "name": "exposed_rate",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad",
+          "type": "float"
+        },
+        {
+          "name": "would_see_over_control",
+          "type": "float"
+        },
+        {
+          "name": "warnings",
+          "type": "str"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "itt_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "itt_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "b_rates",
+      "source": "criteo",
+      "rows": 90,
+      "file": "b_rates.csv",
+      "bytes": 20809,
+      "sha256": "38886bb0c8162f4d6fb96c8ee7318d3458b0bdc9383b987cce0f592919b707b1",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "group",
+          "type": "str"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        },
+        {
+          "name": "events",
+          "type": "int"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        },
+        {
+          "name": "rate_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "rate_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        }
+      ]
+    },
+    {
+      "name": "b_sensitivity_control",
+      "source": "criteo",
+      "rows": 8,
+      "file": "b_sensitivity_control.csv",
+      "bytes": 4556,
+      "sha256": "0d03e152115601ed20a5175eef87fb52663813e71909df67418f882bf6b2bf12",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "scenario",
+          "type": "str"
+        },
+        {
+          "name": "lambda",
+          "type": "float"
+        },
+        {
+          "name": "itt",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift",
+          "type": "float"
+        },
+        {
+          "name": "cace",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad",
+          "type": "float"
+        },
+        {
+          "name": "naive",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace",
+          "type": "float"
+        },
+        {
+          "name": "lambda_at_zero_effect",
+          "type": "float"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "itt_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "itt_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "b_sensitivity_sampling",
+      "source": "criteo",
+      "rows": 8,
+      "file": "b_sensitivity_sampling.csv",
+      "bytes": 4860,
+      "sha256": "517e54b1a6aaf75cf37d9e2d09777c394a967952f02aeea4e6a30dfce5e1176e",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "weight_visit0",
+          "type": "float"
+        },
+        {
+          "name": "lambda",
+          "type": "float"
+        },
+        {
+          "name": "exposed_share_of_treatment",
+          "type": "float"
+        },
+        {
+          "name": "control_rate",
+          "type": "float"
+        },
+        {
+          "name": "treatment_rate",
+          "type": "float"
+        },
+        {
+          "name": "itt",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift",
+          "type": "float"
+        },
+        {
+          "name": "cace",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad",
+          "type": "float"
+        },
+        {
+          "name": "naive",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace",
+          "type": "float"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "itt_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "itt_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "b_adjustment",
+      "source": "criteo",
+      "rows": 12,
+      "file": "b_adjustment.csv",
+      "bytes": 5700,
+      "sha256": "868ec183578836741e11640a61a6682541aed13f719514f51ab82c3f3ddd4992",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "method",
+          "type": "str"
+        },
+        {
+          "name": "n_treatment",
+          "type": "int"
+        },
+        {
+          "name": "n_control",
+          "type": "int"
+        },
+        {
+          "name": "estimate",
+          "type": "float"
+        },
+        {
+          "name": "change_vs_unadjusted",
+          "type": "float"
+        },
+        {
+          "name": "standard_error",
+          "type": "float"
+        },
+        {
+          "name": "standard_error_fixed_mean",
+          "type": "float"
+        },
+        {
+          "name": "estimate_ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "estimate_ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "variance_reduction",
+          "type": "float"
+        },
+        {
+          "name": "people_saved_share",
+          "type": "float"
+        },
+        {
+          "name": "features_used",
+          "type": "str"
+        },
+        {
+          "name": "features_dropped",
+          "type": "str"
+        },
+        {
+          "name": "warnings",
+          "type": "str"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "itt_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "itt_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "b_pooling",
+      "source": "criteo",
+      "rows": 18,
+      "file": "b_pooling.csv",
+      "bytes": 5188,
+      "sha256": "4d58ca007f6e0e9217a259769a5763dcf22f9d00bf632845a3b0aef11e7a638e",
+      "columns": [
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "reading",
+          "type": "str"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        },
+        {
+          "name": "share_of_people",
+          "type": "float"
+        },
+        {
+          "name": "diff_t_minus_c",
+          "type": "float"
+        },
+        {
+          "name": "weighted_contribution",
+          "type": "float"
+        },
+        {
+          "name": "pooled_diff",
+          "type": "float"
+        },
+        {
+          "name": "segment_meets_causal_criterion",
+          "type": "bool"
+        },
+        {
+          "name": "segment_lambda",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "segment_lambda_diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "itt_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "itt_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "relative_lift_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "naive_over_cace_sensitivity_high",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_low",
+          "type": "float"
+        },
+        {
+          "name": "would_see_rate_without_ad_sensitivity_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_balance",
+      "source": "criteo",
+      "rows": 9,
+      "file": "a_balance.csv",
+      "bytes": 2563,
+      "sha256": "f0482048fc9051de65cddd998df092ad99f93ad7c9eae226724548f1bc15d25a",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "n_treatment",
+          "type": "int"
+        },
+        {
+          "name": "n_control",
+          "type": "int"
+        },
+        {
+          "name": "treatment_share",
+          "type": "float"
+        },
+        {
+          "name": "srm_statistic",
+          "type": "float"
+        },
+        {
+          "name": "srm_p",
+          "type": "float"
+        },
+        {
+          "name": "srm_mismatch",
+          "type": "bool"
+        },
+        {
+          "name": "n_exposed",
+          "type": "int"
+        },
+        {
+          "name": "exposed_share_of_treatment",
+          "type": "float"
+        },
+        {
+          "name": "max_smd",
+          "type": "float"
+        },
+        {
+          "name": "max_smd_feature",
+          "type": "str"
+        },
+        {
+          "name": "balance_statistic",
+          "type": "float"
+        },
+        {
+          "name": "dof",
+          "type": "int"
+        },
+        {
+          "name": "balance_p",
+          "type": "float"
+        },
+        {
+          "name": "random_max_smd_median",
+          "type": "float"
+        },
+        {
+          "name": "random_max_smd_q99",
+          "type": "float"
+        },
+        {
+          "name": "control_vs_unexposed_max_smd",
+          "type": "float"
+        },
+        {
+          "name": "control_vs_unexposed_feature",
+          "type": "str"
+        },
+        {
+          "name": "control_vs_unexposed_p",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_placebo",
+      "source": "criteo",
+      "rows": 9,
+      "file": "a_placebo.csv",
+      "bytes": 1303,
+      "sha256": "167d4b59cbbe9b8fbf3bf88e32ba700c43fd64e0c100e8dca97a130e6e4a646b",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "split_from",
+          "type": "str"
+        },
+        {
+          "name": "small_part_share_target",
+          "type": "float"
+        },
+        {
+          "name": "splits",
+          "type": "int"
+        },
+        {
+          "name": "seed",
+          "type": "int"
+        },
+        {
+          "name": "median_max_smd",
+          "type": "float"
+        },
+        {
+          "name": "largest_max_smd",
+          "type": "float"
+        },
+        {
+          "name": "median_balance_p",
+          "type": "float"
+        },
+        {
+          "name": "share_p_below_0_05",
+          "type": "float"
+        },
+        {
+          "name": "real_max_smd",
+          "type": "float"
+        },
+        {
+          "name": "splits_with_max_smd_at_least_real",
+          "type": "float"
+        },
+        {
+          "name": "splits_with_p_at_most_real",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_lambda",
+      "source": "criteo",
+      "rows": 9,
+      "file": "a_lambda.csv",
+      "bytes": 2199,
+      "sha256": "de73715733f19b5389bcb733afce39adbafd0c52538938618683bb6bec37b1c4",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "n_exposed",
+          "type": "int"
+        },
+        {
+          "name": "n_unexposed",
+          "type": "int"
+        },
+        {
+          "name": "n_control",
+          "type": "int"
+        },
+        {
+          "name": "lambda",
+          "type": "float"
+        },
+        {
+          "name": "ci95_low",
+          "type": "float"
+        },
+        {
+          "name": "ci95_high",
+          "type": "float"
+        },
+        {
+          "name": "ci95_set",
+          "type": "str"
+        },
+        {
+          "name": "ci99_low",
+          "type": "float"
+        },
+        {
+          "name": "ci99_high",
+          "type": "float"
+        },
+        {
+          "name": "ci99_set",
+          "type": "str"
+        },
+        {
+          "name": "diagnosis",
+          "type": "str"
+        },
+        {
+          "name": "common_lambda_statistic",
+          "type": "float"
+        },
+        {
+          "name": "common_lambda_dof",
+          "type": "int"
+        },
+        {
+          "name": "common_lambda_p",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_f3",
+      "source": "criteo",
+      "rows": 9,
+      "file": "a_f3.csv",
+      "bytes": 1406,
+      "sha256": "22a191bc4a13c05fed41c4624d0f4f904f041e868b5ff4c753500030170a1802",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "f3_mean_treatment",
+          "type": "float"
+        },
+        {
+          "name": "f3_mean_unexposed",
+          "type": "float"
+        },
+        {
+          "name": "f3_mean_control",
+          "type": "float"
+        },
+        {
+          "name": "u_minus_c_expected",
+          "type": "float"
+        },
+        {
+          "name": "u_minus_c_observed",
+          "type": "float"
+        },
+        {
+          "name": "u_minus_c_expected_smd",
+          "type": "float"
+        },
+        {
+          "name": "u_minus_c_observed_smd",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_label_sampling",
+      "source": "criteo",
+      "rows": 9,
+      "file": "a_label_sampling.csv",
+      "bytes": 1141,
+      "sha256": "b1091fb85edbbd007de0d207abfe2a8bfe42ae3007313d470edbbd1e35651a0e",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "weights_tried",
+          "type": "int"
+        },
+        {
+          "name": "f3_smd_unweighted",
+          "type": "float"
+        },
+        {
+          "name": "f3_smd_smallest_abs",
+          "type": "float"
+        },
+        {
+          "name": "f3_best_weight",
+          "type": "float"
+        },
+        {
+          "name": "f3_gap_changes_sign",
+          "type": "bool"
+        },
+        {
+          "name": "max_smd_unweighted",
+          "type": "float"
+        },
+        {
+          "name": "max_smd_smallest",
+          "type": "float"
+        },
+        {
+          "name": "max_smd_best_weight",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_reweighted_lambda",
+      "source": "criteo",
+      "rows": 6,
+      "file": "a_reweighted_lambda.csv",
+      "bytes": 332,
+      "sha256": "0f8c6189426cfb862fb27a16e8363f72bac8c83aa814f5a59c4308e37d33b1c4",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "weight_visit0",
+          "type": "float"
+        },
+        {
+          "name": "lambda",
+          "type": "float"
+        },
+        {
+          "name": "max_smd",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "c_aa",
+      "source": "criteo",
+      "rows": 24,
+      "file": "c_aa.csv",
+      "bytes": 2887,
+      "sha256": "b1d053083ed95c7b57a015727c02d4592385e5783933d00a04518deecf95b322",
+      "columns": [
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "looks",
+          "type": "int"
+        },
+        {
+          "name": "rule",
+          "type": "str"
+        },
+        {
+          "name": "false_alarm_rate",
+          "type": "float"
+        },
+        {
+          "name": "mc_standard_error",
+          "type": "float"
+        },
+        {
+          "name": "half_width_95",
+          "type": "float"
+        },
+        {
+          "name": "exact_rate",
+          "type": "float"
+        },
+        {
+          "name": "runs",
+          "type": "int"
+        },
+        {
+          "name": "seed",
+          "type": "int"
+        },
+        {
+          "name": "people",
+          "type": "int"
+        },
+        {
+          "name": "successes",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "c_aa_by_look",
+      "source": "criteo",
+      "rows": 392,
+      "file": "c_aa_by_look.csv",
+      "bytes": 28051,
+      "sha256": "4b906fc3225c5c6fb9afed5b4e487ca278c88e24a4add1b25144f78c078f0a75",
+      "columns": [
+        {
+          "name": "outcome",
+          "type": "str"
+        },
+        {
+          "name": "looks",
+          "type": "int"
+        },
+        {
+          "name": "rule",
+          "type": "str"
+        },
+        {
+          "name": "look",
+          "type": "int"
+        },
+        {
+          "name": "information_fraction",
+          "type": "float"
+        },
+        {
+          "name": "z_bound",
+          "type": "float"
+        },
+        {
+          "name": "false_alarm_rate_so_far",
+          "type": "float"
+        },
+        {
+          "name": "runs",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "c_design",
+      "source": "project",
+      "rows": 6,
+      "file": "c_design.csv",
+      "bytes": 1006,
+      "sha256": "99b9d404dc9784870663a4bf972545de28adab4bf2939b7b5564857cab166384",
+      "columns": [
+        {
+          "name": "looks",
+          "type": "int"
+        },
+        {
+          "name": "rule",
+          "type": "str"
+        },
+        {
+          "name": "alpha",
+          "type": "float"
+        },
+        {
+          "name": "power",
+          "type": "float"
+        },
+        {
+          "name": "inflation_factor",
+          "type": "float"
+        },
+        {
+          "name": "final_z_bound",
+          "type": "float"
+        },
+        {
+          "name": "average_share_of_maximum_with_effect",
+          "type": "float"
+        },
+        {
+          "name": "average_share_of_maximum_no_effect",
+          "type": "float"
+        },
+        {
+          "name": "average_vs_single_look_with_effect",
+          "type": "float"
+        },
+        {
+          "name": "average_vs_single_look_no_effect",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "c_asos_summary",
+      "source": "asos",
+      "rows": 12,
+      "file": "c_asos_summary.csv",
+      "bytes": 1258,
+      "sha256": "dc2c7ed24d869fc489f6177b07d4c4bb31db7623c2f0157a46b85e097f468eab",
+      "columns": [
+        {
+          "name": "metric_id",
+          "type": "int"
+        },
+        {
+          "name": "binary",
+          "type": "bool"
+        },
+        {
+          "name": "subset",
+          "type": "str"
+        },
+        {
+          "name": "comparisons",
+          "type": "int"
+        },
+        {
+          "name": "comparisons_without_usable_rows",
+          "type": "int"
+        },
+        {
+          "name": "rows",
+          "type": "int"
+        },
+        {
+          "name": "bad_rows",
+          "type": "int"
+        },
+        {
+          "name": "comparisons_last_row_left_out",
+          "type": "int"
+        },
+        {
+          "name": "looks_min",
+          "type": "int"
+        },
+        {
+          "name": "looks_median",
+          "type": "float"
+        },
+        {
+          "name": "looks_max",
+          "type": "int"
+        },
+        {
+          "name": "naive_ever",
+          "type": "int"
+        },
+        {
+          "name": "naive_final",
+          "type": "int"
+        },
+        {
+          "name": "naive_lost",
+          "type": "int"
+        },
+        {
+          "name": "obf_ever",
+          "type": "int"
+        },
+        {
+          "name": "obf_final",
+          "type": "int"
+        },
+        {
+          "name": "obf_lost",
+          "type": "int"
+        },
+        {
+          "name": "new_data_ever",
+          "type": "int"
+        },
+        {
+          "name": "new_data_lost",
+          "type": "int"
+        },
+        {
+          "name": "both_directions",
+          "type": "int"
+        },
+        {
+          "name": "naive_lost_first_before_half",
+          "type": "int"
+        },
+        {
+          "name": "obf_ever_but_final_not_1_96",
+          "type": "int"
+        },
+        {
+          "name": "final_1_96_but_obf_never",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "c_asos_pairs",
+      "source": "asos",
+      "rows": 396,
+      "file": "c_asos_pairs.csv",
+      "bytes": 64890,
+      "sha256": "2def252f51b10b3ab171a4ac2133fcd16f973083a6d6aab5b7a915301e318b4b",
+      "columns": [
+        {
+          "name": "metric_id",
+          "type": "int"
+        },
+        {
+          "name": "binary",
+          "type": "bool"
+        },
+        {
+          "name": "experiment_id",
+          "type": "str"
+        },
+        {
+          "name": "variant_id",
+          "type": "int"
+        },
+        {
+          "name": "rows",
+          "type": "int"
+        },
+        {
+          "name": "bad_rows",
+          "type": "int"
+        },
+        {
+          "name": "valid_rows",
+          "type": "int"
+        },
+        {
+          "name": "last_row_left_out",
+          "type": "bool"
+        },
+        {
+          "name": "schedule_looks",
+          "type": "int"
+        },
+        {
+          "name": "last_time",
+          "type": "float"
+        },
+        {
+          "name": "final_people",
+          "type": "float"
+        },
+        {
+          "name": "final_z",
+          "type": "float"
+        },
+        {
+          "name": "max_abs_z",
+          "type": "float"
+        },
+        {
+          "name": "both_directions",
+          "type": "bool"
+        },
+        {
+          "name": "naive_ever",
+          "type": "bool"
+        },
+        {
+          "name": "naive_significant_looks",
+          "type": "float"
+        },
+        {
+          "name": "naive_final",
+          "type": "bool"
+        },
+        {
+          "name": "naive_lost",
+          "type": "bool"
+        },
+        {
+          "name": "naive_first_fraction",
+          "type": "float"
+        },
+        {
+          "name": "new_data_ever",
+          "type": "bool"
+        },
+        {
+          "name": "new_data_lost",
+          "type": "bool"
+        },
+        {
+          "name": "obf_ever",
+          "type": "bool"
+        },
+        {
+          "name": "obf_significant_looks",
+          "type": "float"
+        },
+        {
+          "name": "obf_final",
+          "type": "bool"
+        },
+        {
+          "name": "obf_lost",
+          "type": "bool"
+        },
+        {
+          "name": "obf_first_fraction",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "c_asos_looks",
+      "source": "asos",
+      "rows": 5768,
+      "file": "c_asos_looks.csv",
+      "bytes": 442461,
+      "sha256": "e83de517bb890b42286deecfe37af7af4688e1f7a04fdd4f543ce5514857682d",
+      "columns": [
+        {
+          "name": "metric_id",
+          "type": "int"
+        },
+        {
+          "name": "binary",
+          "type": "bool"
+        },
+        {
+          "name": "experiment_id",
+          "type": "str"
+        },
+        {
+          "name": "variant_id",
+          "type": "int"
+        },
+        {
+          "name": "look",
+          "type": "int"
+        },
+        {
+          "name": "time_since_start",
+          "type": "float"
+        },
+        {
+          "name": "information_fraction",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "type": "float"
+        },
+        {
+          "name": "obf_bound",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "validation_checks",
+      "source": "criteo",
+      "rows": 213,
+      "file": "validation_checks.csv",
+      "bytes": 30104,
+      "sha256": "3b2cc3178ed7d4c3642ace95fc3032f45b7e686b349510131d274eb4b227e229",
+      "columns": [
+        {
+          "name": "code",
+          "type": "str"
+        },
+        {
+          "name": "group",
+          "type": "str"
+        },
+        {
+          "name": "description",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "str"
+        },
+        {
+          "name": "threshold",
+          "type": "str"
+        },
+        {
+          "name": "runs",
+          "type": "float"
+        },
+        {
+          "name": "mc_error",
+          "type": "float"
+        },
+        {
+          "name": "seed",
+          "type": "float"
+        },
+        {
+          "name": "verdict",
+          "type": "str"
+        }
+      ]
+    },
+    {
+      "name": "validation_segments",
+      "source": "criteo",
+      "rows": 8,
+      "file": "validation_segments.csv",
+      "bytes": 1196,
+      "sha256": "2e49be64442fe09a06072cf5a344f1fcad392535f5e894528f8394bad24e7f30",
+      "columns": [
+        {
+          "name": "segment",
+          "type": "str"
+        },
+        {
+          "name": "n_treatment",
+          "type": "int"
+        },
+        {
+          "name": "n_control",
+          "type": "int"
+        },
+        {
+          "name": "n_exposed",
+          "type": "int"
+        },
+        {
+          "name": "max_smd_own",
+          "type": "float"
+        },
+        {
+          "name": "max_smd_library",
+          "type": "float"
+        },
+        {
+          "name": "lambda_own",
+          "type": "float"
+        },
+        {
+          "name": "lambda_library",
+          "type": "float"
+        },
+        {
+          "name": "diagnosis_library",
+          "type": "str"
+        },
+        {
+          "name": "own99_low",
+          "type": "float"
+        },
+        {
+          "name": "own99_high",
+          "type": "float"
+        },
+        {
+          "name": "library99",
+          "type": "str"
+        },
+        {
+          "name": "meets_95",
+          "type": "str"
+        },
+        {
+          "name": "meets_99",
+          "type": "str"
+        }
+      ]
+    },
+    {
+      "name": "a_limits",
+      "source": "project",
+      "rows": 2,
+      "file": "a_limits.csv",
+      "bytes": 267,
+      "sha256": "bdf2ec40330bb0bb190c828b539f1440df56e9c57743ebfae4bcf44df094fc7f",
+      "columns": [
+        {
+          "name": "code",
+          "type": "str"
+        },
+        {
+          "name": "description",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        },
+        {
+          "name": "runs",
+          "type": "int"
+        },
+        {
+          "name": "mc_error",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "a_literature",
+      "source": "project",
+      "rows": 2,
+      "file": "a_literature.csv",
+      "bytes": 399,
+      "sha256": "c32084fdefd1bc69faa02e4ae20860c401ad62074283199972eabc5faca49cfa",
+      "columns": [
+        {
+          "name": "source",
+          "type": "str"
+        },
+        {
+          "name": "url",
+          "type": "str"
+        },
+        {
+          "name": "item",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        },
+        {
+          "name": "what_was_tested",
+          "type": "str"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "file": "LICENSE.md",
+      "bytes": 3099,
+      "sha256": "fec941af7a3f7d0a6da24061545bbc6c45f0a503c9bbe1ae13c2916373092c17"
+    },
+    {
+      "file": "README.md",
+      "bytes": 35890,
+      "sha256": "ba23369ae691ece492451332623758c7ff8df15548e2c57e19e366f314317535"
+    }
+  ]
+}

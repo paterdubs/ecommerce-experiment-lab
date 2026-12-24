@@ -1,0 +1,49 @@
+# Giấy phép của dữ liệu trong thư mục này
+
+Thư mục này **chỉ chứa số tổng hợp**: số đếm, tỷ lệ, ước lượng và kết quả mô phỏng.
+Không có dòng nào mô tả một người, và không có dữ liệu gốc. Giấy phép được tách theo
+nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo và ASOS.
+
+## Criteo Uplift v2.1: CC BY-NC-SA 4.0
+
+Các file: `b_effects.csv`, `b_rates.csv`, `b_sensitivity_control.csv`, `b_sensitivity_sampling.csv`, `b_adjustment.csv`, `b_pooling.csv`, `a_balance.csv`, `a_placebo.csv`, `a_lambda.csv`, `a_f3.csv`, `a_label_sampling.csv`, `a_reweighted_lambda.csv`, `c_aa.csv`, `c_aa_by_look.csv`, `validation_checks.csv`, `validation_segments.csv`.
+
+- Nguồn: <https://huggingface.co/datasets/criteo/criteo-uplift> (commit `2424920`).
+- Ghi công: Eustache Diemert, Artem Betlei, Christophe Renaudin, Massih-Reza Amini,
+  "A Large Scale Benchmark for Uplift Modeling", AdKDD 2018 Workshop (KDD 2018).
+- Giấy phép: <https://creativecommons.org/licenses/by-nc-sa/4.0/>. Phải ghi công,
+  dẫn giấy phép và nói rõ đã thay đổi gì; **không dùng cho mục đích thương mại**; bản
+  sửa đổi hoặc phái sinh phải chia sẻ theo **cùng giấy phép**.
+- Đã biến đổi: từ dữ liệu từng người, dự án tách lại 8 đoạn (suy luận của dự án, không
+  phải thông tin được công bố) rồi tính số đếm, tỷ lệ, hiệu quả, chẩn đoán cân bằng và
+  phép chia giả. Các số này là bản phái sinh và giữ CC BY-NC-SA 4.0.
+- Criteo cho biết dữ liệu đã được lấy mẫu lại không đều, nên các số ở đây không phản ánh
+  hiệu quả quảng cáo thật của Criteo.
+- `validation_checks.csv` gồm cả phép kiểm bằng mô phỏng lẫn số đo trên Criteo; cả file
+  được công bố theo CC BY-NC-SA 4.0.
+
+## ASOS Digital Experiments Dataset: CC BY 4.0
+
+Các file: `c_asos_summary.csv`, `c_asos_pairs.csv`, `c_asos_looks.csv`.
+
+- Nguồn: <https://osf.io/64jsb/>.
+- Ghi công: C. H. Bryan Liu, Ângelo Cardoso, Paul Couturier, Emma J. McCoy,
+  "ASOS Digital Experiments Dataset" (2021).
+- Giấy phép: <https://creativecommons.org/licenses/by/4.0/>. Phải ghi công, dẫn giấy
+  phép và nói rõ đã thay đổi gì.
+- Đã biến đổi: từ số tổng hợp theo mốc thời gian, dự án tính z, biên tuần tự, rồi tóm
+  tắt theo cặp so sánh và theo chỉ số. Mã thí nghiệm là mã ẩn danh của nguồn.
+
+## Bảng không suy ra từ hai bộ dữ liệu trên
+
+Các file: `c_design.csv`, `a_limits.csv`, `a_literature.csv`.
+
+Đây là số tính từ công thức hoặc mô phỏng bằng mã nguồn của dự án (mã nguồn: giấy phép
+MIT, xem `LICENSE` ở gốc kho), và vài con số trích từ công trình đã công bố, có đường
+dẫn ngay trong bảng.
+
+## GA4
+
+**Chưa có dữ liệu GA4** trong thư mục này.
+
+Các tác giả nguồn không bảo trợ hay xác nhận dự án này.

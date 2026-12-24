@@ -32,6 +32,18 @@ def _check(args: argparse.Namespace) -> int:
     return check.run()
 
 
+def _analyze(args: argparse.Namespace) -> int:
+    from explab import analyze
+
+    return analyze.run()
+
+
+def _export(args: argparse.Namespace) -> int:
+    from explab import export
+
+    return export.run()
+
+
 def _ga4_login(args: argparse.Namespace) -> int:
     from explab.ga4 import client
 
@@ -44,8 +56,8 @@ HANDLERS: dict[str, Handler | None] = {
     "ingest": _ingest,
     "build": _build,
     "check": _check,
-    "analyze": None,
-    "export": None,
+    "analyze": _analyze,
+    "export": _export,
 }
 GA4_HANDLERS: dict[str, Handler | None] = {
     "login": _ga4_login,
