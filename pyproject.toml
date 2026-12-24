@@ -30,6 +30,7 @@ dev = [
     "pytest",
     "pytest-cov",
     "ruff",
+    "sqlglot",
     "statsmodels",
 ]
 
