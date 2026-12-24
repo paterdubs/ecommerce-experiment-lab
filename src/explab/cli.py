@@ -20,6 +20,12 @@ def _ingest(args: argparse.Namespace) -> int:
     return ingest.run()
 
 
+def _ga4_login(args: argparse.Namespace) -> int:
+    from explab.ga4 import client
+
+    return client.login()
+
+
 # `None` marks a command that has no implementation yet.
 # The order of HANDLERS is the order in which `all` runs them.
 HANDLERS: dict[str, Handler | None] = {
@@ -30,7 +36,7 @@ HANDLERS: dict[str, Handler | None] = {
     "export": None,
 }
 GA4_HANDLERS: dict[str, Handler | None] = {
-    "login": None,
+    "login": _ga4_login,
     "dry-run": None,
     "extract": None,
     "check": None,
