@@ -1,0 +1,31 @@
+[project]
+name = "explab"
+version = "0.1.0"
+description = "Funnel analysis and trustworthy A/B test statistics on public e-commerce and advertising data"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "plotly",
+    "pyarrow",
+    "scipy",
+    "streamlit",
+]
+
+[dependency-groups]
+dev = [
+    "db-dtypes",
+    "duckdb",
+    "google-cloud-bigquery",
+    "pydata-google-auth",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "statsmodels",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
