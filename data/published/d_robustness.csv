@@ -1,6 +1,6 @@
 check,step_from_name,step_to_name,chosen_step_value,compared_value,holds
 days_where_chosen_step_loses_most_of_eligible,view_item,add_to_cart,67,67,True
 sessions_lost_without_people_above_5_sessions,view_item,add_to_cart,39046,9126,True
-sessions_lost_if_unrecorded_carts_added,view_item,add_to_cart,36764,12462,True
+sessions_lost_bound_if_unrecorded_carts_added,view_item,add_to_cart,36764,12462,True
 unrecorded_carts_needed_to_change_choice,view_item,add_to_cart,15413,14290,True
 device_and_channel_groups_with_the_same_choice,view_item,add_to_cart,8,8,True

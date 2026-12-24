@@ -419,17 +419,19 @@ def robustness_rows(funnel: pd.DataFrame, table: pd.DataFrame, chosen: tuple) ->
 
     # Suppose add_to_cart was not recorded in every checkout or purchase session that the
     # closed funnel misses, and give all of them to the cart step and none to the next one.
+    # A session can be in both groups and the published counts cannot tell how many are, so
+    # adding the two gives the MOST sessions there can be: the hardest case for the choice.
     totals = main.groupby("step_number")[["sessions_closed", "sessions_open"]].sum()
     missed = totals["sessions_open"] - totals["sessions_closed"]
-    unrecorded = int(missed[4] + missed[5])
-    value = lost(chosen) - unrecorded
-    rival = max(lost(pair) + (unrecorded if pair[0] == 3 else 0) for pair in others)
-    add("sessions_lost_if_unrecorded_carts_added", value, rival, value > rival)
+    at_most = int(missed[4] + missed[5])
+    value = lost(chosen) - at_most
+    rival = max(lost(pair) + (at_most if pair[0] == 3 else 0) for pair in others)
+    add("sessions_lost_bound_if_unrecorded_carts_added", value, rival, value > rival)
 
     # Unrecorded carts needed before the next transition would lose as many sessions.
     needed = (lost(chosen) - lost((3, 4))) // 2 + 1
     recorded = int(totals.loc[3, "sessions_closed"])
-    add("unrecorded_carts_needed_to_change_choice", needed, recorded, needed > unrecorded)
+    add("unrecorded_carts_needed_to_change_choice", needed, recorded, needed > at_most)
 
     groups = [
         (dimension, value) for dimension in DIMENSIONS for value in group_values(table, dimension)

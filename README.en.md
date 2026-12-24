@@ -10,7 +10,7 @@ A tool that helps a product analyst decide **whether an A/B test can be trusted,
 
 **1. A correct split ratio does not mean the two groups are alike.** This project splits Criteo's advertising dataset into 8 segments (our own inference, not something the publisher states). All 8 match the 85/15 ratio (p of 0.995 or higher), which is close to guaranteed because the data was resampled to that ratio. Yet in the 4 segments B, C, D and H the largest feature gap between the groups (SMD, in standard deviations) is 0.055 to 0.130, while none of 200 random placebo splits in those segments exceeded 0.012. The cause has not been established. [Details](reports/trustworthiness.md)
 
-**2. Comparing people who saw the ad with people who did not overstates the effect.** In segment A, by at least 3.5 times for visits and 2.2 times for conversions in every scenario tried. Segment A **fails the λ criterion** (λ measures whether the control group holds its share of "would have seen the ad" people; 1 means it does, we measured 0.962). Each figure therefore comes with a sensitivity range: how far the result moves if that imbalance is real. It is not a confidence interval. [Details](reports/results/notes_effects.md)
+**2. Comparing people who saw the ad with people who did not overstates the effect.** In segment A, by roughly 3.5 times or more for visits and 2.2 times for conversions in every scenario tried. Segment A **fails the λ criterion** (λ measures whether the control group holds its share of "would have seen the ad" people; 1 means it does, we measured 0.962). Each figure therefore comes with a sensitivity range: how far the result moves if that imbalance is real. It is not a confidence interval. [Details](reports/results/notes_effects.md)
 
 | Segment A (fails the λ criterion), visits, percentage points | Estimate [95% confidence interval] | Sensitivity |
 |---|---|---|
@@ -35,7 +35,7 @@ Thresholds were fixed before the first full run. 104 of 110 checks with a thresh
 
 Full table: [reports/validation.md](reports/validation.md). Formulas and reasoning: [docs/METHODS.md](docs/METHODS.md). Recommendations for decision makers: [reports/recommendations.md](reports/recommendations.md).
 
-CI on GitHub runs 1,180 fast tests; 44 long simulation tests run separately every week; 24 tests that need a BigQuery account are not part of CI. Code coverage is 98.67%, and 99.53% for the statistics and decision code (measured on a clean clone; CI requires at least 85% and 95%).
+CI on GitHub runs 1,187 fast tests; 44 long simulation tests run separately every week; 24 tests that need a BigQuery account are not part of CI. Code coverage is 98.67%, and 99.53% for the statistics and decision code (measured on a clean clone; CI requires at least 85% and 95%).
 
 ## The purchase funnel and one experiment worth running
 

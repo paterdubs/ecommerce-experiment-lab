@@ -185,17 +185,23 @@ def analyse(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def summarise(pairs: pd.DataFrame) -> list[dict]:
-    """One row per metric and subset of comparisons; metrics are kept apart."""
+    """One row per metric and subset of comparisons; metrics are kept apart.
+
+    A comparison without any usable row has no look, so it belongs to "all" and to the
+    subset with few looks. It counts in the data quality columns (`rows`, `bad_rows`,
+    `comparisons_without_usable_rows`) and nowhere else.
+    """
     result = []
     for (metric, binary), group in pairs.groupby(["metric_id", "binary"], sort=True):
         looks = group["schedule_looks"]
         subsets = {
-            "all": looks >= 1,
-            f"fewer_than_{FEW_LOOKS}_looks": (looks >= 1) & (looks < FEW_LOOKS),
+            "all": looks >= 0,
+            f"fewer_than_{FEW_LOOKS}_looks": looks < FEW_LOOKS,
             f"at_least_{MANY_LOOKS}_looks": looks >= MANY_LOOKS,
         }
         for name, mask in subsets.items():
-            part = group[mask]
+            population = group[mask]
+            part = population[population["schedule_looks"] >= 1]
             flag = {
                 column: part[column].astype(bool)
                 for column in (
@@ -216,11 +222,10 @@ def summarise(pairs: pd.DataFrame) -> list[dict]:
                     "binary": binary,
                     "subset": name,
                     "comparisons": len(part),
-                    "comparisons_without_usable_rows": int((looks == 0).sum()),
-                    # Data quality counts describe the whole metric, not the subset.
-                    "rows": int(group["rows"].sum()),
-                    "bad_rows": int(group["bad_rows"].sum()),
-                    "comparisons_last_row_left_out": int(group["last_row_left_out"].sum()),
+                    "comparisons_without_usable_rows": len(population) - len(part),
+                    "rows": int(population["rows"].sum()),
+                    "bad_rows": int(population["bad_rows"].sum()),
+                    "comparisons_last_row_left_out": int(part["last_row_left_out"].sum()),
                     "looks_min": int(part["schedule_looks"].min()),
                     "looks_median": float(part["schedule_looks"].median()),
                     "looks_max": int(part["schedule_looks"].max()),

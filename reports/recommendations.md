@@ -24,7 +24,7 @@ Trước khi chạy, bốc thăm giữ lại một nhóm không được xem qu�
 | Hiệu quả trên người đã thấy, tính từ bốc thăm | 10,11 [8,90; 11,32] | 4,99 [4,50; 5,47] |
 | — độ nhạy | 6,28 đến 10,11 | 3,07 đến 4,99 |
 
-Cách so đầu phóng đại **ít nhất 3,5 lần với visit và 2,2 lần với chuyển đổi** trong mọi kịch bản đã thử, vì người thấy quảng cáo vốn đã hay vào trang.
+Cách so đầu phóng đại **khoảng 3,5 lần trở lên với visit và 2,2 lần với chuyển đổi** trong mọi kịch bản đã thử, vì người thấy quảng cáo vốn đã hay vào trang.
 
 **Hạn chế và cái giá:** một nhóm không được xem quảng cáo. Cách tính từ bốc thăm còn giả định việc được chọn chỉ tác động qua việc thấy quảng cáo.
 

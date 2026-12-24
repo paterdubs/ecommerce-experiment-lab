@@ -19,7 +19,7 @@ Từ dùng trong bài:
 1. **Bước được chọn: xem sản phẩm → thêm vào giỏ.** Trong kỳ chính có 54.315 phiên tới bước xem, chỉ 26,3% [25,9; 26,7] thêm giỏ (n = 44.217 người). Mất 40.025 phiên. Hai bước sau mất 9.201 và 2.382 phiên.
 2. **Đây không phải bước mất nhiều nhất toàn phễu.** Vào trang → xem sản phẩm mất 213.043 phiên, bằng 80,5% tổng số phiên mất. Không chọn vì nhiều lượt ghé không có ý định mua. Đó là một giả định, dữ liệu không đo được ý định.
 3. **Thử được hay không tuỳ chỉ số chính.** Với "người xem sản phẩm có thêm giỏ", muốn thấy tăng 10% tương đối cần 8.884 người (khoảng 2 tuần), tăng 5% cần 35.034 người (8 tuần). Hai số này dùng tỷ lệ nền đo trên cả 67 ngày. Với "người xem sản phẩm có mua trong 14 ngày", tăng 10% cần 14 tuần, tăng 5% cần 48 tuần. [Bản thiết kế thí nghiệm](../experiment_design.md) thận trọng hơn: lấy nền tháng 1 và đo theo phiên, nên cần 4 tuần cho mức tăng 10%.
-4. **Tỷ lệ nền của bước này không ổn định.** Theo tuần, nó đi từ 35,4% (tuần đầu) xuống 17,0% (tuần thứ 9). Đừng dùng một số trung bình cho mọi mùa: tính theo tỷ lệ và lượng người của tháng 1, thời gian thử dài gấp khoảng 1,6 đến 2,2 lần.
+4. **Tỷ lệ nền của bước này không ổn định.** Theo tuần, nó đi từ 35,4% (tuần đầu) xuống 17,0% (tuần thứ 9). Đừng dùng một số trung bình cho mọi mùa: tính theo tỷ lệ và lưu lượng của tháng 1, thời gian thử dài gấp khoảng 1,5 đến 2,2 lần.
 5. **Máy tính bàn, điện thoại, máy tính bảng gần như giống nhau.** Giữa các kênh có khác biệt, nhưng kênh được ghi kém tin cậy và khác biệt đó không cho biết nguyên nhân.
 6. **Cách tính khoảng tin cậy theo người đáng dùng.** Khi chia ngẫu nhiên người thật thành hai nhóm giống nhau, nó báo động giả 5,1–5,2% (mức mong muốn 5%). Đếm mỗi phiên như một người độc lập báo động giả tới 9,2%.
 
@@ -81,9 +81,11 @@ Có thể lựa chọn này chỉ là do dữ liệu. Đã kiểm:
 |---|---|---|
 | Do vài ngày đột biến | Đếm số ngày bước này mất nhiều nhất trong ba bước | 67 trên 67 ngày |
 | Do một số ít người ghé rất nhiều | Bỏ người có hơn 5 phiên ở bước đó | 39.046 phiên mất, bước đứng nhì 9.126 |
-| Do thêm giỏ bị ghi thiếu | Coi mọi phiên thanh toán hoặc mua nằm ngoài phễu đóng là phiên thêm giỏ bị mất | còn 36.764, bước đứng nhì nhiều nhất 12.462 |
+| Do thêm giỏ bị ghi thiếu | Coi mọi phiên thanh toán hoặc mua nằm ngoài phễu đóng là phiên thêm giỏ bị mất, cộng cả hai nhóm (cận) | còn ít nhất 36.764, bước đứng nhì nhiều nhất 12.462 |
 | Như trên, mức thiếu lớn hơn | Cần bao nhiêu phiên thêm giỏ bị mất để đổi lựa chọn | 15.413, nhiều hơn cả 14.290 phiên đã ghi |
 | Do một thiết bị hay kênh | Kiểm riêng 3 thiết bị và 5 kênh | 8 trên 8 nhóm chọn cùng bước |
+
+Hai số ở hàng ghi thiếu là **cận**, không phải số đếm. Một phiên có thể vừa thanh toán vừa mua ngoài phễu đóng, và bảng trích không cho biết có bao nhiêu phiên như vậy. Phép cộng đếm chúng hai lần, tức lấy tình huống bất lợi nhất cho lựa chọn. [Kiểm toán số](../number_audit.md) đếm mỗi phiên một lần bằng truy vấn riêng; lựa chọn bước không đổi.
 
 Phép kiểm ghi thiếu chỉ thấy được những phiên còn dấu vết ở bước sau. Phiên thêm giỏ bị mất mà không đi tiếp thì không đếm được.
 
@@ -161,11 +163,11 @@ Theo mùa, riêng bước xem sản phẩm:
 
 | Tỷ lệ nền lấy từ | Mua 14 ngày: tỷ lệ, tuần cho 10% / 5% | Thêm giỏ theo phiên: tỷ lệ, tuần cho 10% / 5% |
 |---|---|---|
-| Cả kỳ chính | 5,79%, 14 / 48 | 26,3%, 2 / 8 |
-| 26/11–31/12 | 6,72%, 12 / 38 | 31,1%, 2 / 6 |
-| Tháng 1 | 3,00%, 28 / 104 | 19,6%, 4 / 13 |
+| Cả kỳ chính | 5,79%, 14 / 48 | 26,3%, 2 / 7 |
+| 26/11–31/12 | 6,72%, 12 / 38 | 31,1%, 2 / 5 |
+| Tháng 1 | 3,00%, 28 / 104 | 19,6%, 3 / 11 |
 
-Cột thêm giỏ theo phiên là số thay thế, vì bảng trích không có số người theo mùa. Trên cả kỳ chính, tỷ lệ theo phiên (26,3%) gần tỷ lệ theo người (26,7%). Số tuần ở cột này chưa nhân hệ số thiết kế; [bản thiết kế thí nghiệm](../experiment_design.md) có nhân và cộng phần xem sớm, nên mức 5% ở tháng 1 là 14 tuần thay vì 13.
+Cột thêm giỏ theo phiên là số thay thế, vì bảng trích không có số người theo mùa. Trên cả kỳ chính, tỷ lệ theo phiên (26,3%) gần tỷ lệ theo người (26,7%). Khoảng tin cậy của các dòng theo phiên (`next_step_per_session`) trong `d_baseline.csv` tính như thể mỗi phiên là một người độc lập, nên hơi hẹp. Số tuần ở cột này lấy số phiên cần chia cho số phiên mỗi ngày, và chưa nhân hệ số thiết kế; [bản thiết kế thí nghiệm](../experiment_design.md) có nhân và cộng phần xem sớm, nên mức 5% ở tháng 1 là 14 tuần thay vì 11.
 
 Đọc bảng tuần với bốn lưu ý:
 

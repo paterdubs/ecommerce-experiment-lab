@@ -191,6 +191,11 @@ bằng tích phân số đệ quy (Armitage, McPherson, Rowe 1969), chặn trên
 
 **Cái giá (14 lần, công suất 80%).** Cỡ mẫu tối đa tăng 4,2% (Pocock 25,8%).
 
+**Hai quy tắc khi dựng lại trên ASOS** (`analysis/c_asos.py`). Phần thông tin $t$ của một mốc là số người hai nhóm tại mốc đó chia cho số người ở mốc dùng được cuối cùng.
+
+- **Mốc nào vào biên.** Một mốc chỉ được tính là một lần xem khi $t$ tăng ít nhất 1e-4 so với mốc được giữ liền trước và không quá 0,9999; mốc cuối luôn được giữ, với $t=1$. Vì vậy các mốc không thêm người, thêm quá ít, hoặc số người giảm bị bỏ khỏi biên: 269 mốc ở chỉ số nhị phân.
+- **Hai ngưỡng đếm trên hai tập mốc khác nhau.** Ngưỡng 1,96 đếm trên mọi mốc dùng được, như người mở bảng số bất cứ lúc nào. Biên O'Brien-Fleming chỉ đếm trên các mốc được giữ. Đếm 1,96 trên đúng các mốc được giữ (cột `new_data_*` của `c_asos_summary.csv`) cho 45 cặp từng có ý nghĩa và 19 cặp mất, thay vì 46 và 20.
+
 **Không dùng được khi.** Chỉ số cộng dồn theo từng người theo thời gian (số gia không độc lập), như ba chỉ số không nhị phân của ASOS: biên chỉ là xấp xỉ. Đã vượt cỡ mẫu tối đa. Thư viện còn có biên mSPRT để so sánh; nó chưa được kiểm chứng và không dùng trong công cụ kết luận.
 
 ## 10. Luật kết luận 5 bước

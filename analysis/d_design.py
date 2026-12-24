@@ -13,7 +13,9 @@ Two metrics, both a share of people:
                   because the extracted tables hold no shorter window for it.
     next_step_per_session  a stand-in for `next_step` per season: the share of SESSIONS that
                 pass the step. The extracted tables have no person counts per season. Its
-                interval treats sessions as independent and is somewhat too narrow.
+                interval treats sessions as independent and is somewhat too narrow. Its
+                sample sizes (`users_per_group`, `total_users`) are numbers of SESSIONS,
+                without the design effect, and its weeks divide them by sessions per day.
 
 Three scenarios, because the purchase rate changes a lot with the season:
     all       all of the main period
@@ -154,13 +156,16 @@ def traffic_rows(daily: pd.DataFrame) -> list[dict]:
 
 
 def size_rows(baselines: list[dict], traffic: list[dict], chosen_step: int) -> list[dict]:
-    per_day = {(r["scenario"], r["entry_step"]): r["new_users_per_day"] for r in traffic}
+    flow = {(r["scenario"], r["entry_step"]): r for r in traffic}
     rows = []
     for base in baselines:
-        arrivals = per_day[(base["scenario"], base["entry_step"])]
+        day = flow[(base["scenario"], base["entry_step"])]
+        # A sample counted in sessions fills up with sessions, one counted in people with
+        # people seen for the first time.
+        units = day["sessions_per_day" if base["unit"] == "session" else "new_users_per_day"]
         follow_up = FOLLOW_UP_DAYS if base["metric"] == "purchase_14d" else 0
         for mde in RELATIVE_MDES:
-            size = sample_size(baseline_rate=base["rate"], relative_mde=mde, users_per_day=arrivals)
+            size = sample_size(baseline_rate=base["rate"], relative_mde=mde, users_per_day=units)
             rows.append(
                 {
                     "metric": base["metric"],
@@ -176,7 +181,9 @@ def size_rows(baselines: list[dict], traffic: list[dict], chosen_step: int) -> l
                     "power": size.power,
                     "users_per_group": size.control_users,
                     "total_users": size.total_users,
-                    "new_users_per_day": arrivals,
+                    "new_users_per_day": day["new_users_per_day"],
+                    # What `total_users` is divided by; sessions when the unit is a session.
+                    "units_per_day": units,
                     "enrolment_weeks": size.duration_weeks,
                     "follow_up_days": follow_up,
                     "weeks_including_follow_up": size.duration_weeks + follow_up // 7,

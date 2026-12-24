@@ -3,7 +3,7 @@
 ## Kết luận
 
 - **Quảng cáo làm tăng cả lượt vào trang (visit) và chuyển đổi** trong đoạn A. Đoạn A **không đạt tiêu chí λ** (λ đo xem nhóm chứng có đủ những người "sẽ thấy quảng cáo" như nhóm thử không; 1 là đủ, đo được 0,962, khoảng 99% [0,925; 0,998]). Dấu dương giữ nguyên trong mọi kịch bản độ nhạy đã thử; độ lớn thì không.
-- **So "người đã thấy" với "người chưa thấy" phóng đại hiệu quả**: ít nhất 3,5 lần với visit và 2,2 lần với chuyển đổi trong mọi kịch bản đã thử.
+- **So "người đã thấy" với "người chưa thấy" phóng đại hiệu quả**: khoảng 3,5 lần trở lên với visit và 2,2 lần với chuyển đổi trong mọi kịch bản đã thử.
 - **Không gộp 8 đoạn để báo hiệu quả.** Gộp lại, chênh lệch visit là 1,034 điểm %, gần 4 lần đoạn A (0,266, không đạt tiêu chí λ; độ nhạy 0,136 đến 0,266).
 - **Dùng thông tin có từ trước khi bốc thăm giúp cần ít người hơn**: tới 28% với visit và 15% với chuyển đổi.
 

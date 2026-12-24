@@ -314,9 +314,9 @@ _ROBUSTNESS = {
     "nhất (trong ba bước được xét) ở {value} trên {other} ngày.",
     "sessions_lost_without_people_above_5_sessions": "Do một số ít người ghé rất nhiều? Bỏ người "
     "có hơn 5 phiên: còn mất {value} phiên, bước đứng nhì {other}.",
-    "sessions_lost_if_unrecorded_carts_added": "Do thêm giỏ bị ghi thiếu? Coi mọi phiên thanh "
-    "toán hoặc mua nằm ngoài phễu đóng là thêm giỏ bị mất: còn {value}, bước đứng nhì nhiều nhất "
-    "{other}.",
+    "sessions_lost_bound_if_unrecorded_carts_added": "Do thêm giỏ bị ghi thiếu? Coi mọi phiên "
+    "thanh toán hoặc mua nằm ngoài phễu đóng là thêm giỏ bị mất: còn ít nhất {value}, bước đứng "
+    "nhì nhiều nhất {other}. Đây là cận: phiên có cả hai bị đếm hai lần.",
     "unrecorded_carts_needed_to_change_choice": "Cần {value} phiên thêm giỏ bị mất mới đổi lựa "
     "chọn, trong khi cả kỳ chính chỉ ghi {other} phiên thêm giỏ.",
     "device_and_channel_groups_with_the_same_choice": "Do một thiết bị hay kênh? {value} trên "

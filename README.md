@@ -10,7 +10,7 @@ Công cụ giúp chuyên viên phân tích sản phẩm quyết định **một 
 
 **1. Tỷ lệ chia nhóm đúng chưa chắc hai nhóm giống nhau.** Bộ dữ liệu quảng cáo của Criteo được dự án tách thành 8 đoạn (đây là suy luận của dự án, không phải thông tin được công bố). Cả 8 đoạn đều đúng tỷ lệ 85/15 (p từ 0,995 trở lên), vốn là điều gần như chắc chắn vì dữ liệu đã được lấy mẫu lại về tỷ lệ này. Vậy mà ở 4 đoạn B, C, D, H, chênh lệch đặc trưng lớn nhất giữa hai nhóm (SMD, tính theo độ lệch chuẩn) là 0,055 đến 0,130, trong khi 200 lần chia giả ngẫu nhiên ở các đoạn đó không lần nào quá 0,012. Nguyên nhân chưa được chứng minh. [Chi tiết](reports/trustworthiness.md)
 
-**2. So người "đã thấy" với "chưa thấy" quảng cáo phóng đại hiệu quả.** Ở đoạn A, ít nhất 3,5 lần với lượt vào trang và 2,2 lần với chuyển đổi trong mọi kịch bản đã thử. Đoạn A **không đạt tiêu chí λ** (λ đo xem nhóm chứng có đủ những người "sẽ thấy quảng cáo" không; 1 là đủ, đo được 0,962). Vì vậy mỗi con số đi kèm khoảng độ nhạy, tức kết quả đổi đến đâu nếu chỗ lệch là thật (không phải khoảng tin cậy). [Chi tiết](reports/results/notes_effects.md)
+**2. So người "đã thấy" với "chưa thấy" quảng cáo phóng đại hiệu quả.** Ở đoạn A, khoảng 3,5 lần trở lên với lượt vào trang và 2,2 lần với chuyển đổi trong mọi kịch bản đã thử. Đoạn A **không đạt tiêu chí λ** (λ đo xem nhóm chứng có đủ những người "sẽ thấy quảng cáo" không; 1 là đủ, đo được 0,962). Vì vậy mỗi con số đi kèm khoảng độ nhạy, tức kết quả đổi đến đâu nếu chỗ lệch là thật (không phải khoảng tin cậy). [Chi tiết](reports/results/notes_effects.md)
 
 | Đoạn A (không đạt tiêu chí λ), lượt vào trang, điểm % | Ước lượng [khoảng tin cậy 95%] | Độ nhạy |
 |---|---|---|
@@ -35,7 +35,7 @@ Ngưỡng được đặt trước lần chạy đầy đủ. 104 trong 110 phé
 
 Bảng đầy đủ: [reports/validation.md](reports/validation.md). Công thức và lý do: [docs/METHODS.md](docs/METHODS.md). Khuyến nghị cho người ra quyết định: [reports/recommendations.md](reports/recommendations.md).
 
-CI trên GitHub chạy 1.180 test nhanh; 44 test mô phỏng dài chạy riêng hằng tuần; 24 test cần tài khoản BigQuery không nằm trong CI. Độ phủ mã 98,67%, riêng phần thống kê và luật kết luận 99,53% (đo trên một bản clone sạch; CI đòi ít nhất 85% và 95%).
+CI trên GitHub chạy 1.187 test nhanh; 44 test mô phỏng dài chạy riêng hằng tuần; 24 test cần tài khoản BigQuery không nằm trong CI. Độ phủ mã 98,67%, riêng phần thống kê và luật kết luận 99,53% (đo trên một bản clone sạch; CI đòi ít nhất 85% và 95%).
 
 ## Phễu mua hàng và một thí nghiệm nên thử
 
