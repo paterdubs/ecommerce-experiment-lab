@@ -165,7 +165,7 @@ Theo mùa, riêng bước xem sản phẩm:
 | 26/11–31/12 | 6,72%, 12 / 38 | 31,1%, 2 / 6 |
 | Tháng 1 | 3,00%, 28 / 104 | 19,6%, 4 / 13 |
 
-Cột thêm giỏ theo phiên là số thay thế, vì bảng trích không có số người theo mùa. Trên cả kỳ chính, tỷ lệ theo phiên (26,3%) gần tỷ lệ theo người (26,7%).
+Cột thêm giỏ theo phiên là số thay thế, vì bảng trích không có số người theo mùa. Trên cả kỳ chính, tỷ lệ theo phiên (26,3%) gần tỷ lệ theo người (26,7%). Số tuần ở cột này chưa nhân hệ số thiết kế; [bản thiết kế thí nghiệm](../experiment_design.md) có nhân và cộng phần xem sớm, nên mức 5% ở tháng 1 là 14 tuần thay vì 13.
 
 Đọc bảng tuần với bốn lưu ý:
 

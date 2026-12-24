@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md)
 
-A tool that helps a product analyst decide **whether an A/B test can be trusted, whether the new version should ship, and how many users are needed**. The web app and the linked reports are in Vietnamese.
+A tool that helps a product analyst decide **whether an A/B test can be trusted, whether the new version should ship, and how many users are needed**. The project also analyses a purchase funnel to pick a step worth testing. The web app and the linked reports are in Vietnamese.
 
 ![Verdict page, pre-filled with an example that uses assumed numbers](docs/images/ket-luan.png)
 
@@ -35,7 +35,20 @@ Thresholds were fixed before the first full run. 104 of 110 checks with a thresh
 
 Full table: [reports/validation.md](reports/validation.md). Formulas and reasoning: [docs/METHODS.md](docs/METHODS.md). Recommendations for decision makers: [reports/recommendations.md](reports/recommendations.md).
 
-CI on GitHub runs 1,064 fast tests; 44 long simulation tests run separately every week. Code coverage is 98.55%, and 99.53% for the statistics code (measured on a clean clone).
+CI on GitHub runs 1,180 fast tests; 44 long simulation tests run separately every week; 24 tests that need a BigQuery account are not part of CI. Code coverage is 98.67%, and 99.53% for the statistics and decision code (measured on a clean clone; CI requires at least 85% and 95%).
+
+## The purchase funnel and one experiment worth running
+
+A funnel shows how many **sessions** (visits) go on from one step to the next. These numbers are **descriptive**, not causal. They come from Google's obfuscated GA4 sample, 26 November 2020 to 31 January 2021. Before that period, add-to-cart was barely recorded, so it is left out.
+
+- **Chosen step: view a product → add to cart.** Of 54,315 product-view sessions, 26.3% [25.9; 26.7] added to cart (44,217 people). This step loses 40,025 sessions; the next two lose 9,201 and 2,382.
+- Landing → product view loses more (213,043 sessions) but was not chosen, on the assumption that many visits carry no intent to buy. The selection criterion was written down after the totals per step had been seen.
+- **Intervals must be computed per person**, because one person has several sessions. Splitting real users into two identical groups, 20,000 times per metric: the per-person method raised false alarms 5.1 to 5.2% of the time (target 5%), treating every session as a separate person up to 9.2%.
+- **Proposed experiment, not run:** enrol for 4 weeks (7 weeks including a dry run and the purchase follow-up) for at least an 80% chance of detecting a 10% relative rise (about 2 percentage points) in the share of sessions that add to cart. Basis: **per session, January baseline** (19.6%). A 5% rise would take 14 weeks on the same basis. Computed **per person** (people who viewed a product and added to cart), on the **baseline of all 67 days** (26.7%) with a single look, the 10% rise takes about 2 weeks; the plan uses January to be on the safe side.
+
+All 15 GA4 control totals, each computed by two independently written queries, agree. Details (in Vietnamese): [funnel analysis](reports/results/notes_funnel.md), [experiment design](reports/experiment_design.md).
+
+![Purchase funnel page: the step from product view to add to cart is chosen](docs/images/pheu.png)
 
 ## What the web app does
 
@@ -45,13 +58,12 @@ CI on GitHub runs 1,064 fast tests; 44 long simulation tests run separately ever
 | Sample size ("Cần bao nhiêu người") | Enter a baseline rate and the change worth detecting, get users and weeks |
 | Peeking ("Nhìn trộm") | Pick a number of looks, watch false alarms grow and the boundary contain them |
 | Real experiment ("Thí nghiệm thật") | Compare three estimates on Criteo, see which segments are unusable |
+| Purchase funnel ("Phễu mua hàng") | See which step loses the most sessions, filter by device or channel, send the baseline rate to the sample size page |
 | Methods and limits ("Phương pháp và giới hạn") | Formulas, validation table, sources |
 
 ![Real experiment page: naive comparison against CACE in segment A](docs/images/thi-nghiem-that.png)
 
 ![Peeking page: simulated false alarm rate by number of looks](docs/images/nhin-tron.png)
-
-The GA4 purchase funnel is in progress: control totals and data traps have been measured on BigQuery, the analysis has not been done yet.
 
 ## Running it
 
@@ -72,7 +84,19 @@ To recompute everything from scratch:
 uv run explab all
 ```
 
-It downloads the raw data (Criteo about 311 MB, ASOS about 2.7 MB), builds the tables, checks them against control totals, runs the analyses and exports the results. It overwrites `reports/results/` and `data/published/` and takes a few minutes.
+It downloads the raw data (Criteo about 311 MB, ASOS about 2.7 MB), builds the tables, checks them against control totals, runs the analyses and exports the results. It overwrites `reports/results/` and `data/published/` and takes a few minutes. The funnel part is recomputed from the aggregates already in `data/published/ga4/` and needs no BigQuery.
+
+Only **re-extracting** the GA4 numbers from BigQuery needs a Google Cloud account of your own:
+
+```bash
+cp .env.example .env                              # fill in your Project ID
+uv run --env-file .env explab ga4 login           # sign in through the browser
+uv run --env-file .env explab ga4 dry-run         # estimate the bytes scanned, runs no query
+uv run --env-file .env explab ga4 check           # compare with the control totals
+uv run --env-file .env explab ga4 extract         # write data/published/ga4/
+```
+
+Every query carries a byte cap. The `.env` file is not committed.
 
 Code checks:
 
@@ -86,7 +110,9 @@ uv run pytest -m "not slow and not cloud"
 ```mermaid
 flowchart LR
     RAW[Criteo, ASOS<br/>raw data] --> DB[DuckDB<br/>control totals, aggregates]
+    BQ[GA4 sample<br/>on BigQuery] -- byte-capped queries --> AGG[data/published/ga4<br/>aggregates]
     DB --> ANA[Analysis scripts]
+    AGG --> ANA
     LIB[explab.stats] --> ANA
     SIM[Simulations with known truth] -. validate .-> LIB
     ANA --> RES[reports/results] --> PUB[data/published]
@@ -95,12 +121,12 @@ flowchart LR
 ```
 
 ```text
-src/explab/     library: stats/, simulate/, decision.py, the explab commands
-analysis/       one script per question
+src/explab/     library: stats/, simulate/, ga4/, decision.py, the explab commands
+analysis/       analysis scripts: a_ trust, b_ effects, c_ peeking, d_ funnel
 app/            Streamlit app
 sql/ga4/        BigQuery queries for the funnel
-data/published/ aggregate tables for the app
-reports/        reports and results/
+data/published/ aggregate tables for the app; ga4/ holds the funnel extract
+reports/        reports, the experiment design and results/
 tests/          tests, self-made fixtures, validation suite
 docs/           METHODS, design
 ```
@@ -113,6 +139,7 @@ docs/           METHODS, design
 | Own formulas in numpy and scipy | Calling statsmodels directly | They have to be validated; statsmodels is only the reference in tests |
 | Computing from per-group sums and cross-products | Loading 14 million rows into memory | No fourth moments, so Lin regression uses classical OLS errors, not sandwich errors |
 | Keeping the λ threshold and reporting segment A as failing, with sensitivity | Loosening the threshold so segment A passes | The headline result is weaker and needs a caveat everywhere |
+| Extracting GA4 aggregates once; app and analysis read files | Querying BigQuery on every use | Only the extracted cuts are available: there is no device by channel table |
 
 ## Limitations
 
@@ -122,6 +149,9 @@ docs/           METHODS, design
 - The 8 segments are inferred. Criteo has no user ID (duplicate rows are kept) and no timestamps.
 - In ASOS, 20 comparisons crossed 1.96 at some point and then lost significance. The truth is unknown, so we do not call them false alarms.
 - Coverage and Type I error figures hold only for the simulated setups.
+- The funnel shows where users stop, not why. The data is obfuscated, covers 67 days and includes the holiday season. The weekly view → add-to-cart rate goes from 35.4% down to 17.0%.
+- GA4 has recording gaps: in the period used, 25.3% of sessions with a purchase fall outside the closed funnel (they did not pass the earlier steps), and 33.1% of sessions have no known channel.
+- The designed experiment **has not been run**. More add-to-cart does not guarantee more revenue.
 - There is no public web link yet.
 
 ## Data sources and licenses
@@ -132,6 +162,6 @@ These datasets come from different companies and are not merged into one story. 
 |---|---|---|
 | [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift). Diemert, Betlei, Renaudin, Amini, *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018 | Causal inference, placebo splits | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **non-commercial**; derived numbers keep the same license |
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Peeking on real timestamps | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Funnel (in progress) | The official page states no data license; this repository holds only aggregates, no user identifiers |
+| [GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Funnel, experiment design | **Unverified**: the official page states no data license. This repository holds only aggregates, no user identifiers |
 
 Source code: [MIT](LICENSE). Aggregate tables: [data/published/LICENSE.md](data/published/LICENSE.md). The source authors do not endorse this project.

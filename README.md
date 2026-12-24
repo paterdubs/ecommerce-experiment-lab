@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-Công cụ giúp chuyên viên phân tích sản phẩm quyết định **một thử nghiệm A/B có đáng tin không, có nên tung bản mới không, và cần bao nhiêu người**.
+Công cụ giúp chuyên viên phân tích sản phẩm quyết định **một thử nghiệm A/B có đáng tin không, có nên tung bản mới không, và cần bao nhiêu người**. Dự án cũng phân tích một phễu mua hàng để chọn bước đáng thử.
 
 ![Trang kết luận thí nghiệm, mở sẵn với một ví dụ dùng số giả định](docs/images/ket-luan.png)
 
@@ -35,7 +35,20 @@ Ngưỡng được đặt trước lần chạy đầy đủ. 104 trong 110 phé
 
 Bảng đầy đủ: [reports/validation.md](reports/validation.md). Công thức và lý do: [docs/METHODS.md](docs/METHODS.md). Khuyến nghị cho người ra quyết định: [reports/recommendations.md](reports/recommendations.md).
 
-CI trên GitHub chạy 1.064 test nhanh; 44 test mô phỏng dài chạy riêng hằng tuần. Độ phủ mã 98,55%, riêng phần thống kê 99,53% (đo trên một bản clone sạch).
+CI trên GitHub chạy 1.180 test nhanh; 44 test mô phỏng dài chạy riêng hằng tuần; 24 test cần tài khoản BigQuery không nằm trong CI. Độ phủ mã 98,67%, riêng phần thống kê và luật kết luận 99,53% (đo trên một bản clone sạch; CI đòi ít nhất 85% và 95%).
+
+## Phễu mua hàng và một thí nghiệm nên thử
+
+Phễu cho biết bao nhiêu **phiên** (lượt ghé) đi tiếp từ bước này sang bước sau. Số ở đây là **mô tả**, không phải nhân quả, từ bộ GA4 mẫu đã làm mờ của Google, kỳ 26/11/2020–31/01/2021. Trước đó hành động thêm giỏ gần như không được ghi nên không dùng.
+
+- **Bước được chọn: xem sản phẩm → thêm vào giỏ.** Trong 54.315 phiên xem sản phẩm, 26,3% [25,9; 26,7] thêm giỏ (44.217 người). Bước này mất 40.025 phiên, hai bước sau mất 9.201 và 2.382.
+- Vào trang → xem sản phẩm mất nhiều hơn (213.043 phiên) nhưng không chọn, vì giả định nhiều lượt ghé không có ý định mua. Tiêu chí chọn được ghi sau khi đã thấy số tổng từng bước.
+- **Khoảng tin cậy phải tính theo người**, vì một người có nhiều phiên. Chia giả người thật thành hai nhóm, 20.000 lần mỗi chỉ số: tính theo người báo động giả 5,1 đến 5,2% (mong muốn 5%), coi mỗi phiên là một người thì tới 9,2%.
+- **Thí nghiệm đề xuất, chưa chạy:** nhận người 4 tuần (7 tuần cả chạy thử và chờ mua) để có ít nhất 80% cơ hội phát hiện tỷ lệ phiên có thêm giỏ tăng 10% tương đối (khoảng 2 điểm %). Cách tính: **theo phiên, nền tháng 1** (19,6%). Mức tăng 5% cần 14 tuần theo cùng cách tính. Tính **theo người** (người xem sản phẩm có thêm giỏ), **nền cả 67 ngày** (26,7%) và chỉ xem một lần thì mức 10% khoảng 2 tuần; bản thiết kế lấy tháng 1 cho thận trọng.
+
+15 số kiểm soát GA4, mỗi số tính bằng hai truy vấn viết độc lập, đều khớp. Chi tiết: [phân tích phễu](reports/results/notes_funnel.md), [bản thiết kế thí nghiệm](reports/experiment_design.md).
+
+![Trang phễu mua hàng: bước xem sản phẩm đến thêm giỏ được chọn](docs/images/pheu.png)
 
 ## Web có gì
 
@@ -45,13 +58,12 @@ CI trên GitHub chạy 1.064 test nhanh; 44 test mô phỏng dài chạy riêng 
 | Cần bao nhiêu người | Nhập tỷ lệ nền và mức muốn phát hiện, nhận cỡ mẫu và số tuần |
 | Nhìn trộm | Chọn số lần xem, thấy báo động giả tăng và biên tuần tự giữ nó |
 | Thí nghiệm thật | So ba cách đo trên Criteo, xem đoạn nào không dùng được |
+| Phễu mua hàng | Xem bước nào mất nhiều phiên nhất, lọc theo thiết bị hoặc kênh, mang tỷ lệ nền sang trang cỡ mẫu |
 | Phương pháp và giới hạn | Công thức, bảng kiểm chứng, nguồn |
 
 ![Trang thí nghiệm thật: so sánh ngây thơ với CACE ở đoạn A](docs/images/thi-nghiem-that.png)
 
 ![Trang nhìn trộm: mô phỏng báo động giả theo số lần xem](docs/images/nhin-tron.png)
-
-Phễu mua hàng trên GA4 đang làm: đã chốt số kiểm soát và đo các bẫy dữ liệu trên BigQuery, chưa có kết quả phân tích.
 
 ## Cách chạy
 
@@ -72,7 +84,19 @@ Muốn tính lại từ đầu:
 uv run explab all
 ```
 
-Lệnh này tải dữ liệu gốc (Criteo khoảng 311 MB, ASOS khoảng 2,7 MB), dựng bảng, đối chiếu số kiểm soát, phân tích và xuất số; ghi đè `reports/results/` và `data/published/`, mất vài phút.
+Lệnh này tải dữ liệu gốc (Criteo khoảng 311 MB, ASOS khoảng 2,7 MB), dựng bảng, đối chiếu số kiểm soát, phân tích và xuất số; ghi đè `reports/results/` và `data/published/`, mất vài phút. Phần phễu được tính lại từ số tổng hợp có sẵn trong `data/published/ga4/`, không cần BigQuery.
+
+Chỉ khi muốn **trích lại** số GA4 từ BigQuery mới cần tài khoản Google Cloud của riêng bạn:
+
+```bash
+cp .env.example .env                              # điền Project ID của bạn
+uv run --env-file .env explab ga4 login           # đăng nhập trên trình duyệt
+uv run --env-file .env explab ga4 dry-run         # ước lượng dung lượng quét, chưa chạy truy vấn
+uv run --env-file .env explab ga4 check           # đối chiếu số kiểm soát
+uv run --env-file .env explab ga4 extract         # ghi data/published/ga4/
+```
+
+Mỗi truy vấn đều có trần dung lượng. File `.env` không được commit.
 
 Kiểm tra mã:
 
@@ -86,7 +110,9 @@ uv run pytest -m "not slow and not cloud"
 ```mermaid
 flowchart LR
     RAW[Criteo, ASOS<br/>dữ liệu gốc] --> DB[DuckDB<br/>số kiểm soát, tổng hợp]
+    BQ[GA4 mẫu<br/>trên BigQuery] -- truy vấn có trần dung lượng --> AGG[data/published/ga4<br/>số tổng hợp]
     DB --> ANA[Script phân tích]
+    AGG --> ANA
     LIB[explab.stats] --> ANA
     SIM[Mô phỏng biết trước đáp án] -. kiểm chứng .-> LIB
     ANA --> RES[reports/results] --> PUB[data/published]
@@ -95,12 +121,12 @@ flowchart LR
 ```
 
 ```text
-src/explab/     thư viện: stats/, simulate/, decision.py, các lệnh explab
-analysis/       một script cho mỗi câu hỏi
+src/explab/     thư viện: stats/, simulate/, ga4/, decision.py, các lệnh explab
+analysis/       script phân tích: a_ độ tin cậy, b_ hiệu quả, c_ xem sớm, d_ phễu
 app/            web Streamlit
 sql/ga4/        truy vấn BigQuery cho phễu
-data/published/ số tổng hợp cho web
-reports/        báo cáo và results/
+data/published/ số tổng hợp cho web; ga4/ là bảng trích của phễu
+reports/        báo cáo, bản thiết kế thí nghiệm và results/
 tests/          test, dữ liệu tự tạo, bộ kiểm chứng
 docs/           METHODS, thiết kế
 ```
@@ -113,6 +139,7 @@ docs/           METHODS, thiết kế
 | Tự cài công thức bằng numpy, scipy | Gọi thẳng statsmodels | Phải tự kiểm chứng; statsmodels chỉ dùng để đối chiếu trong test |
 | Tính từ tổng và tích chéo của từng nhóm | Nạp 14 triệu dòng vào bộ nhớ | Không có mômen bậc bốn, nên sai số của hồi quy Lin là OLS cổ điển, không phải sandwich |
 | Giữ ngưỡng λ đã đặt, báo đoạn A là không đạt kèm độ nhạy | Nới ngưỡng cho đoạn A qua | Kết luận chính yếu hơn và phải ghi chú ở mọi nơi |
+| Trích số tổng hợp GA4 một lần, web và phân tích đọc file | Truy vấn BigQuery mỗi lần dùng | Chỉ xem được những cách chia đã trích: không có bảng chéo thiết bị với kênh |
 
 ## Hạn chế
 
@@ -122,6 +149,9 @@ docs/           METHODS, thiết kế
 - Việc tách 8 đoạn là suy luận. Criteo không có mã người dùng (dòng trùng được giữ nguyên) và không có thời gian.
 - Trên ASOS, 20 cặp so sánh từng vượt ngưỡng 1,96 rồi mất ý nghĩa. Không biết đáp án thật nên không gọi đó là báo động giả.
 - Độ phủ và sai lầm loại I chỉ đúng cho các cấu hình đã mô phỏng.
+- Phễu chỉ cho biết người dùng dừng ở đâu, không cho biết vì sao. Dữ liệu đã làm mờ, chỉ 67 ngày, có mùa lễ. Tỷ lệ xem → thêm giỏ theo tuần đi từ 35,4% xuống 17,0%.
+- GA4 ghi thiếu: trong kỳ dùng, 25,3% phiên có mua nằm ngoài phễu đóng (không đi đủ các bước trước); 33,1% phiên không rõ kênh.
+- Thí nghiệm ở bản thiết kế **chưa chạy**. Thêm giỏ tăng không bảo đảm doanh thu tăng.
 - Chưa có link web công khai.
 
 ## Nguồn dữ liệu và giấy phép
@@ -132,6 +162,6 @@ docs/           METHODS, thiết kế
 |---|---|---|
 | [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift). Diemert, Betlei, Renaudin, Amini, *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018 | Suy luận nhân quả, chia giả | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **phi thương mại**; số suy ra giữ cùng giấy phép |
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Xem sớm trên mốc thời gian thật | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [GA4 mẫu](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Phễu (đang làm) | Trang chính thức không ghi giấy phép dữ liệu; repo chỉ chứa số tổng hợp, không có mã người dùng |
+| [GA4 mẫu](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Phễu, thiết kế thí nghiệm | **Chưa xác minh**: trang chính thức không ghi giấy phép dữ liệu. Repo chỉ chứa số tổng hợp, không có mã người dùng |
 
 Mã nguồn: [MIT](LICENSE). Số tổng hợp: [data/published/LICENSE.md](data/published/LICENSE.md). Các tác giả nguồn không bảo trợ hay xác nhận dự án này.

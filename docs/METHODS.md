@@ -1,8 +1,8 @@
 # Phương pháp
 
-Mỗi phương pháp gồm: công thức, vì sao đúng, giả định, đã kiểm thế nào, khi nào không dùng được. Công thức ở đây viết theo mã trong `src/explab/stats/` và `src/explab/decision.py`.
+Mỗi phương pháp gồm: công thức, vì sao đúng, giả định, đã kiểm thế nào, khi nào không dùng được. Công thức ở đây viết theo mã trong `src/explab/stats/`, `src/explab/decision.py` và, cho phễu (mục 12–14), `sql/ga4/` cùng `analysis/d_*.py`.
 
-Số kiểm chứng lấy từ [reports/validation.md](../reports/validation.md) và `reports/results/validation_checks.csv`. "Độ phủ" là tỷ lệ lượt mô phỏng mà khoảng 95% chứa đáp án đúng; "sai lầm loại I" là tỷ lệ báo "có khác biệt" khi thật ra không có.
+Số kiểm chứng của thư viện lấy từ [reports/validation.md](../reports/validation.md) và `reports/results/validation_checks.csv`; số của phễu lấy từ `reports/results/d_*.csv` và `ga4_control.csv`. "Độ phủ" là tỷ lệ lượt mô phỏng mà khoảng 95% chứa đáp án đúng; "sai lầm loại I" là tỷ lệ báo "có khác biệt" khi thật ra không có.
 
 Ký hiệu: T là nhóm thử, C là nhóm chứng, E là người trong nhóm thử đã thấy quảng cáo, U là người trong nhóm thử chưa thấy, $n$ là số người, $z_q$ là điểm có xác suất đuôi trên bằng $q$.
 
@@ -111,7 +111,7 @@ Công suất: $P\left(Z \gt z_{\alpha/2}-|\delta|/SE\right)$. MDE: nghiệm số
 
 **Đã kiểm.** Cỡ mẫu khớp statsmodels (2,2e-15), công suất khớp sau quy đổi (1,1e-15), MDE khớp nghiệm giải độc lập (8,8e-13). Công suất mô phỏng ở mức thư viện tính cho 80%: 79,83% đến 80,05%.
 
-**Không dùng được khi.** Chỉ số không phải tỷ lệ; tỷ lệ rất hiếm; phân nhóm theo người nhưng đo theo phiên. Không tính "công suất" từ hiệu quả quan sát được: nó chỉ nhắc lại kết quả.
+**Không dùng được khi.** Chỉ số không phải tỷ lệ; tỷ lệ rất hiếm; phân nhóm theo người nhưng đo theo phiên mà không nhân hệ số thiết kế (mục 14). Không tính "công suất" từ hiệu quả quan sát được: nó chỉ nhắc lại kết quả.
 
 ## 6. ITT và CACE
 
@@ -167,7 +167,7 @@ Hiệu hai nhóm có $SE=\sqrt{\mathrm{Var}(R_T)+\mathrm{Var}(R_C)}$.
 
 **Giả định.** Người độc lập và được chia ngẫu nhiên; nhiều người mỗi nhóm; ai cũng có ít nhất một phiên.
 
-**Đã kiểm.** Khớp sai số theo cụm CR1 của statsmodels (8,2e-14). Độ phủ 94,86% đến 95,05%. Sai lầm loại I (10.000 người, 4 phiên mỗi người, tỷ lệ tăng theo số phiên): delta 5,12%, coi phiên độc lập 18,99%. Cấu hình 2 phiên, tỷ lệ gần đều: 5,17% và 6,29%. Đây là mô phỏng; **chưa đo trên GA4**.
+**Đã kiểm.** Khớp sai số theo cụm CR1 của statsmodels (8,2e-14). Độ phủ 94,86% đến 95,05%. Sai lầm loại I (10.000 người, 4 phiên mỗi người, tỷ lệ tăng theo số phiên): delta 5,12%, coi phiên độc lập 18,99%. Cấu hình 2 phiên, tỷ lệ gần đều: 5,17% và 6,29%. Đây là mô phỏng; phép đo trên người thật của GA4 ở mục 13.
 
 **Không dùng được khi.** Thử nghiệm làm đổi chính số phiên; vài người có số phiên cực lớn (bot). $R$ là trung bình theo phiên, khác "tỷ lệ trung bình mỗi người".
 
@@ -237,3 +237,94 @@ Giải ra $y_{0E}$, rồi $\mathrm{CACE}=y_E-y_{0E}$ và $\mathrm{ITT}=p\cdot\ma
 **Cho thấy gì.** Dấu dương giữ ở mọi kịch bản đã thử; độ lớn thì không. Với đoạn B, C, D, H, thử khoảng 800 trọng số không trọng số nào làm đặc trưng f3 cân bằng.
 
 **Không dùng được khi.** Nguyên nhân lệch thuộc dạng khác (ví dụ lấy mẫu theo chuyển đổi, hoặc khác nhau giữa hai nhóm): các khoảng này không bao phủ.
+
+## 12. Phễu mua hàng: phễu đóng và phễu mở
+
+Một **phiên** (lượt ghé) là một cặp (mã trình duyệt, mã phiên). Năm bước: vào trang, xem sản phẩm, thêm giỏ, bắt đầu thanh toán, mua.
+
+**Phễu đóng.** $T_k$ là tập thời điểm của hành động bước $k$ trong phiên:
+
+$$t_1=\min T_1,\qquad t_k=\min\lbrace t\in T_k : t\ge t_{k-1}\rbrace$$
+
+Phiên tới bước $k$ nếu tìm được đủ $t_1$ đến $t_k$. Hai thời điểm bằng nhau được tính là đúng thứ tự. Với $N_k$ là số phiên tới bước $k$:
+
+$$r_k=\frac{N_{k+1}}{N_k},\qquad L_k=N_k-N_{k+1}$$
+
+$r_k$ là tỷ lệ đi tiếp, $L_k$ là số phiên mất.
+
+**Phễu mở.** Chỉ hỏi phiên có hành động đó hay không, không xét bước trước. Tỷ lệ là số phiên có hành động chia cho **mọi** phiên.
+
+**Vì sao đúng.** Phễu đóng trả lời "ai đi từ bước này sang bước sau": tử số là tập con của mẫu số, nên tỷ lệ nằm giữa 0 và 1. Các bước của phễu mở không lồng nhau, nên chia bước này cho bước kia không phải tỷ lệ đi tiếp.
+
+**Chọn bước để thử.** Trong các bước mà người dùng đã xem sản phẩm, lấy bước có $L_k$ lớn nhất ở kỳ chính theo phễu đóng. Tiêu chí được ghi sau khi đã thấy số tổng từng bước. Đếm số phiên mất vốn ưu tiên bước đứng trước.
+
+**Giả định.** Hành động được ghi đủ và đúng giờ; một mã trình duyệt là một người; việc mua được xét trong cùng một phiên.
+
+**Đã kiểm.**
+
+- Truy vấn trong `sql/ga4/` được dịch sang DuckDB, chạy trên dữ liệu nhỏ tự tạo, so với đáp án viết sẵn và với quy tắc phiên viết lại bằng Python (`tests/test_ga4_sql.py`). Phép này không chứng minh BigQuery chạy giống hệt; cùng dữ liệu đó có bộ test chạy trên BigQuery thật, cần tài khoản và không nằm trong CI.
+- 15 số kiểm soát trên toàn bộ mẫu, mỗi số tính bằng hai truy vấn viết độc lập, đều khớp. `explab ga4 extract` không ghi file nếu bảng trích cộng lại không ra các số này.
+- Lựa chọn bước được thử với cách giải thích khác: bước xem → thêm giỏ mất nhiều nhất (trong ba bước được xét) ở 67 trên 67 ngày; bỏ người có hơn 5 phiên vẫn mất 39.046 phiên, bước đứng nhì 9.126; phải có 15.413 phiên thêm giỏ bị ghi thiếu mới đổi lựa chọn, trong khi kỳ chính chỉ ghi 14.290; 8 trên 8 nhóm thiết bị và kênh chọn cùng bước.
+
+**Số đo (mô tả, không nhân quả), kỳ 26/11/2020–31/01/2021, phễu đóng.** Xem → thêm giỏ 26,3% [25,9; 26,7] trên 54.315 phiên xem (44.217 người), mất 40.025 phiên.
+
+**Không dùng được khi.** Hành động không được ghi (từ 01 đến 25/11 chỉ 602 phiên đi tới thêm giỏ so với 20.949 phiên xem, nên đoạn này bị bỏ); người mua qua nhiều phiên (trong kỳ chính, 25,3% phiên có mua nằm ngoài phễu đóng); muốn biết vì sao người ta dừng, hoặc sửa bước đó có tăng doanh thu không.
+
+## 13. Tỷ lệ phễu theo người: delta method, hệ số thiết kế, A/A
+
+Mục 8 áp cho từng bước: người $i$ có $s_i$ phiên tới bước xuất phát, $x_i$ phiên đi tiếp. Người không có phiên nào ở bước xuất phát không được tính.
+
+$$R=\frac{\sum_i x_i}{\sum_i s_i},\quad d_i=x_i-R\ s_i,\quad SE_{\text{delta}}=\sqrt{\frac{\sum_i d_i^2}{(n-1)\ n\ \bar s^2}},\quad SE_{\text{session}}=\sqrt{\frac{R(1-R)}{\sum_i s_i}}$$
+
+$$\mathrm{DEFF}=\left(\frac{SE_{\text{delta}}}{SE_{\text{session}}}\right)^2$$
+
+$SE_{\text{session}}$ coi mỗi phiên là một người độc lập, và **sai** khi một người có nhiều phiên. DEFF là **hệ số thiết kế**: số phiên cần nhiều gấp bấy nhiêu lần so với khi các phiên độc lập. Khoảng đúng rộng gấp $\sqrt{\mathrm{DEFF}}$ lần khoảng tính theo phiên.
+
+**Vì sao đúng.** Đơn vị độc lập là người, nên phương sai được tính trên đại lượng $d_i$ của từng người (mục 8).
+
+**A/A trên người thật.** A/A là chia hai nhóm không nhận gì khác nhau, nên mọi chênh lệch "có ý nghĩa" là báo động giả. Người của kỳ chính được chia ngẫu nhiên (mỗi người vào một nhóm với xác suất 1/2), 20.000 lần cho mỗi chỉ số, seed cố định, kiểm định hai phía 5%.
+
+| Chỉ số (theo phiên) | Delta method | Coi phiên độc lập | DEFF |
+|---|---|---|---|
+| Phiên có mua trên mọi phiên | 5,1% | 6,5% | 1,13 |
+| Vào trang → xem | 5,2% | 9,2% | 1,33 |
+| Xem → thêm giỏ | 5,2% | 8,6% | 1,28 |
+| Thêm giỏ → thanh toán | 5,1% | 5,8% | 1,07 |
+| Thanh toán → mua | 5,1% | 5,5% | 1,03 |
+
+Sai số mô phỏng khoảng ±0,3 đến ±0,4 điểm %. Độ lệch chuẩn của z là 0,999 đến 1,007 với delta method (đúng thì bằng 1) và 1,02 đến 1,16 khi coi phiên độc lập.
+
+**Đã kiểm.** Phép tính vector hóa của A/A được đối chiếu với `stats/ratio.py` trên các lần chia đầu của mỗi chỉ số ở mỗi lần chạy; lệch thì script dừng. Kết quả: `reports/results/d_aa.csv`.
+
+**Giả định.** Người độc lập; nhiều người mỗi nhóm.
+
+**Không dùng được khi.** So thiết bị hay kênh với nhau thì chỉ xấp xỉ: phép so coi hai nhóm độc lập, nhưng một người có thể ở cả hai. A/A chia lại cùng một tập người, nên nói về cách phân nhóm, không nói về các mùa hay tập người khác.
+
+## 14. Cỡ mẫu cho chỉ số theo phiên khi chia theo người
+
+Dùng công thức mục 5, chia 50/50, rồi nhân hai hệ số. $n$ là số **phiên** mỗi nhóm:
+
+$$n=\mathrm{DEFF}\cdot I_{\text{seq}}\cdot\frac{(z_{\alpha/2}+z_{\beta})^2}{\delta^2}\big[p_C(1-p_C)+p_T(1-p_T)\big]$$
+
+DEFF ở mục 13; $I_{\text{seq}}$ là phần cộng thêm vì xem nhiều lần (mục 9). Số tuần = $2n$ chia cho số phiên mỗi tuần, làm tròn lên.
+
+**Vì sao đúng.** Phương sai tính theo người bằng DEFF lần phương sai tính như phiên độc lập, nên cần DEFF lần số phiên để giữ cùng sai số.
+
+**Số dùng trong [bản thiết kế thí nghiệm](../reports/experiment_design.md) (chưa chạy).** Chỉ số: phiên xem sản phẩm có thêm giỏ. MDE 10% tương đối, công suất 80%, DEFF 1,28, ba lần xem ở 50%, 75%, 100% với biên z 2,96; 2,36; 2,01 ($I_{\text{seq}}$ = 1,020).
+
+| Nền lấy từ (theo phiên) | Tỷ lệ nền | Phiên cần, hai nhóm | Tuần |
+|---|---|---|---|
+| 26/11–31/12 | 31,1% | 9.342 | 2 |
+| Cả 67 ngày | 26,3% | 11.850 | 3 |
+| Tháng 1 (dùng để lên kế hoạch) | 19,6% | 17.476 | 4 |
+| Tuần thấp nhất | 17,0% | 20.850 | 5 |
+
+Kế hoạch chốt tối đa 20.323 phiên (4 tuần theo lưu lượng tháng 1). Với nền tháng 1, cỡ đó cho công suất 86%.
+
+Con số "khoảng 2 tuần" thấy ở trang phễu là cách tính khác: chỉ số **theo người** (người xem sản phẩm có thêm giỏ), **nền cả kỳ** 26,7%, xem một lần, 8.884 người. Mỗi người một quan sát nên không cần DEFF.
+
+**Giả định.** DEFF của thí nghiệm bằng DEFF đo trên 67 ngày (thời gian khác thì số phiên mỗi người khác); tỷ lệ nền và lượng người không đổi; mọi người mới xem sản phẩm đều được đưa vào; thay đổi không làm đổi số phiên mỗi người.
+
+**Đã kiểm.** Công thức gốc khớp statsmodels (mục 5). Mã chưa có tham số riêng cho DEFF: tích $\mathrm{DEFF}\cdot I_{\text{seq}}$ được truyền qua `sequential_inflation`. Công suất khi nhân cả hai hệ số **chưa được mô phỏng riêng**; biên dừng cũng chưa được mô phỏng cho người quay lại nhiều lần. Chạy lại: `analysis/d_plan.py`.
+
+**Không dùng được khi.** Tỷ lệ nền của mùa chạy khác xa các kỳ trên (theo tuần, xem → thêm giỏ đi từ 35,4% xuống 17,0%); muốn chặn mức giảm nhỏ của chỉ số bảo vệ, vì lưu lượng này không đủ.
