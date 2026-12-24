@@ -51,7 +51,7 @@ CI on GitHub runs 1,064 fast tests; 44 long simulation tests run separately ever
 
 ![Peeking page: simulated false alarm rate by number of looks](docs/images/nhin-tron.png)
 
-The GA4 purchase funnel has not been run on real data: the SQL queries and self-made test data exist, results do not.
+The GA4 purchase funnel is in progress: control totals and data traps have been measured on BigQuery, the analysis has not been done yet.
 
 ## Running it
 
@@ -132,6 +132,6 @@ These datasets come from different companies and are not merged into one story. 
 |---|---|---|
 | [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift). Diemert, Betlei, Renaudin, Amini, *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018 | Causal inference, placebo splits | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **non-commercial**; derived numbers keep the same license |
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Peeking on real timestamps | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Funnel (not run yet) | The official page states no data license; no numbers from it are published here |
+| [GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Funnel (in progress) | The official page states no data license; this repository holds only aggregates, no user identifiers |
 
 Source code: [MIT](LICENSE). Aggregate tables: [data/published/LICENSE.md](data/published/LICENSE.md). The source authors do not endorse this project.

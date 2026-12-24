@@ -51,7 +51,7 @@ CI trên GitHub chạy 1.064 test nhanh; 44 test mô phỏng dài chạy riêng 
 
 ![Trang nhìn trộm: mô phỏng báo động giả theo số lần xem](docs/images/nhin-tron.png)
 
-Phễu mua hàng trên GA4 chưa chạy trên dữ liệu thật: đã có truy vấn SQL và dữ liệu tự tạo để kiểm tra, chưa có kết quả.
+Phễu mua hàng trên GA4 đang làm: đã chốt số kiểm soát và đo các bẫy dữ liệu trên BigQuery, chưa có kết quả phân tích.
 
 ## Cách chạy
 
@@ -132,6 +132,6 @@ docs/           METHODS, thiết kế
 |---|---|---|
 | [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift). Diemert, Betlei, Renaudin, Amini, *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018 | Suy luận nhân quả, chia giả | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): **phi thương mại**; số suy ra giữ cùng giấy phép |
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Xem sớm trên mốc thời gian thật | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [GA4 mẫu](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Phễu (chưa chạy) | Trang chính thức không ghi giấy phép dữ liệu; repo không công bố số nào từ nguồn này |
+| [GA4 mẫu](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Phễu (đang làm) | Trang chính thức không ghi giấy phép dữ liệu; repo chỉ chứa số tổng hợp, không có mã người dùng |
 
 Mã nguồn: [MIT](LICENSE). Số tổng hợp: [data/published/LICENSE.md](data/published/LICENSE.md). Các tác giả nguồn không bảo trợ hay xác nhận dự án này.

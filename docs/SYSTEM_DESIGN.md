@@ -131,7 +131,26 @@ Tính bằng DuckDB, rồi tính lại bằng pyarrow đọc thẳng file nén. 
 
 ASOS: 24.153 dòng, 78 thí nghiệm, 99 cặp so sánh, 788 dòng có phương sai trống hoặc bằng 0 ở ít nhất một nhóm.
 
-GA4: số kiểm soát **chưa đo**, sẽ chốt ngay sau lần đăng nhập đầu tiên và ghi vào mục này.
+GA4, toàn kỳ 01/11/2020–31/01/2021. Mỗi số tính bằng hai truy vấn viết độc lập và khớp nhau (`uv run --env-file .env explab ga4 check`):
+
+| Chỉ số | Giá trị |
+|---|---:|
+| Event | 4.295.584 |
+| Người (`user_pseudo_id`) | 270.154 |
+| Ngày | 92 |
+| Phiên | 360.129 |
+| Đơn có `transaction_id` rõ ràng | 4.451 |
+| Doanh thu các đơn đó (USD) | 307.640 |
+
+| Bước (số phiên) | Phễu đóng | Phễu mở |
+|---|---:|---:|
+| `session_start` | 354.857 | 354.857 |
+| `view_item` | 75.264 | 77.020 |
+| `add_to_cart` | 14.892 | 15.188 |
+| `begin_checkout` | 5.325 | 11.106 |
+| `purchase` | 2.802 | 4.848 |
+
+Các số trên để kiểm dữ liệu, **không dùng làm tỷ lệ phễu**: `add_to_cart` gần như không được ghi tới hết 25/11 (K19).
 
 SHA-256: file Criteo `2716e1bf…16dc`, file ASOS (CSV) `aa0cc3f8…ce22`. Mã đầy đủ đặt trong `config.py`.
 
@@ -161,11 +180,12 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 | K11 | ASOS: tỷ lệ chia dự kiến không được công bố | 4 cặp không gần 50/50; trong 95 cặp còn lại, 8 cặp có p < 0,001 nếu giả định 50/50 | Chỉ nói "nghi SRM nếu thiết kế là 50/50" |
 | K12 | ASOS: chỉ số tích lũy theo người | Phương sai và trung bình đổi theo thời gian; lượng thông tin chỉ tăng đều ở 12% số chuỗi | Kết quả tuần tự trên ASOS là xấp xỉ; kết luận chính lấy từ chỉ số nhị phân |
 | K13 | Phần thông tin quá nhỏ ở lần nhìn đầu | Ngưỡng O'Brien–Fleming ở mốc 1/14 vượt giới hạn số thực, làm hàm tìm nghiệm hỏng (đã gặp khi thử) | Dùng `norm.sf`/`isf`, chặn trên biên ở z = 10, có test riêng |
-| K14 | GA4: `traffic_source` là nguồn **đầu tiên của người dùng** | [Google ghi rõ](https://support.google.com/analytics/answer/7029846) | Gọi đúng tên "kênh thu hút lần đầu", không gọi là kênh của phiên |
-| K15 | GA4: dữ liệu đã làm mờ | [Google cảnh báo](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) có giá trị `<Other>`, NULL, chuỗi rỗng và tính nhất quán bị hạn chế | Đếm từng loại, hiện nhóm "không rõ" riêng |
-| K16 | GA4: phiên cần ghép hai khóa | `ga_session_id` chỉ duy nhất trong một người. Mức độ sai **chưa đo** | Khóa phiên là (`user_pseudo_id`, `ga_session_id`); đếm phần thiếu |
-| K17 | GA4: phễu mở và phễu đóng cho số khác nhau | **Chưa đo** | Báo cả hai, chọn phễu đóng có thứ tự thời gian làm chính |
-| K18 | GA4: một đơn có thể bị ghi nhiều lần | **Chưa đo** | Đếm đơn theo `transaction_id`, báo phần trùng và phần trống |
+| K14 | GA4: `traffic_source` không phải nguồn của phiên, và trong bộ mẫu này cũng không cố định theo người | [Google ghi](https://support.google.com/analytics/answer/7029846) đây là nguồn đầu tiên của người dùng, nhưng 42.260 người (15,6%) có hơn một giá trị; bỏ các giá trị đã làm mờ thì vẫn còn 20.224 người (7,5%) | Gọi là "kênh ghi ở `traffic_source`", lấy ở event đầu của phiên. Chỉ mô tả, không gán công cho kênh |
+| K15 | GA4: dữ liệu đã làm mờ | [Google cảnh báo](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) có giá trị `<Other>`, NULL, chuỗi rỗng và tính nhất quán bị hạn chế. Kênh không rõ ở 119.526 phiên (33,2%); thiết bị luôn rõ | Đếm từng loại, hiện nhóm "không rõ" riêng |
+| K16 | GA4: phiên cần ghép hai khóa | `ga_session_id` chỉ duy nhất trong một người. Dùng một mình thì gộp nhầm 10.584 phiên (2,9%). Không event nào thiếu khóa; 5.272 phiên (1,5%) không có `session_start` | Khóa phiên là (`user_pseudo_id`, `ga_session_id`); đếm phần thiếu |
+| K17 | GA4: phễu mở và phễu đóng cho số khác nhau | Bước mua: đóng 2.802, mở 4.848 phiên. 2.000 trong 2.046 phiên chênh nhau không có `add_to_cart`, phần lớn do K19 | Báo cả hai, chọn phễu đóng có thứ tự thời gian làm chính |
+| K18 | GA4: một đơn có thể bị ghi nhiều lần | Cộng mọi event mua ra 362.165 USD thay vì 307.640: 22.708 là event trùng, 31.817 là 906 event không có mã đơn rõ (có thể là đơn thật). 15 mã đơn dùng chung giữa hai người | Đếm đơn theo `transaction_id`, báo phần trùng và phần trống. Phễu đếm theo phiên nên không bị ảnh hưởng |
+| K19 | GA4: `add_to_cart` gần như không được ghi từ 01 đến 25/11/2020 | 18 ngày bằng 0; phễu đóng của đoạn này chỉ có 95 phiên mua trong khi 1.223 phiên có event mua. Từ 26/11 ngày nào cũng có. Nguyên nhân chưa rõ | Phân tích phễu trên 26/11/2020–31/01/2021, luôn kèm số cả kỳ để đối chiếu (xem §5) |
 
 ## 5. Định nghĩa
 
@@ -187,9 +207,10 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 - Hai event cùng dấu thời gian được tính là đúng thứ tự (so sánh "lớn hơn hoặc bằng").
 - Mỗi bước của phễu đóng lấy event sớm nhất không trước bước liền trước, nên chuỗi "thêm giỏ, xem hàng, thêm giỏ" vẫn đạt bước thêm giỏ.
 - Phiên không có `session_start` không vào phễu đóng, nhưng vẫn được đếm trong phễu mở. Phễu mở là số phiên có event đó, không xét bước trước.
-- Phiên qua nửa đêm không bị tách. Ngày, thiết bị và kênh thu hút lần đầu của phiên lấy ở event đầu tiên. Kênh là `source / medium`.
+- Phiên qua nửa đêm không bị tách. Ngày, thiết bị và kênh ghi ở `traffic_source` của phiên lấy ở event đầu tiên. Kênh là `source / medium`.
 - "Không rõ" gồm NULL, chuỗi rỗng, `<Other>`, `(not set)` và `(data deleted)`. Các loại này gộp thành một nhóm khi báo cáo và được đếm riêng khi kiểm tra dữ liệu. Kênh là "không rõ" khi `source` hoặc `medium` không rõ.
 - Đơn hàng cần `transaction_id` rõ ràng. Doanh thu của một đơn tính một lần, lấy ở event sớm nhất. Event mua hàng không có mã được báo riêng.
+- **Kỳ phân tích chính: 26/11/2020–31/01/2021 (67 ngày)**, theo ngày bắt đầu phiên. Quy tắc: ngày đầu tiên mà từ đó trở đi, ngày nào số event `add_to_cart` cũng đạt ít nhất 5% số event `view_item`. Quy tắc đặt sau khi xem số event theo ngày, trước khi tính tỷ lệ phễu theo thiết bị hay kênh. Kỳ này có Black Friday và Giáng sinh nên tỷ lệ không đại diện cho cả năm.
 - "Phiên có mua" trong `ga4_user_ratio` là phiên có event `purchase`, không đòi đi hết phễu đóng.
 
 Mặc định: kiểm định hai phía, α = 0,05, power 80%. SRM dùng ngưỡng p < 0,001 vì kiểm tra lặp lại nhiều lần.
@@ -330,7 +351,7 @@ Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 
 
 **D. Phễu (GA4)**
 - D1. Tỷ lệ qua từng bước, phễu mở và đóng, kèm khoảng tin cậy tính theo người.
-- D2. Theo thiết bị và kênh thu hút lần đầu. Phân biệt "nhóm này tệ hơn" với "nhóm này đông hơn".
+- D2. Theo thiết bị và kênh ghi ở `traffic_source`. Phân biệt "nhóm này tệ hơn" với "nhóm này đông hơn".
 - D3. Tỷ lệ nền, phương sai và số người mỗi ngày để đưa vào bản thiết kế thí nghiệm.
 - D4. A/A trên người dùng thật để kiểm tra delta method.
 
