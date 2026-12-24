@@ -28,7 +28,7 @@ def answer() -> None:
         st.header(
             "So người “đã thấy” với “chưa thấy” quảng cáo phóng đại hiệu quả "
             f"{num(visit.naive_over_cace, 1)} lần (vào trang) và "
-            f"{num(conversion.naive_over_cace, 1)} lần (mua hàng).",
+            f"{num(conversion.naive_over_cace, 1)} lần (chuyển đổi).",
             anchor=False,
         )
         st.write(

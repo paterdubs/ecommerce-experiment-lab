@@ -25,7 +25,7 @@ def _criteo() -> None:
     st.markdown("**1. Chia giả người dùng Criteo (A/A): hai nhóm chắc chắn giống nhau**")
     st.markdown(
         f"Xem {LOOKS_SHOWN} lần với ngưỡng 1,96, báo động giả {pct(fixed[0].false_alarm_rate)} "
-        f"(vào trang) và {pct(fixed[1].false_alarm_rate)} (mua hàng). Với biên O'Brien-Fleming "
+        f"(vào trang) và {pct(fixed[1].false_alarm_rate)} (chuyển đổi). Với biên O'Brien-Fleming "
         f"còn {pct(safe[0].false_alarm_rate)} và {pct(safe[1].false_alarm_rate)}."
     )
     by_look = load("c_aa_by_look")
@@ -54,7 +54,7 @@ def _criteo_details(rates) -> None:
         looks = sorted(rates.looks.unique())
         table = {"Số lần xem": [str(k) for k in looks]}
         for rule, title in RULES.items():
-            table[f"{title} (vào trang / mua)"] = [
+            table[f"{title} (vào trang / chuyển đổi)"] = [
                 " / ".join(
                     pct(one(rates, looks=k, rule=rule, outcome=o).false_alarm_rate)
                     for o in ("visit", "conversion")

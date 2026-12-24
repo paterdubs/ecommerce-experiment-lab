@@ -88,7 +88,7 @@ def three_ways_section() -> None:
                     "Gấp, độ nhạy",
                 ],
                 "Vào trang": _cells(rows["visit"]),
-                "Mua hàng": _cells(rows["conversion"]),
+                "Chuyển đổi": _cells(rows["conversion"]),
             },
             hide_index=True,
         )
@@ -139,7 +139,7 @@ def _scenario_table(table: str, value: float, measured: pd.Series) -> None:
         {
             "Kịch bản đang chọn": ["ITT (điểm %)", "CACE (điểm %)", "Ngây thơ gấp CACE"],
             "Vào trang": cells["visit"],
-            "Mua hàng": cells["conversion"],
+            "Chuyển đổi": cells["conversion"],
         },
         hide_index=True,
     )
@@ -180,7 +180,8 @@ def scenarios_section() -> None:
     visit_zero, conversion_zero = (one(zero, outcome=o).lambda_at_zero_effect for o, _ in OUTCOMES)
     small_print(
         f"{NOT_A_CI}: chưa thử hai kịch bản cùng lúc. Theo kịch bản thiếu người, hiệu quả chỉ "
-        f"mất khi λ xuống {num(visit_zero, 2)} (vào trang) hoặc {num(conversion_zero, 2)} (mua "
-        f"hàng), thấp hơn nhiều so với λ đo được {num(measured.segment_lambda, 3)}, khoảng 99% "
+        f"mất khi λ xuống {num(visit_zero, 2)} (vào trang) hoặc {num(conversion_zero, 2)} "
+        f"(chuyển đổi), thấp hơn nhiều so với λ đo được "
+        f"{num(measured.segment_lambda, 3)}, khoảng 99% "
         f"{interval(measured.segment_lambda_ci99_low, measured.segment_lambda_ci99_high, 3)}."
     )

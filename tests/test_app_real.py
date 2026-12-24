@@ -91,7 +91,7 @@ def test_first_screen_answers_with_the_published_ratios():
     at = open_page(REAL)
     visit, conversion = (row("b_effects", segment="A", outcome=o) for o in ("visit", "conversion"))
     assert f"{vn(visit.naive_over_cace, 1)} lần (vào trang)" in at.header[0].value
-    assert f"{vn(conversion.naive_over_cace, 1)} lần (mua hàng)" in at.header[0].value
+    assert f"{vn(conversion.naive_over_cace, 1)} lần (chuyển đổi)" in at.header[0].value
     assert "lấy mẫu lại" in everything(at)
     assert "133" not in everything(at)
 
@@ -114,7 +114,7 @@ def test_every_effect_of_segment_a_carries_the_flag_and_the_range(section):
 def test_three_ways_match_the_results():
     at = open_page(REAL)
     table = at.table[0].value
-    for column, outcome in (("Vào trang", "visit"), ("Mua hàng", "conversion")):
+    for column, outcome in (("Vào trang", "visit"), ("Chuyển đổi", "conversion")):
         r = row("b_effects", segment="A", outcome=outcome)
         cells = list(table[column])
         assert cells[0].startswith(vn(100 * r.diff_t_minus_c, 3))
@@ -149,7 +149,7 @@ def test_every_scenario_shows_its_own_row():
         at.radio(key="kichban").set_value(label).run()
         assert not at.exception and not at.error
         table = at.table[0].value
-        for column, outcome in (("Vào trang", "visit"), ("Mua hàng", "conversion")):
+        for column, outcome in (("Vào trang", "visit"), ("Chuyển đổi", "conversion")):
             expected = scenario_values(label, outcome)
             assert list(table[column]) == [
                 vn(100 * expected.itt, 3),

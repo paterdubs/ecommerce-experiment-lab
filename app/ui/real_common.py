@@ -11,7 +11,7 @@ DIAGNOSIS = {
     "consistent_with_random_assignment": "phù hợp với phân nhóm ngẫu nhiên",
     "not_distinguishable": "không phân biệt được",
 }
-OUTCOMES = (("visit", "Vào trang (visit)"), ("conversion", "Mua hàng (chuyển đổi)"))
+OUTCOMES = (("visit", "Vào trang (visit)"), ("conversion", "Chuyển đổi"))
 NOT_MET = "Đoạn A không đạt tiêu chí λ"
 NOT_A_CI = "Độ nhạy (không phải khoảng tin cậy)"
 

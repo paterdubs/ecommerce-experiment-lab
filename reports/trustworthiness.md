@@ -98,7 +98,7 @@ Tài liệu này kiểm tra một câu hỏi khác: từng đoạn, và có dùn
 ## Giới hạn
 
 - **"Không thấy lệch" không phải bằng chứng là không lệch.** Trong một mô phỏng biết trước đáp án, dữ liệu bị lấy mẫu theo visit và 2% thấy quảng cáo, phép chẩn đoán λ chỉ bắt đúng 67% trong 200 lượt. Các lượt còn lại báo "phù hợp với phân nhóm ngẫu nhiên".
-- Giả thuyết 3 mới thử ở một dạng. Chưa thử lấy mẫu theo chuyển đổi (mua hàng), hoặc tỷ lệ giữ lại khác nhau giữa hai nhóm.
+- Giả thuyết 3 mới thử ở một dạng. Chưa thử lấy mẫu theo chuyển đổi, hoặc tỷ lệ giữ lại khác nhau giữa hai nhóm.
 - Chỉ so được những đặc trưng có trong dữ liệu.
 - Ở đoạn C và D, các đặc trưng không hoàn toàn thống nhất về một giá trị λ (p = 0,011 và 0,017).
 - Phép chia giả chỉ dùng nhóm thử nên mỗi phần nhỏ hơn một chút so với hai nhóm thật.

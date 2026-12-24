@@ -16,7 +16,7 @@ Chỉ đoạn A được dùng để nói quảng cáo **gây ra** thay đổi. 
 
 ## 1. So hai nhóm bốc thăm, không so người thấy với người không thấy
 
-Trước khi chạy, bốc thăm giữ lại một nhóm không được xem quảng cáo. Đoạn A có 5.571.799 người ở nhóm được xem (146.766 người thật sự thấy) và 983.259 người ở nhóm giữ lại. **Visit** là vào trang nhà quảng cáo, **chuyển đổi** là mua hàng. **Điểm %** là hiệu hai tỷ lệ (2% lên 3% là 1 điểm %). Trong ngoặc là **khoảng 95%**, vùng sai số do ngẫu nhiên.
+Trước khi chạy, bốc thăm giữ lại một nhóm không được xem quảng cáo. Đoạn A có 5.571.799 người ở nhóm được xem (146.766 người thật sự thấy) và 983.259 người ở nhóm giữ lại. **Visit** là vào trang nhà quảng cáo, **chuyển đổi** là một hành động được tính là thành công (nguồn không nói là gì). **Điểm %** là hiệu hai tỷ lệ (2% lên 3% là 1 điểm %). Trong ngoặc là **khoảng 95%**, vùng sai số do ngẫu nhiên.
 
 | Đoạn A (không đạt λ), điểm % | Visit | Chuyển đổi |
 |---|---|---|
