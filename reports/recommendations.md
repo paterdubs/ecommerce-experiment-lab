@@ -16,7 +16,7 @@ Chỉ đoạn A được dùng để nói quảng cáo **gây ra** thay đổi. 
 
 ## 1. So hai nhóm bốc thăm, không so người thấy với người không thấy
 
-Trước khi chạy, bốc thăm giữ lại một nhóm không được xem quảng cáo. Đoạn A có 5.571.799 người ở nhóm được xem (146.766 người thật sự thấy) và 983.259 người ở nhóm giữ lại. **Visit** là vào trang nhà quảng cáo, **chuyển đổi** là một hành động được tính là thành công (nguồn không nói là gì). **Điểm %** là hiệu hai tỷ lệ (2% lên 3% là 1 điểm %). Trong ngoặc là **khoảng 95%**, vùng sai số do ngẫu nhiên.
+Trước khi chạy, bốc thăm giữ lại một nhóm không được xem quảng cáo. Đoạn A có 5.571.799 người ở nhóm được xem (146.766 người thật sự thấy) và 983.259 người ở nhóm giữ lại. **Visit** là vào trang nhà quảng cáo, **chuyển đổi** là một hành động đích mà nguồn không nói là gì. **Điểm %** là hiệu hai tỷ lệ (2% lên 3% là 1 điểm %). Trong ngoặc là **khoảng 95%**, vùng sai số do ngẫu nhiên.
 
 | Đoạn A (không đạt λ), điểm % | Visit | Chuyển đổi |
 |---|---|---|
@@ -38,7 +38,7 @@ So hai nhóm trên đặc điểm có từ trước thí nghiệm; lệch rõ th
 
 Chúng tôi chia 983.259 người Criteo không được xem quảng cáo thành hai nhóm giả, lặp 20.000 lần, nên biết chắc không có khác biệt. Xem 14 lần và dừng ngay khi "có ý nghĩa" theo ngưỡng thường dùng (1,96) thì **báo động giả** (báo có khác biệt khi không có) ở 22,3% số lần với visit và 21,8% với chuyển đổi (±0,6 điểm %), thay vì 5%. Ngưỡng **O'Brien-Fleming**, rất khắt khe lúc đầu và nới dần, giữ ở 5,1% và 4,8% (±0,3). Các "ngày" ở đây là giả vì dữ liệu không có thời gian. Ở ASOS, có mốc thời gian thật, 46 trong 99 cặp so sánh từng "có ý nghĩa" theo 1,96; 20 cặp trong đó không còn ở mốc cuối. Đáp án thật không ai biết.
 
-**Cái giá:** phải ước tính trước số người tối đa, và số này tăng 4,2% so với chỉ xem một lần. Nếu chắc chắn chỉ đọc một lần ở cuối thì không cần.
+**Cái giá:** phải định trước số người tối đa, lớn hơn 4,2% so với chỉ xem một lần.
 
 ## 4. Tận dụng thông tin có từ trước
 
@@ -52,7 +52,7 @@ Dùng hoạt động trước thí nghiệm để lọc bớt dao động của 
 
 **Thử gì:** đưa nút thêm giỏ, giá, kích cỡ, tình trạng còn hàng lên màn hình đầu trang sản phẩm; không đổi giá. Đây là **giả thuyết của người thiết kế**: dữ liệu không cho biết vì sao người ta dừng, nên quan sát vài người dùng thật trước. Thí nghiệm **chưa chạy**.
 
-**Cần bao lâu** (giả định lưu lượng như bộ mẫu)**:** **4 tuần** chia đôi người xem (7 tuần cả chạy thử và chờ mua) để có ít nhất 8 trên 10 cơ hội phát hiện tỷ lệ thêm giỏ tăng 10% (khoảng 2 điểm %), **tính theo phiên, nền tháng 1** (19,6%); mức tăng 5% thì cần 14 tuần. Tính theo người, nền cả 67 ngày (26,7%), không xem sớm thì mức 10% chỉ khoảng 2 tuần; chúng tôi lấy tháng 1 cho thận trọng (nền thấp hơn, không có mùa lễ). Lấy mua hàng làm chỉ số chính (theo người, mua trong 14 ngày, nền tháng 1) thì mức 10% cần 28 tuần.
+**Cần bao lâu** (giả định lưu lượng như bộ mẫu)**:** **4 tuần** chia đôi người xem (7 tuần cả chạy thử và chờ mua) để có ít nhất 8 trên 10 cơ hội phát hiện tỷ lệ thêm giỏ tăng 10% (khoảng 2 điểm %), **tính theo phiên, nền tháng 1** (19,6%); mức tăng 5% thì cần 14 tuần. Tính theo người, nền cả 67 ngày (26,7%), không xem sớm thì mức 10% chỉ khoảng 2 tuần; tháng 1 thận trọng hơn (nền thấp, không mùa lễ). Lấy mua hàng làm chỉ số chính (theo người, mua trong 14 ngày, nền tháng 1) thì mức 10% cần 28 tuần.
 
 **Hạn chế:**
 
@@ -61,4 +61,4 @@ Dùng hoạt động trước thí nghiệm để lọc bớt dao động của 
 - Dữ liệu đã làm mờ và ghi thiếu: trước 26/11 gần như không ghi thêm giỏ (nên bỏ thời gian đó); trong kỳ dùng, 25,3% phiên có mua không đi đủ các bước.
 - Thêm giỏ không phải mua, và 4 tuần không loại trừ được mua giảm nhẹ: tỷ lệ người mua trong 14 ngày (nền tháng 1: 3,0%) phải giảm 23% so với nền thì mới thấy được 8 trên 10 lần.
 
-Chi tiết: [bản thiết kế thí nghiệm](experiment_design.md), [số liệu gốc](results/). Bài học từ dữ liệu công khai, không phải đánh giá Criteo, ASOS hay Google; đừng dùng số này cho nơi khác khi chưa đo lại.
+Chi tiết: [bản thiết kế thí nghiệm](experiment_design.md), [số liệu gốc](results/). Không phải đánh giá Criteo, ASOS hay Google; nơi khác phải tự đo.
