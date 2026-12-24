@@ -1,0 +1,27 @@
+{
+ "single_look": {
+  "type_one": 0.050311,
+  "power": 0.799909,
+  "average_information": 1.0
+ },
+ "daily_1_96": {
+  "type_one": 0.220671,
+  "power": 0.871101,
+  "average_information": 0.4705802857142857
+ },
+ "obrien_fleming": {
+  "type_one": 0.050296,
+  "power": 0.783141,
+  "average_information": 0.7635745
+ },
+ "pocock": {
+  "type_one": 0.050323,
+  "power": 0.697826,
+  "average_information": 0.6845890714285714
+ },
+ "msprt": {
+  "type_one": 0.00975,
+  "power": 0.48428,
+  "average_information": 0.8268515714285715
+ }
+}

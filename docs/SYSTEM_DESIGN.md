@@ -264,7 +264,7 @@ Kết quả đo (cột U–C tính theo đơn vị SMD):
 | H | 0,087 | 0,097 | 0,006 | 6,00% và 5,94% | λ gần 0 |
 | E, F, G | ≤ 0,014 | ≤ 0,008 | trong sai số | gần 0% | Quá ít người thấy quảng cáo để phân biệt |
 
-Hệ quả: khi $\lambda = 0$ thì ITT = tỷ lệ thấy × (E − C), tức CACE tự động bằng so sánh ngây thơ. Dữ liệu khớp: ở C, CACE 0,351 và ngây thơ 0,348. Nhìn thì tưởng so sánh ngây thơ đúng, thật ra cả hai cùng sai.
+Hệ quả: khi $\lambda = 0$ thì ITT = tỷ lệ thấy × (E − C), tức CACE tự động bằng so sánh ngây thơ. Dữ liệu khớp: ở C, với visit, CACE là 35,1 điểm % và ngây thơ là 34,8 điểm %. Nhìn thì tưởng so sánh ngây thơ đúng, thật ra cả hai cùng sai.
 
 **Mức chắc chắn.** Số đo là chắc. Nguyên nhân là giả thuyết: có thể do cách ghi nhận hoặc cách lấy mẫu khi công bố. Giả thuyết khác, là lấy mẫu theo nhãn `visit` với cùng một tỷ lệ ở hai nhóm, đã thử và không giải thích được: không trọng số nào cân bằng được `f3` ở B, C, D, H. Riêng đoạn A thì giả thuyết này giải thích được: tính người không visit 1,5 lần thì λ = 1,001 (`reports/trustworthiness.md`). Trọng số đó chọn sau khi xem số nên chỉ là giả thuyết, nhưng độ nhạy của hiệu quả đoạn A phải xét cả trường hợp này. [Bài báo gốc](https://ar5iv.labs.arxiv.org/html/2111.10106) báo cáo kiểm tra tính ngẫu nhiên không bác bỏ (p = 0,137), và [một bài năm 2026](https://arxiv.org/html/2604.06123) dựa vào AUC 0,509 để kết luận gần ngẫu nhiên. AUC trên toàn bộ dữ liệu dễ bỏ sót vấn đề này vì chỉ 3,6% nhóm thử thấy quảng cáo. Không viết "lần đầu phát hiện"; viết "chưa tìm thấy tài liệu nào nhắc tới".
 
@@ -289,7 +289,7 @@ Kết quả đo ở đoạn A, 6.555.058 người:
 | So sánh ngây thơ (điểm %) | 35,4 | 10,98 |
 | Ngây thơ gấp CACE | **3,5 lần** | **2,2 lần** |
 
-Lý do phóng đại: người thấy quảng cáo vốn đã hay vào trang. Không có quảng cáo thì họ vẫn có tỷ lệ visit ước tính 27%, gấp 12 lần nhóm chứng. Khoảng của CACE đã tính cả sai số mẫu số. Vì đoạn A không đạt tiêu chí λ, các số này luôn đi kèm độ nhạy (`reports/results/notes_effects.md`): ITT visit 0,136 đến 0,266, ITT chuyển đổi 0,067 đến 0,131; dấu dương và mức phóng đại giữ nguyên ở mọi kịch bản đã thử.
+Lý do phóng đại: người thấy quảng cáo vốn đã hay vào trang. Không có quảng cáo thì họ vẫn có tỷ lệ visit ước tính 27%, gấp 12 lần nhóm chứng. Khoảng của CACE đã tính cả sai số mẫu số. Vì đoạn A không đạt tiêu chí λ, các số này luôn đi kèm độ nhạy (`reports/results/notes_effects.md`): ITT visit 0,136 đến 0,266, ITT chuyển đổi 0,067 đến 0,131; ở mọi kịch bản đã thử, dấu vẫn dương và so sánh ngây thơ vẫn gấp CACE nhiều lần (visit 3,5 đến 4,4; chuyển đổi 2,2 đến 2,4).
 
 **Giảm phương sai.** So ba cách trên đoạn A: không hiệu chỉnh; CUPED với một biến; hồi quy đầy đủ có tương tác theo Lin (2013), trong đó hồi quy riêng từng nhóm rồi dự đoán tại trung bình chung. Thử nhanh: hồi quy giảm phương sai 28% với visit và 15% với chuyển đổi, ước lượng gần như không đổi (0,266 → 0,263). Trên dữ liệu gộp, cùng phép hiệu chỉnh làm ITT visit giảm 25% (1,034 → 0,773): hiệu chỉnh mà ước lượng nhảy mạnh là dấu hiệu nhóm không cân bằng.
 
@@ -318,6 +318,8 @@ So sánh đã thử, mô phỏng 200.000 lượt, 14 lần nhìn đều nhau:
 | Alpha spending, O'Brien–Fleming | 5,0% | 78,2% | 76% |
 | Alpha spending, Pocock | 5,0% | 69,6% | 69% |
 | mSPRT | 1,0% | 48,3% | 83% |
+
+Bảng này là mô phỏng khám phá lúc thiết kế và không có file nguồn trong repo. Kiểm toán số (`reports/number_audit.md`) tính lại bằng tích phân số và 1.000.000 lượt mô phỏng: sai lầm loại I và power chênh tối đa khoảng 0,14 điểm % so với tích phân số, cỡ mẫu trung bình của Pocock là 68% thay vì 69%. Tham số trộn của mSPRT không được ghi; lần tính lại dùng phương sai trộn bằng bình phương hiệu quả thiết kế.
 
 Chọn O'Brien–Fleming: gần như không mất power mà dừng sớm hơn. Cái giá là phải định trước cỡ mẫu tối đa. mSPRT không cần định trước nhưng yếu hơn nhiều trong tình huống này; giữ nó trong mô phỏng để so, không đưa vào công cụ kết luận.
 

@@ -1,0 +1,47 @@
+{
+ "people": 983259,
+ "seed": 41227,
+ "runs": 20000,
+ "visit_7": {
+  "successes": 21983,
+  "every_look_1_96": 0.16975,
+  "final_look_only": 0.05135,
+  "obrien_fleming": 0.05145,
+  "pocock": 0.04905
+ },
+ "visit_14": {
+  "successes": 21983,
+  "every_look_1_96": 0.2181,
+  "final_look_only": 0.04865,
+  "obrien_fleming": 0.04685,
+  "pocock": 0.0488
+ },
+ "visit_28": {
+  "successes": 21983,
+  "every_look_1_96": 0.27285,
+  "final_look_only": 0.04965,
+  "obrien_fleming": 0.04875,
+  "pocock": 0.04915
+ },
+ "conversion_7": {
+  "successes": 3389,
+  "every_look_1_96": 0.16705,
+  "final_look_only": 0.04915,
+  "obrien_fleming": 0.0508,
+  "pocock": 0.05095
+ },
+ "conversion_14": {
+  "successes": 3389,
+  "every_look_1_96": 0.2146,
+  "final_look_only": 0.04835,
+  "obrien_fleming": 0.04885,
+  "pocock": 0.04845
+ },
+ "conversion_28": {
+  "successes": 3389,
+  "every_look_1_96": 0.27755,
+  "final_look_only": 0.04855,
+  "obrien_fleming": 0.0499,
+  "pocock": 0.0508
+ }
+}

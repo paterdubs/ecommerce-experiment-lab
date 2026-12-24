@@ -1,0 +1,83 @@
+{
+ "proportions": {
+  "runs": 200000,
+  "result": {
+   "difference_balanced": 0.94963,
+   "difference_rare_85_15": 0.94895,
+   "relative_lift_balanced": 0.950495,
+   "relative_lift_85_15": 0.950575
+  }
+ },
+ "instrument": {
+  "runs": 200000,
+  "result": {
+   "itt_rare_85_15": 0.949965,
+   "cace_rare_85_15": 0.949915,
+   "itt_balanced": 0.95011,
+   "cace_balanced": 0.95031
+  }
+ },
+ "repeated_intervals": {
+  "runs": 100000,
+  "result": {
+   "obrien_fleming_5": 0.94873,
+   "fixed_1_96_5": 0.85573,
+   "obrien_fleming_14": 0.95094,
+   "fixed_1_96_14": 0.78082
+  }
+ },
+ "verdicts": {
+  "runs": 100000,
+  "result": {
+   "looks1_share50": {
+    "either": 0.05036,
+    "ship": 0.02488,
+    "harm": 0.02548
+   },
+   "looks1_share85": {
+    "either": 0.04954,
+    "ship": 0.02818,
+    "harm": 0.02136
+   },
+   "looks14_share50": {
+    "either": 0.04982,
+    "ship": 0.02517,
+    "harm": 0.02465
+   },
+   "looks14_share85": {
+    "either": 0.05134,
+    "ship": 0.03021,
+    "harm": 0.02113
+   }
+  }
+ },
+ "sessions": {
+  "runs": 40000,
+  "result": {
+   "default": {
+    "delta": 0.0491,
+    "session": 0.1944
+   },
+   "mild": {
+    "delta": 0.049975,
+    "session": 0.062575
+   }
+  }
+ },
+ "label_sampled": {
+  "runs": 2000,
+  "result": {
+   "anomalous": 0.6485,
+   "consistent": 0.3515
+  }
+ },
+ "small_sample": {
+  "runs": 2000,
+  "result": {
+   "not_distinguishable": 0.781,
+   "consistent": 0.21,
+   "anomalous": 0.005,
+   "control_missing": 0.004
+  }
+ }
+}

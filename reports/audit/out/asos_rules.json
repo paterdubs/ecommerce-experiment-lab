@@ -1,0 +1,23 @@
+{
+ "comparisons_whose_looks_differ_from_published": 0,
+ "binary_points_outside_the_looks": 269,
+ "published": {
+  "naive_ever": 46,
+  "naive_lost": 20,
+  "new_data_ever": 45,
+  "new_data_lost": 19
+ },
+ "every_point": {
+  "ever": 46,
+  "lost": 20
+ },
+ "looks_only": {
+  "ever": 45,
+  "lost": 19
+ },
+ "adds": {
+  "ever": 45,
+  "lost": 19
+ },
+ "pairs_in_adds_but_not_looks": []
+}

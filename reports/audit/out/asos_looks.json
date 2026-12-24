@@ -1,0 +1,14 @@
+{
+ "rows": 5768,
+ "comparisons": 99,
+ "points_dropped_by_min_step": 269,
+ "comparisons_with_other_row_count": 0,
+ "at_least_14_looks": 85,
+ "fewer_than_5_looks": 6,
+ "largest_gap": {
+  "time_since_start": 0.0,
+  "information_fraction": 4.999212155354371e-11,
+  "z": 0.0,
+  "obf_bound": 0.00035861330427522375
+ }
+}
