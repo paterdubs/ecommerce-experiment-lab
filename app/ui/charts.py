@@ -14,7 +14,7 @@ BLUE = "#0B6E99"
 RUST = "#BC5215"
 
 
-def _base(figure: go.Figure, height: int) -> go.Figure:
+def base_layout(figure: go.Figure, height: int) -> go.Figure:
     figure.update_layout(
         height=height,
         margin={"l": 8, "r": 8, "t": 8, "b": 8},
@@ -31,7 +31,7 @@ def _base(figure: go.Figure, height: int) -> go.Figure:
         "fixedrange": True,
         "automargin": True,
         "tickfont": {"color": INK},
-        "title_font": {"color": MUTED},
+        "title_font": {"color": INK, "weight": 600},
     }
     figure.update_xaxes(**axis)
     figure.update_yaxes(**axis)
@@ -90,10 +90,10 @@ def interval_chart(
             xshift=4,
             text=f"bạn cần {num(target, 2 if target >= 0.01 else 3, signed=True)}",
         )
-    _base(figure, 190)
+    base_layout(figure, 190)
     figure.update_xaxes(
         range=[start, end],
-        title="Nhóm thử trừ nhóm chứng (điểm %)",
+        title_text="Nhóm thử trừ nhóm chứng (điểm %)",
     )
     figure.update_yaxes(visible=False, range=[-1.2, 1.2])
     return figure
@@ -123,9 +123,11 @@ def mde_chart(
         showarrow=False,
         text=f"mức bạn muốn: {short(target)}{suffix}",
     )
-    _base(figure, 320)
-    figure.update_xaxes(title="Số tuần chạy")
-    figure.update_yaxes(title=f"Mức tăng nhỏ nhất thấy được ({suffix.strip()})", rangemode="tozero")
+    base_layout(figure, 320)
+    figure.update_xaxes(title_text="Số tuần chạy")
+    figure.update_yaxes(
+        title_text=f"Mức tăng nhỏ nhất thấy được ({suffix.strip()})", rangemode="tozero"
+    )
     return figure
 
 
@@ -168,15 +170,15 @@ def peeking_chart(fixed: list[float], sequential: list[float]) -> go.Figure:
         showarrow=False,
         text="mức đã định: 5%",
     )
-    _base(figure, 340)
+    base_layout(figure, 340)
     figure.update_layout(
         showlegend=True,
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0},
     )
     figure.update_xaxes(
-        title="Lần nhìn",
+        title_text="Lần nhìn",
         dtick=1 if len(looks) <= 10 else len(looks) // 7,
         range=[0.5, len(looks) + 0.5],
     )
-    figure.update_yaxes(title="Đã báo động giả (%)", range=[0, max(100 * max(fixed) * 1.2, 9)])
+    figure.update_yaxes(title_text="Đã báo động giả (%)", range=[0, max(100 * max(fixed) * 1.2, 9)])
     return figure

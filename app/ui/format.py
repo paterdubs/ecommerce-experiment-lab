@@ -24,3 +24,21 @@ def decimals_apart(first: float, second: float, start: int = 3) -> int:
 
 def p_value(value: float) -> str:
     return "< 0,001" if value < 0.001 else num(value, 3)
+
+
+def pct(value: float, decimals: int = 1) -> str:
+    """A share between 0 and 1 as a percentage."""
+    return f"{num(100 * value, decimals)}%"
+
+
+def points(value: float, decimals: int = 3, *, signed: bool = False) -> str:
+    """A difference of shares in percentage points, without the unit."""
+    return num(100 * value, decimals, signed=signed)
+
+
+def span(low: float, high: float, decimals: int, scale: float = 1) -> str:
+    return f"{num(scale * low, decimals)} đến {num(scale * high, decimals)}"
+
+
+def interval(low: float, high: float, decimals: int, scale: float = 1) -> str:
+    return f"[{num(scale * low, decimals)}; {num(scale * high, decimals)}]"

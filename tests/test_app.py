@@ -10,7 +10,13 @@ from streamlit.testing.v1 import AppTest
 from explab.decision import decide
 
 HOME = str(Path(__file__).resolve().parents[1] / "app" / "Home.py")
-PAGES = {"ket_luan": None, "co_mau": "app_pages/co_mau.py", "nhin_tron": "app_pages/nhin_tron.py"}
+PAGES = {
+    "ket_luan": None,
+    "co_mau": "app_pages/co_mau.py",
+    "nhin_tron": "app_pages/nhin_tron.py",
+    "thi_nghiem_that": "app_pages/thi_nghiem_that.py",
+    "phuong_phap": "app_pages/phuong_phap.py",
+}
 
 
 def open_page(name: str, **query: str) -> AppTest:
@@ -200,6 +206,8 @@ def texts(at: AppTest) -> str:
         ("ket_luan", "có nên tung bản mới không"),
         ("co_mau", "cần bao nhiêu người và chạy bao lâu"),
         ("nhin_tron", "xem kết quả giữa chừng"),
+        ("thi_nghiem_that", "đo cách nào thì đúng"),
+        ("phuong_phap", "đã kiểm ra sao"),
     ],
 )
 def test_each_page_says_what_it_does(name, purpose):
@@ -213,6 +221,8 @@ def test_links_to_the_other_pages(name):
         "ket_luan": "Kết luận thí nghiệm",
         "co_mau": "Cần bao nhiêu người",
         "nhin_tron": "Nhìn trộm",
+        "thi_nghiem_that": "Thí nghiệm thật",
+        "phuong_phap": "Phương pháp và giới hạn",
     }
     expected = [title for key, title in titles.items() if key != name]
     assert [link.proto.label for link in at.get("page_link")] == expected

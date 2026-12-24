@@ -19,6 +19,8 @@ PAGES = (
     PageInfo("app_pages/ket_luan.py", "Kết luận thí nghiệm"),
     PageInfo("app_pages/co_mau.py", "Cần bao nhiêu người", "co-mau"),
     PageInfo("app_pages/nhin_tron.py", "Nhìn trộm", "nhin-tron"),
+    PageInfo("app_pages/thi_nghiem_that.py", "Thí nghiệm thật", "thi-nghiem-that"),
+    PageInfo("app_pages/phuong_phap.py", "Phương pháp và giới hạn", "phuong-phap"),
 )
 
 
