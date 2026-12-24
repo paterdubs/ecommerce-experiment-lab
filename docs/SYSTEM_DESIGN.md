@@ -232,20 +232,20 @@ $$\lambda_j = \frac{n_U(\bar x_{C,j} - \bar x_{U,j})}{n_E(\bar x_{E,j} - \bar x_
 
 Thí nghiệm đúng cho $\lambda = 1$. Nhóm chứng thiếu hẳn những người đó cho $\lambda = 0$. Các đặc trưng phải cùng cho một giá trị, nên giả thuyết này có thể bị bác bỏ. Đặc trưng có $\bar x_E \approx \bar x_C$ thì không cho thông tin về $\lambda$; bản chính thức gộp 12 đặc trưng có trọng số theo sai số và báo khoảng tin cậy.
 
-Kết quả đo:
+Kết quả đo (cột U–C tính theo đơn vị SMD):
 
 | Đoạn | SMD lớn nhất T–C | U–C ở `f3`: kỳ vọng nếu đúng | U–C ở `f3`: thực tế | Visit của U và C | Kết luận |
 |---|---:|---:|---:|---|---|
 | A | 0,003 | 0,078 | 0,075 | 1,57% và 2,24% | λ = 0,962, khoảng 99% [0,925; 0,998]: gần 1 nhưng không chứa 1, không đạt tiêu chí ở §9 |
 | B | 0,055 | 0,060 | 0,001 | 5,16% và 5,08% | λ gần 0 |
-| C | 0,130 | 0,150 | 0,007 | 6,00% và 5,98% | λ gần 0 |
+| C | 0,130 | 0,150 | 0,007 | 6,00% và 5,98% | λ gần 0 (0,036), nhưng khoảng 99% không chứa 0 |
 | D | 0,085 | 0,091 | −0,001 | 6,67% và 6,69% | λ gần 0 |
 | H | 0,087 | 0,097 | 0,006 | 6,00% và 5,94% | λ gần 0 |
 | E, F, G | ≤ 0,014 | ≤ 0,008 | trong sai số | gần 0% | Quá ít người thấy quảng cáo để phân biệt |
 
 Hệ quả: khi $\lambda = 0$ thì ITT = tỷ lệ thấy × (E − C), tức CACE tự động bằng so sánh ngây thơ. Dữ liệu khớp: ở C, CACE 0,351 và ngây thơ 0,348. Nhìn thì tưởng so sánh ngây thơ đúng, thật ra cả hai cùng sai.
 
-**Mức chắc chắn.** Số đo là chắc. Nguyên nhân là giả thuyết: có thể do cách ghi nhận hoặc cách lấy mẫu khi công bố. Giả thuyết khác, là lấy mẫu theo nhãn `visit` với cùng một tỷ lệ ở hai nhóm, đã thử và không giải thích được: không trọng số nào cân bằng được `f3` ở B, C, D, H. [Bài báo gốc](https://ar5iv.labs.arxiv.org/html/2111.10106) báo cáo kiểm tra tính ngẫu nhiên không bác bỏ (p = 0,137), và [một bài năm 2026](https://arxiv.org/html/2604.06123) dựa vào AUC 0,509 để kết luận gần ngẫu nhiên. AUC trên toàn bộ dữ liệu dễ bỏ sót vấn đề này vì chỉ 3,6% nhóm thử thấy quảng cáo. Không viết "lần đầu phát hiện"; viết "chưa tìm thấy tài liệu nào nhắc tới".
+**Mức chắc chắn.** Số đo là chắc. Nguyên nhân là giả thuyết: có thể do cách ghi nhận hoặc cách lấy mẫu khi công bố. Giả thuyết khác, là lấy mẫu theo nhãn `visit` với cùng một tỷ lệ ở hai nhóm, đã thử và không giải thích được: không trọng số nào cân bằng được `f3` ở B, C, D, H. Riêng đoạn A thì giả thuyết này giải thích được: tính người không visit 1,5 lần thì λ = 1,001 (`reports/trustworthiness.md`). Trọng số đó chọn sau khi xem số nên chỉ là giả thuyết, nhưng độ nhạy của hiệu quả đoạn A phải xét cả trường hợp này. [Bài báo gốc](https://ar5iv.labs.arxiv.org/html/2111.10106) báo cáo kiểm tra tính ngẫu nhiên không bác bỏ (p = 0,137), và [một bài năm 2026](https://arxiv.org/html/2604.06123) dựa vào AUC 0,509 để kết luận gần ngẫu nhiên. AUC trên toàn bộ dữ liệu dễ bỏ sót vấn đề này vì chỉ 3,6% nhóm thử thấy quảng cáo. Không viết "lần đầu phát hiện"; viết "chưa tìm thấy tài liệu nào nhắc tới".
 
 **Kiểm chứng:** mô phỏng bốn trường hợp (đúng; thiếu người ở nhóm chứng; lấy mẫu theo nhãn; tỷ lệ thấy quá nhỏ) và đo tỷ lệ chẩn đoán đúng.
 
