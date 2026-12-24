@@ -1,0 +1,11 @@
+item,value
+baseline_rate,0.1958579618683614
+relative_mde,0.1
+absolute_mde,0.019585796186836143
+design_effect,1.2825850579819504
+sequential_inflation,1.0196284507342308
+required_sessions,17476
+planned_max_sessions,20323
+enrolment_weeks,4
+people_expected,16422
+extra_cart_sessions_per_week_at_mde,99.51290322580647

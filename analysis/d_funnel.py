@@ -24,6 +24,7 @@ import csv
 
 import d_aa
 import d_design
+import d_plan
 import pandas as pd
 from d_common import (
     ADJACENT_PAIRS,
@@ -468,6 +469,7 @@ def main() -> None:
     write_csv("d_sample_size.csv", sizes)
 
     write_csv("d_aa.csv", d_aa.run(extract.load("user_ratio"), table))
+    d_plan.main()  # reads the files written above
     print("Wrote reports/results/d_*.csv")
 
 
