@@ -154,7 +154,7 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 | K4 | So nhầm hai đại lượng khác nhau | Cùng số 35,4 đó gấp 133 lần ITT, vì ITT tính trên mọi người còn chỉ 2,6% thấy quảng cáo | So ngây thơ với CACE, không khoe con số 133 |
 | K5 | File xếp theo nhóm | 5.571.799 dòng đầu đều là nhóm thử | Không đọc `n` dòng đầu làm mẫu; không coi thứ tự dòng là thời gian |
 | K6 | Gộp các đoạn làm hiệu quả phình to | ITT visit gộp 1,034 điểm %, đoạn A chỉ 0,266 | Luôn báo theo đoạn trước |
-| K7 | Nhìn kết quả mỗi ngày | A/A trên người dùng thật, 14 lần nhìn: 21,1% báo động giả thay vì 5% | Biên tuần tự (mục 7.3) |
+| K7 | Nhìn kết quả mỗi ngày | A/A trên người dùng thật, 14 lần nhìn: 22,3% (visit) và 21,8% (chuyển đổi) báo động giả thay vì 5% | Biên tuần tự (mục 7.3) |
 | K8 | Dòng trùng nhau hoàn toàn | 12.720.047 dòng khác nhau trên 13.979.592 | Không khử trùng: không có mã người dùng nên không biết là một người hay nhiều người giống nhau. Ghi vào hạn chế |
 | K9 | Thẻ dataset ghi mâu thuẫn | Phần mô tả ghi "25M rows", "11 features"; file có 13,98 triệu dòng, 12 đặc trưng | Tin file, ghi SHA-256 |
 | K10 | Đơn vị phân tích khác đơn vị phân nhóm | Mô phỏng: tính theo phiên khi chia theo người làm sai lầm loại I lên 19,0% (4 phiên mỗi người, tỷ lệ tăng theo số phiên) hoặc 6,3% (2 phiên, tỷ lệ gần đều); delta method 5,1% và 5,2% | Mọi chỉ số tỷ lệ dùng delta method |
@@ -302,8 +302,8 @@ Chọn O'Brien–Fleming: gần như không mất power mà dừng sớm hơn. C
 
 Bằng chứng trên dữ liệu thật:
 
-- **Criteo, A/A:** xáo ngẫu nhiên 983.259 người nhóm chứng đoạn A thành hai nhóm giả và 14 "ngày" giả, 4.000 lượt. Nhìn mỗi ngày báo động giả 21,1% ± 1,3 (visit) và 21,7% ± 1,3 (chuyển đổi); chỉ nhìn cuối là 4,7% và 4,6%.
-- **ASOS, chỉ số nhị phân, 99 cặp:** 46 cặp từng có ý nghĩa ở ít nhất một mốc, 26 cặp có ý nghĩa ở mốc cuối; 20 cặp "thắng" giữa chừng rồi mất. Với biên O'Brien–Fleming là 27 cặp. Không biết đáp án thật nên không gọi 20 cặp đó là báo động giả.
+- **Criteo, A/A:** xáo ngẫu nhiên 983.259 người nhóm chứng đoạn A thành hai nhóm giả và 14 "ngày" giả, 20.000 lượt. Nhìn mỗi ngày báo động giả 22,3% ± 0,6 (visit) và 21,8% ± 0,6 (chuyển đổi), lý thuyết 22,0%; chỉ nhìn cuối là 4,9% và 4,8%; biên O'Brien–Fleming 5,1% và 4,8%.
+- **ASOS, chỉ số nhị phân, 99 cặp:** 46 cặp từng có ý nghĩa ở ít nhất một mốc, 26 cặp có ý nghĩa ở mốc cuối; 20 cặp "thắng" giữa chừng rồi mất. Với biên O'Brien–Fleming là 27 cặp. Không biết đáp án thật nên không gọi 20 cặp đó là báo động giả. Một trong 20 cặp chỉ vượt ngưỡng ở mốc mà số người không tăng; bỏ các mốc như vậy thì còn 45 và 19.
 
 Biên với 5 lần nhìn đều nhau tính được là 4,877; 3,357; 2,680; 2,290; 2,031. Phải đối chiếu với một nguồn đã công bố (ví dụ tài liệu gói R `ldbounds` hoặc `gsDesign`) trước khi dùng.
 
