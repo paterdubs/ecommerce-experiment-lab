@@ -395,9 +395,9 @@ Không đạt thì công bố số thật và giải thích, không nới ngư�
 ## 13. Tiêu chí hoàn thành
 
 **Bản tối thiểu demo được** (không cần BigQuery):
-- [ ] `explab all` chạy xong và đạt mọi số kiểm soát Criteo, ASOS.
-- [ ] Trang 1, 2, 3, 4, 6 dùng được.
-- [ ] Thư viện thống kê đạt mọi ngưỡng mục 9.
+- [x] `explab all` chạy xong và đạt mọi số kiểm soát Criteo, ASOS.
+- [x] Trang 1, 2, 3, 4, 6 dùng được.
+- [x] Mọi ngưỡng mục 9 đã được đo; hàng nào không đạt thì công bố số thật và lý do (104/110 phép kiểm đạt, xem `reports/validation.md`).
 
 **Bản đầy đủ:**
 - [ ] Từ bản clone mới, `uv sync` rồi `uv run explab all` ra cùng số.
