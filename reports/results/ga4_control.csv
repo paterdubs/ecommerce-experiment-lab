@@ -1,0 +1,16 @@
+metric,dimension,n_first,n_second,revenue_first,revenue_second,match
+events,,4295584,4295584,,,true
+users,,270154,270154,,,true
+days,,92,92,,,true
+sessions,,360129,360129,,,true
+closed_funnel,session_start,354857,354857,,,true
+closed_funnel,view_item,75264,75264,,,true
+closed_funnel,add_to_cart,14892,14892,,,true
+closed_funnel,begin_checkout,5325,5325,,,true
+closed_funnel,purchase,2802,2802,,,true
+open_funnel,session_start,354857,354857,,,true
+open_funnel,view_item,77020,77020,,,true
+open_funnel,add_to_cart,15188,15188,,,true
+open_funnel,begin_checkout,11106,11106,,,true
+open_funnel,purchase,4848,4848,,,true
+valid_orders,,4451,4451,307640.00,307640.00,true

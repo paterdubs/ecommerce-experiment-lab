@@ -50,6 +50,18 @@ def _ga4_login(args: argparse.Namespace) -> int:
     return client.login()
 
 
+def _ga4_dry_run(args: argparse.Namespace) -> int:
+    from explab.ga4 import check
+
+    return check.dry_run()
+
+
+def _ga4_check(args: argparse.Namespace) -> int:
+    from explab.ga4 import check
+
+    return check.run()
+
+
 # `None` marks a command that has no implementation yet.
 # The order of HANDLERS is the order in which `all` runs them.
 HANDLERS: dict[str, Handler | None] = {
@@ -61,9 +73,9 @@ HANDLERS: dict[str, Handler | None] = {
 }
 GA4_HANDLERS: dict[str, Handler | None] = {
     "login": _ga4_login,
-    "dry-run": None,
+    "dry-run": _ga4_dry_run,
     "extract": None,
-    "check": None,
+    "check": _ga4_check,
 }
 
 HELP = {
@@ -77,7 +89,7 @@ GA4_HELP = {
     "login": "đăng nhập BigQuery",
     "dry-run": "ước lượng dung lượng quét, không chạy truy vấn",
     "extract": "trích số tổng hợp của phễu",
-    "check": "đối chiếu số trích với số kiểm soát",
+    "check": "đối chiếu số kiểm soát GA4 và đo các bẫy dữ liệu",
 }
 
 
