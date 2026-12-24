@@ -13,10 +13,17 @@ Handler = Callable[[argparse.Namespace], int]
 
 EXIT_NOT_IMPLEMENTED = 3
 
+
+def _ingest(args: argparse.Namespace) -> int:
+    from explab import ingest
+
+    return ingest.run()
+
+
 # `None` marks a command that has no implementation yet.
 # The order of HANDLERS is the order in which `all` runs them.
 HANDLERS: dict[str, Handler | None] = {
-    "ingest": None,
+    "ingest": _ingest,
     "build": None,
     "check": None,
     "analyze": None,
