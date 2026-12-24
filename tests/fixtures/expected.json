@@ -1,0 +1,176 @@
+{
+  "_note": "Self-made data. Every answer is worked out by hand, see README.md.",
+  "criteo": {
+    "file": "criteo_mini.csv.gz",
+    "totals": {
+      "rows": 2635, "distinct_rows": 2609,
+      "treatment": 2240, "control": 395,
+      "visit": 531, "conversion": 110, "exposure": 431,
+      "exposure_in_control": 0, "conversion_without_visit": 0
+    },
+    "blocks": [
+      {"treatment": 1, "rows": 1050}, {"treatment": 0, "rows": 305},
+      {"treatment": 1, "rows": 680}, {"treatment": 0, "rows": 90},
+      {"treatment": 1, "rows": 510}
+    ],
+    "segments": [
+      {"segment": 1, "first_rn": 1, "last_rn": 1235, "treatment": 1050, "control": 185,
+       "visit_t": 252, "visit_c": 37, "conversion_t": 63, "conversion_c": 5, "exposure": 210},
+      {"segment": 2, "first_rn": 1236, "last_rn": 2035, "treatment": 680, "control": 120,
+       "visit_t": 153, "visit_c": 12, "conversion_t": 22, "conversion_c": 1, "exposure": 170},
+      {"segment": 3, "first_rn": 2036, "last_rn": 2635, "treatment": 510, "control": 90,
+       "visit_t": 68, "visit_c": 9, "conversion_t": 17, "conversion_c": 2, "exposure": 51}
+    ],
+    "effects": {
+      "1": {
+        "exposure_rate_t": 0.2,
+        "visit": {"mean_t": 0.24, "mean_c": 0.2, "itt": 0.04, "cace": 0.2,
+                  "naive": 0.4409756097560976},
+        "conversion": {"mean_t": 0.06, "mean_c": 0.02702702702702703,
+                       "itt": 0.03297297297297297, "cace": 0.16486486486486487,
+                       "naive": 0.17463414634146343}
+      },
+      "2": {"exposure_rate_t": 0.25,
+            "visit": {"mean_t": 0.225, "mean_c": 0.1, "itt": 0.125, "cace": 0.5, "naive": 0.5}},
+      "3": {"exposure_rate_t": 0.1,
+            "visit": {"mean_t": 0.13333333333333333, "mean_c": 0.1, "itt": 0.03333333333333333,
+                      "cace": 0.3333333333333333, "naive": 0.41690774670523945}}
+    },
+    "pooled_visit_itt": 0.0643252712477396,
+    "feature_means": {
+      "1": {"f0": {"t": 20.8, "c": 20.8, "e": 24.0, "u": 20.0},
+            "f3": {"t": 3.8, "c": 3.8, "e": 3.0, "u": 4.0},
+            "f4": {"t": 10.0, "c": 10.0, "e": 10.0, "u": 10.0},
+            "f9": {"t": 17.6, "c": 17.6, "e": 24.0, "u": 16.0}},
+      "2": {"f0": {"t": 13.0, "c": 12.0, "e": 16.0, "u": 12.0},
+            "f3": {"t": 1.75, "c": 2.0, "e": 1.0, "u": 2.0},
+            "f4": {"t": 11.0, "c": 11.0, "e": 11.0, "u": 11.0},
+            "f9": {"t": 26.0, "c": 24.0, "e": 32.0, "u": 24.0}},
+      "3": {"f0": {"t": 16.4, "c": 16.4, "e": 20.0, "u": 16.0},
+            "f3": {"t": 2.9, "c": 2.9, "e": 2.0, "u": 3.0},
+            "f4": {"t": 10.5, "c": 10.5, "e": 10.5, "u": 10.5},
+            "f9": {"t": 20.8, "c": 20.8, "e": 28.0, "u": 20.0}}
+    },
+    "lambda": {
+      "informative_features": ["f0", "f1", "f2", "f3", "f5", "f6", "f8", "f9", "f10", "f11"],
+      "uninformative_features": ["f4", "f7"],
+      "by_segment": {"1": 1.0, "2": 0.0, "3": 1.0}
+    },
+    "balance": {
+      "max_abs_smd_t_minus_c": {"1": 0.0, "2": 0.815895995, "3": 0.0},
+      "feature_of_max_in_segment_2": "f0",
+      "smd_ddof": 1
+    },
+    "moments": [
+      {"segment": 1, "treatment": 1, "exposure": 1, "n": 210, "visit": 126, "conversion": 42,
+       "sum_f0": 5040, "sum_f1": 2520, "sum_f0_f0": 120960, "sum_f0_f1": 60480,
+       "sum_f1_f1": 30450, "sum_f0_visit": 3024},
+      {"segment": 1, "treatment": 1, "exposure": 0, "n": 840, "visit": 126, "conversion": 21,
+       "sum_f0": 16800, "sum_f1": 8400, "sum_f0_f0": 336000, "sum_f0_f1": 168000,
+       "sum_f1_f1": 84840, "sum_f0_visit": 2520},
+      {"segment": 1, "treatment": 0, "exposure": 0, "n": 185, "visit": 37, "conversion": 5,
+       "sum_f0": 3848, "sum_f1": 1924, "sum_f0_f0": 80512, "sum_f0_f1": 40256,
+       "sum_f1_f1": 20312, "sum_f0_visit": 800},
+      {"segment": 2, "treatment": 1, "exposure": 1, "n": 170, "visit": 102, "conversion": 17,
+       "sum_f0": 2720, "sum_f1": 2720, "sum_f0_f0": 43520, "sum_f0_f1": 43520,
+       "sum_f1_f1": 43690, "sum_f0_visit": 1632},
+      {"segment": 2, "treatment": 1, "exposure": 0, "n": 510, "visit": 51, "conversion": 5,
+       "sum_f0": 6120, "sum_f1": 7140, "sum_f0_f0": 73440, "sum_f0_f1": 85680,
+       "sum_f1_f1": 100470, "sum_f0_visit": 612},
+      {"segment": 2, "treatment": 0, "exposure": 0, "n": 120, "visit": 12, "conversion": 1,
+       "sum_f0": 1440, "sum_f1": 1680, "sum_f0_f0": 17280, "sum_f0_f1": 20160,
+       "sum_f1_f1": 23640, "sum_f0_visit": 144},
+      {"segment": 3, "treatment": 1, "exposure": 1, "n": 51, "visit": 26, "conversion": 9,
+       "sum_f0": 1020, "sum_f1": 714, "sum_f0_f0": 20400, "sum_f0_f1": 14280,
+       "sum_f1_f1": 10046, "sum_f0_visit": 520},
+      {"segment": 3, "treatment": 1, "exposure": 0, "n": 459, "visit": 42, "conversion": 8,
+       "sum_f0": 7344, "sum_f1": 5508, "sum_f0_f0": 117504, "sum_f0_f1": 88128,
+       "sum_f1_f1": 66554, "sum_f0_visit": 672},
+      {"segment": 3, "treatment": 0, "exposure": 0, "n": 90, "visit": 9, "conversion": 2,
+       "sum_f0": 1476, "sum_f1": 1098, "sum_f0_f0": 24336, "sum_f0_f1": 18072,
+       "sum_f1_f1": 13516, "sum_f0_visit": 152}
+    ]
+  },
+  "asos": {
+    "file": "asos_mini.csv",
+    "rows": 38, "experiments": 4, "pairs": 5,
+    "rows_with_blank_or_zero_variance": 7,
+    "metric_1": {
+      "z_formula": "(mean_t - mean_c) / sqrt(variance_c / count_c + variance_t / count_t)",
+      "z_by_pair": {
+        "fix001/1": [1.430031, 2.860063, 2.402438, 1.474520],
+        "fix002/1": [0.176800, 0.250033],
+        "fix002/2": [0.874054, 3.645934],
+        "fix003/1": [0.114281, 0.161617],
+        "fix004/1": [null, 0.461388, 0.855565]
+      },
+      "pairs_ever_significant": 2,
+      "pairs_significant_at_last_look": 1,
+      "pairs_significant_then_not": ["fix001/1"]
+    },
+    "srm_at_last_look_assuming_half": {
+      "fix001/1": {"chi2": 0.0, "p": 1.0},
+      "fix002/1": {"chi2": 0.15936254980079681, "p": 0.6897},
+      "fix002/2": {"chi2": 0.1606425702811245, "p": 0.6886},
+      "fix003/1": {"chi2": 50.0, "p": 1.5374597944e-12},
+      "fix004/1": {"chi2": 0.2247191011235955, "p": 0.6355},
+      "pairs_below_0_001": ["fix003/1"]
+    }
+  },
+  "ga4": {
+    "file": "ga4_events_mini.jsonl",
+    "events": 73,
+    "users": 15,
+    "users_with_a_session": 14,
+    "dates": ["20201101", "20201102", "20201103"],
+    "events_by_date": {"20201101": 23, "20201102": 28, "20201103": 22},
+    "events_by_name": {
+      "session_start": 17, "view_item": 16, "add_to_cart": 15, "begin_checkout": 10,
+      "purchase": 12, "first_visit": 1, "page_view": 1, "user_engagement": 1
+    },
+    "events_without_ga_session_id": 4,
+    "sessions": 18,
+    "sessions_if_keyed_by_ga_session_id_only": 16,
+    "sessions_by_start_date": {"20201101": 6, "20201102": 6, "20201103": 6},
+    "steps": ["session_start", "view_item", "add_to_cart", "begin_checkout", "purchase"],
+    "closed_funnel": [17, 14, 10, 8, 7],
+    "open_funnel": [17, 16, 13, 10, 10],
+    "closed_funnel_by_start_date": {
+      "20201101": [6, 6, 4, 3, 3],
+      "20201102": [6, 5, 4, 3, 2],
+      "20201103": [5, 3, 2, 2, 2]
+    },
+    "by_device": {
+      "mobile": {"sessions": 7, "closed": [7, 6, 3, 3, 2], "open": [7, 7, 5, 3, 2]},
+      "desktop": {"sessions": 6, "closed": [6, 6, 5, 3, 3], "open": [6, 6, 5, 4, 4]},
+      "tablet": {"sessions": 1, "closed": [1, 1, 1, 1, 1], "open": [1, 1, 1, 1, 1]},
+      "unknown": {"sessions": 4, "closed": [3, 1, 1, 1, 1], "open": [3, 2, 2, 2, 3]}
+    },
+    "unknown_device_sessions": {"null": 1, "empty": 2, "<Other>": 1},
+    "by_first_acquisition": {
+      "google / organic": {"sessions": 6, "closed": [5, 5, 4, 4, 3], "open": [5, 6, 5, 5, 4]},
+      "google / cpc": {"sessions": 3, "closed": [3, 2, 0, 0, 0], "open": [3, 3, 1, 1, 1]},
+      "(direct) / (none)": {"sessions": 4, "closed": [4, 3, 2, 1, 1], "open": [4, 3, 3, 1, 1]},
+      "unknown": {"sessions": 5, "closed": [5, 4, 4, 3, 3], "open": [5, 4, 4, 3, 4]}
+    },
+    "unknown_source_sessions": {"null": 1, "empty": 2, "<Other>": 2},
+    "orders": {
+      "purchase_events": 12,
+      "distinct_valid_transaction_ids": 6,
+      "events_with_valid_transaction_id": 8,
+      "duplicate_events": 2,
+      "events_without_valid_transaction_id": {"null": 1, "empty": 1, "<Other>": 1, "(not set)": 1},
+      "revenue_valid_orders": 225.0,
+      "revenue_events_without_valid_id": 65.0,
+      "revenue_duplicate_events": 65.0,
+      "revenue_all_purchase_events": 355.0
+    },
+    "user_ratio": [
+      {"sessions": 1, "purchase_sessions": 0, "users": 6},
+      {"sessions": 1, "purchase_sessions": 1, "users": 5},
+      {"sessions": 2, "purchase_sessions": 1, "users": 1},
+      {"sessions": 2, "purchase_sessions": 2, "users": 1},
+      {"sessions": 3, "purchase_sessions": 2, "users": 1}
+    ]
+  }
+}
