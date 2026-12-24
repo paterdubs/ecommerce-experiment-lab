@@ -264,13 +264,13 @@ Kết quả đo ở đoạn A, 6.555.058 người:
 | Nhóm chứng | 2,236% | 0,345% |
 | ITT (điểm %), khoảng 95% | 0,266 [0,234; 0,298] | 0,131 [0,118; 0,144] |
 | Tăng tương đối | 11,9% | 38,1% |
-| CACE (điểm %), khoảng 95% | 10,1 [8,9; 11,3] | 4,99 [4,50; 5,48] |
+| CACE (điểm %), khoảng 95% | 10,1 [8,9; 11,3] | 4,99 [4,50; 5,47] |
 | So sánh ngây thơ (điểm %) | 35,4 | 10,98 |
 | Ngây thơ gấp CACE | **3,5 lần** | **2,2 lần** |
 
-Lý do phóng đại: người thấy quảng cáo vốn đã hay vào trang. Không có quảng cáo thì họ vẫn có tỷ lệ visit ước tính 27%, gấp 12 lần nhóm chứng. Khoảng của CACE ở bảng này chưa tính sai số mẫu số; bản chính thức phải tính.
+Lý do phóng đại: người thấy quảng cáo vốn đã hay vào trang. Không có quảng cáo thì họ vẫn có tỷ lệ visit ước tính 27%, gấp 12 lần nhóm chứng. Khoảng của CACE đã tính cả sai số mẫu số. Vì đoạn A không đạt tiêu chí λ, các số này luôn đi kèm độ nhạy (`reports/results/notes_effects.md`): ITT visit 0,136 đến 0,266, ITT chuyển đổi 0,067 đến 0,131; dấu dương và mức phóng đại giữ nguyên ở mọi kịch bản đã thử.
 
-**Giảm phương sai.** So ba cách trên đoạn A: không hiệu chỉnh; CUPED với một biến; hồi quy đầy đủ có tương tác theo Lin (2013), trong đó hồi quy riêng từng nhóm rồi dự đoán tại trung bình chung. Thử nhanh: hồi quy giảm phương sai 28% với visit và 15% với chuyển đổi, ước lượng gần như không đổi (0,266 → 0,263). Trên dữ liệu gộp, cùng phép hiệu chỉnh làm ITT visit giảm 26% (1,034 → 0,766): hiệu chỉnh mà ước lượng nhảy mạnh là dấu hiệu nhóm không cân bằng.
+**Giảm phương sai.** So ba cách trên đoạn A: không hiệu chỉnh; CUPED với một biến; hồi quy đầy đủ có tương tác theo Lin (2013), trong đó hồi quy riêng từng nhóm rồi dự đoán tại trung bình chung. Thử nhanh: hồi quy giảm phương sai 28% với visit và 15% với chuyển đổi, ước lượng gần như không đổi (0,266 → 0,263). Trên dữ liệu gộp, cùng phép hiệu chỉnh làm ITT visit giảm 25% (1,034 → 0,773): hiệu chỉnh mà ước lượng nhảy mạnh là dấu hiệu nhóm không cân bằng.
 
 **Chỉ số tỷ lệ.** Với $R = \sum X_i / \sum S_i$ khi chia nhóm theo người:
 
