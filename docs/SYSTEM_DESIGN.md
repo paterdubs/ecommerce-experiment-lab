@@ -188,7 +188,7 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 - Mỗi bước của phễu đóng lấy event sớm nhất không trước bước liền trước, nên chuỗi "thêm giỏ, xem hàng, thêm giỏ" vẫn đạt bước thêm giỏ.
 - Phiên không có `session_start` không vào phễu đóng, nhưng vẫn được đếm trong phễu mở. Phễu mở là số phiên có event đó, không xét bước trước.
 - Phiên qua nửa đêm không bị tách. Ngày, thiết bị và kênh thu hút lần đầu của phiên lấy ở event đầu tiên. Kênh là `source / medium`.
-- "Không rõ" gồm NULL, chuỗi rỗng, `<Other>` và `(not set)`. Các loại này gộp thành một nhóm khi báo cáo và được đếm riêng khi kiểm tra dữ liệu.
+- "Không rõ" gồm NULL, chuỗi rỗng, `<Other>`, `(not set)` và `(data deleted)`. Các loại này gộp thành một nhóm khi báo cáo và được đếm riêng khi kiểm tra dữ liệu. Kênh là "không rõ" khi `source` hoặc `medium` không rõ.
 - Đơn hàng cần `transaction_id` rõ ràng. Doanh thu của một đơn tính một lần, lấy ở event sớm nhất. Event mua hàng không có mã được báo riêng.
 - "Phiên có mua" trong `ga4_user_ratio` là phiên có event `purchase`, không đòi đi hết phễu đóng.
 
