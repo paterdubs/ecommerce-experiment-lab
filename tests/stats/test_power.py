@@ -51,7 +51,7 @@ def test_sample_size_and_power_match_statsmodels(baseline, lift, share):
 def test_documented_example():
     ten = sample_size(baseline_rate=0.02236, relative_mde=0.10)
     five = sample_size(baseline_rate=0.02236, relative_mde=0.05)
-    # The worked example quotes the nearest integer; the function rounds up.
+    # Formula values 71,980.28 and 281,238.15; people are always rounded up.
     assert round(ten.exact_control_users) == 71_980
     assert round(five.exact_control_users) == 281_238
     assert (ten.control_users, ten.treatment_users) == (71_981, 71_981)

@@ -129,7 +129,7 @@ Tính bằng DuckDB, rồi tính lại bằng pyarrow đọc thẳng file nén. 
 | G | 13.025.373 | 225.574 | 39.807 | 29 / 0 | 9 / 0 | 98 |
 | H | 13.979.592 | 811.086 | 143.133 | 63.546 / 8.500 | 1.984 / 158 | 42.519 |
 
-ASOS: 24.153 dòng, 78 thí nghiệm, 99 cặp so sánh, 787 dòng có phương sai trống hoặc bằng 0.
+ASOS: 24.153 dòng, 78 thí nghiệm, 99 cặp so sánh, 788 dòng có phương sai trống hoặc bằng 0 ở ít nhất một nhóm.
 
 GA4: số kiểm soát **chưa đo**, sẽ chốt ngay sau lần đăng nhập đầu tiên và ghi vào mục này.
 
@@ -311,7 +311,7 @@ Biên với 5 lần nhìn đều nhau tính được là 4,877; 3,357; 2,680; 2,
 
 $$n_C = \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2}\left[p_C(1-p_C) + \frac{p_T(1-p_T)}{k}\right], \quad n_T = k\,n_C$$
 
-Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 50/50 cần 71.980 người mỗi nhóm; muốn thấy 5% cần 281.238. Chia 85/15 tốn tổng số người gấp 1,9 lần chia đều. Thời gian = số người cần / số người đủ điều kiện mỗi ngày, làm tròn lên tuần tròn.
+Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 50/50 cần 71.981 người mỗi nhóm; muốn thấy 5% cần 281.239 (luôn làm tròn lên). Chia 85/15 tốn tổng số người gấp 1,9 lần chia đều. Thời gian = số người cần / số người đủ điều kiện mỗi ngày, làm tròn lên tuần tròn.
 
 ## 8. Phân tích
 
@@ -346,6 +346,8 @@ Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 
 | Đoạn được dùng cho kết luận nhân quả | SMD lớn nhất < 0,01 và khoảng tin cậy của λ chứa 1, không chứa 0 |
 
 Không đạt thì công bố số thật và giải thích, không nới ngưỡng.
+
+**Đoạn A không đạt hàng cuối, sát mép:** SMD lớn nhất là 0,003 nhưng λ = 0,962, khoảng tin cậy 99% [0,925; 0,998], không chứa 1. Ngưỡng giữ nguyên. Hiệu quả của đoạn A vẫn được báo, nhưng ở mọi nơi phải ghi rõ là đoạn này không đạt tiêu chí λ và kèm khoảng độ nhạy: tính lại ITT, CACE và mức phóng đại với giả định nhóm chứng thiếu người đúng bằng mức mà λ cho phép (từ λ = 1 xuống tới cận dưới của khoảng 99%).
 
 ## 10. Web
 
