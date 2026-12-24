@@ -157,7 +157,7 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 | K7 | Nhìn kết quả mỗi ngày | A/A trên người dùng thật, 14 lần nhìn: 21,1% báo động giả thay vì 5% | Biên tuần tự (mục 7.3) |
 | K8 | Dòng trùng nhau hoàn toàn | 12.720.047 dòng khác nhau trên 13.979.592 | Không khử trùng: không có mã người dùng nên không biết là một người hay nhiều người giống nhau. Ghi vào hạn chế |
 | K9 | Thẻ dataset ghi mâu thuẫn | Phần mô tả ghi "25M rows", "11 features"; file có 13,98 triệu dòng, 12 đặc trưng | Tin file, ghi SHA-256 |
-| K10 | Đơn vị phân tích khác đơn vị phân nhóm | Mô phỏng: tính theo phiên khi chia theo người làm sai lầm loại I lên 9,9%; delta method 5,6% | Mọi chỉ số tỷ lệ dùng delta method |
+| K10 | Đơn vị phân tích khác đơn vị phân nhóm | Mô phỏng: tính theo phiên khi chia theo người làm sai lầm loại I lên 19,0% (4 phiên mỗi người, tỷ lệ tăng theo số phiên) hoặc 6,3% (2 phiên, tỷ lệ gần đều); delta method 5,1% và 5,2% | Mọi chỉ số tỷ lệ dùng delta method |
 | K11 | ASOS: tỷ lệ chia dự kiến không được công bố | 4 cặp không gần 50/50; trong 95 cặp còn lại, 8 cặp có p < 0,001 nếu giả định 50/50 | Chỉ nói "nghi SRM nếu thiết kế là 50/50" |
 | K12 | ASOS: chỉ số tích lũy theo người | Phương sai và trung bình đổi theo thời gian; lượng thông tin chỉ tăng đều ở 12% số chuỗi | Kết quả tuần tự trên ASOS là xấp xỉ; kết luận chính lấy từ chỉ số nhị phân |
 | K13 | Phần thông tin quá nhỏ ở lần nhìn đầu | Ngưỡng O'Brien–Fleming ở mốc 1/14 vượt giới hạn số thực, làm hàm tìm nghiệm hỏng (đã gặp khi thử) | Dùng `norm.sf`/`isf`, chặn trên biên ở z = 10, có test riêng |
@@ -236,7 +236,7 @@ Kết quả đo:
 
 | Đoạn | SMD lớn nhất T–C | U–C ở `f3`: kỳ vọng nếu đúng | U–C ở `f3`: thực tế | Visit của U và C | Kết luận |
 |---|---:|---:|---:|---|---|
-| A | 0,003 | 0,078 | 0,075 | 1,57% và 2,24% | λ từ 0,92 đến 1,08: phù hợp với phân nhóm đúng |
+| A | 0,003 | 0,078 | 0,075 | 1,57% và 2,24% | λ = 0,962, khoảng 99% [0,925; 0,998]: gần 1 nhưng không chứa 1, không đạt tiêu chí ở §9 |
 | B | 0,055 | 0,060 | 0,001 | 5,16% và 5,08% | λ gần 0 |
 | C | 0,130 | 0,150 | 0,007 | 6,00% và 5,98% | λ gần 0 |
 | D | 0,085 | 0,091 | −0,001 | 6,67% và 6,69% | λ gần 0 |
@@ -348,6 +348,8 @@ Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 
 Không đạt thì công bố số thật và giải thích, không nới ngưỡng.
 
 **Đoạn A không đạt hàng cuối, sát mép:** SMD lớn nhất là 0,003 nhưng λ = 0,962, khoảng tin cậy 99% [0,925; 0,998], không chứa 1. Ngưỡng giữ nguyên. Hiệu quả của đoạn A vẫn được báo, nhưng ở mọi nơi phải ghi rõ là đoạn này không đạt tiêu chí λ và kèm khoảng độ nhạy: tính lại ITT, CACE và mức phóng đại với giả định nhóm chứng thiếu người đúng bằng mức mà λ cho phép (từ λ = 1 xuống tới cận dưới của khoảng 99%).
+
+**Chẩn đoán λ không đạt ở 2 trong 12 trường hợp kiểm chứng** (`reports/validation.md`). Lấy mẫu theo nhãn, bộ sinh viết riêng, tỷ lệ thấy 2%: đúng 67%, phần còn lại trả "phù hợp". Mẫu 20.000 người: trả "không phân biệt được" 77,5%. Vì vậy "phù hợp với phân nhóm ngẫu nhiên" chỉ có nghĩa là chưa thấy dấu hiệu lệch, không phải bằng chứng là không lệch, và luôn phải kèm khoảng tin cậy.
 
 ## 10. Web
 
