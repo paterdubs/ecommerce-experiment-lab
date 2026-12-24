@@ -230,7 +230,7 @@ Mỗi phương pháp có ba phần: công thức, vì sao đúng, cách kiểm c
 
 $$\lambda_j = \frac{n_U(\bar x_{C,j} - \bar x_{U,j})}{n_E(\bar x_{E,j} - \bar x_{C,j})}$$
 
-Thí nghiệm đúng cho $\lambda = 1$. Nhóm chứng thiếu hẳn những người đó cho $\lambda = 0$. Các đặc trưng phải cùng cho một giá trị, nên giả thuyết này có thể bị bác bỏ. Đặc trưng có $\bar x_E \approx \bar x_C$ thì không cho thông tin về $\lambda$; bản chính thức gộp 12 đặc trưng có trọng số theo sai số và báo khoảng tin cậy.
+Thí nghiệm đúng cho $\lambda = 1$. Nhóm chứng thiếu hẳn những người đó cho $\lambda = 0$. Đặc trưng có $\bar x_E \approx \bar x_C$ thì không cho thông tin về $\lambda$. Bản chính thức không lấy trung bình các $\lambda_j$ mà tìm một $\lambda$ chung khớp cả 12 đặc trưng, có tính tương quan giữa chúng, và báo khoảng tin cậy vẫn đúng khi ít người thấy quảng cáo (công thức ở mục 3 của `docs/METHODS.md`). Phép kiểm “mọi đặc trưng cùng một $\lambda$” được báo kèm nhưng không tham gia chẩn đoán, vì có thể rất yếu. Chẩn đoán dùng khoảng 99%.
 
 Kết quả đo (cột U–C tính theo đơn vị SMD):
 
@@ -274,7 +274,7 @@ Lý do phóng đại: người thấy quảng cáo vốn đã hay vào trang. Kh
 
 **Chỉ số tỷ lệ.** Với $R = \sum X_i / \sum S_i$ khi chia nhóm theo người:
 
-$$\widehat{\mathrm{Var}}(R) = \frac{1}{n\,\bar S^2}\,\widehat{\mathrm{Var}}(X_i - R\,S_i)$$
+$$\widehat{\mathrm{Var}}(R) = \frac{1}{n\ \bar S^2}\ \widehat{\mathrm{Var}}(X_i - R\ S_i)$$
 
 Kiểm chứng bằng mô phỏng trước; khi có GA4 thì chia người dùng thật thành hai nhóm giả nhiều lần để đo lại sai lầm loại I.
 
@@ -284,7 +284,7 @@ Thống kê tích lũy qua $K$ lần nhìn giống một chuyển động Brown.
 
 Phương pháp chính: **alpha spending của Lan–DeMets, dạng O'Brien–Fleming**. Tại phần thông tin $t$, tổng sai lầm được phép dùng là
 
-$$\alpha(t) = 4\left[1 - \Phi\!\left(\frac{z_{\alpha/4}}{\sqrt t}\right)\right]$$
+$$\alpha(t) = 4\left[1 - \Phi\left(\frac{z_{\alpha/4}}{\sqrt t}\right)\right]$$
 
 Biên $c_k$ tìm lần lượt sao cho xác suất vượt biên lần đầu ở lần nhìn $k$ đúng bằng $\alpha(t_k) - \alpha(t_{k-1})$. Mật độ của phần chưa dừng được cập nhật bằng tích phân số đệ quy. Khoảng tin cậy sau khi nhìn nhiều lần dùng $\hat\delta \pm c_k \cdot SE$.
 
@@ -309,7 +309,7 @@ Biên với 5 lần nhìn đều nhau tính được là 4,877; 3,357; 2,680; 2,
 
 ### 7.4 Cỡ mẫu
 
-$$n_C = \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2}\left[p_C(1-p_C) + \frac{p_T(1-p_T)}{k}\right], \quad n_T = k\,n_C$$
+$$n_C = \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2}\left[p_C(1-p_C) + \frac{p_T(1-p_T)}{k}\right], \quad n_T = k\ n_C$$
 
 Ví dụ đã tính: nền 2,236%, muốn thấy tăng tương đối 10%, chia 50/50 cần 71.981 người mỗi nhóm; muốn thấy 5% cần 281.239 (luôn làm tròn lên). Chia 85/15 tốn tổng số người gấp 1,9 lần chia đều. Thời gian = số người cần / số người đủ điều kiện mỗi ngày, làm tròn lên tuần tròn.
 
