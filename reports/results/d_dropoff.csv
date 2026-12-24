@@ -1,0 +1,9 @@
+period,step_from,step_from_name,step_to,step_to_name,sessions_from,sessions_to,sessions_lost,people_reached,people_never_passed,share_of_all_lost_sessions,eligible,rank_by_sessions_lost,rank_by_people_lost,chosen
+main,1,session_start,2,view_item,267358,54315,213043,207629,163412,0.8049960136179346,False,,,False
+main,2,view_item,3,add_to_cart,54315,14290,40025,44217,32417,0.15123691200864534,True,1,1,True
+main,3,add_to_cart,4,begin_checkout,14290,5089,9201,11800,7231,0.034766541596290966,True,2,2,False
+main,4,begin_checkout,5,purchase,5089,2707,2382,4569,2018,0.009000532777129125,True,3,3,False
+full,1,session_start,2,view_item,354857,75264,279593,267116,207136,0.7941742057348994,False,,,False
+full,2,view_item,3,add_to_cart,75264,14892,60372,59980,47663,0.17148456917243043,True,1,1,False
+full,3,add_to_cart,4,begin_checkout,14892,5325,9567,12317,7533,0.027174731220973997,True,2,2,False
+full,4,begin_checkout,5,purchase,5325,2802,2523,4784,2148,0.0071664938716961835,True,3,3,False

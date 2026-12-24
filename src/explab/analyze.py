@@ -12,8 +12,9 @@ from pathlib import Path
 
 from explab import config
 
-# In running order: part B reads the lambda estimates written by part A.
-STEPS = ("a_trustworthiness.py", "b_effects.py", "c_peeking.py")
+# In running order: part B reads the lambda estimates written by part A. Part D reads only
+# the GA4 aggregates committed in `data/published/ga4/`, so it needs no download.
+STEPS = ("a_trustworthiness.py", "b_effects.py", "c_peeking.py", "d_funnel.py")
 MAX_THREADS = "3"
 
 EXIT_FAILED = 1

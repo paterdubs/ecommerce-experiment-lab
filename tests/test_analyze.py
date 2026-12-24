@@ -1,7 +1,7 @@
 from explab import analyze, config
 
 
-def make_project(tmp_path, codes=(0, 0, 0)):
+def make_project(tmp_path, codes=(0, 0, 0, 0)):
     """A project whose scripts log their name, print Vietnamese and exit with a given code."""
     directory = tmp_path / "analysis"
     directory.mkdir()
@@ -44,7 +44,7 @@ def test_uses_the_current_interpreter(tmp_path):
 
 
 def test_stops_at_the_failing_step_and_names_it(tmp_path, capfd):
-    root = make_project(tmp_path, codes=(0, 7, 0))
+    root = make_project(tmp_path, codes=(0, 7, 0, 0))
 
     assert analyze.run(root=root) == 7
     assert ran(root) == list(analyze.STEPS[:2])
@@ -66,7 +66,20 @@ def test_default_root_holds_the_real_scripts():
     assert all((config.ROOT / "analysis" / name).is_file() for name in analyze.STEPS)
 
 
+# Part D has no intermediate files: it starts from the committed GA4 aggregates.
+FROM_PUBLISHED = ("d_funnel.py",)
+
+
 def test_the_real_scripts_read_the_work_directory():
     for name in analyze.STEPS:
         source = (config.ROOT / "analysis" / name).read_text("utf-8")
-        assert "config.work_dir()" in source and "INTERIM_DIR" not in source, name
+        assert "INTERIM_DIR" not in source, name
+        if name not in FROM_PUBLISHED:
+            assert "config.work_dir()" in source, name
+
+
+def test_the_funnel_scripts_need_no_network_and_no_download():
+    for script in (config.ROOT / "analysis").glob("d_*.py"):
+        source = script.read_text("utf-8")
+        for needle in ("work_dir", "RAW_DIR", "INTERIM_DIR", "ga4.client", "connect("):
+            assert needle not in source, f"{script.name}: {needle}"
