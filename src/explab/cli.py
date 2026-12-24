@@ -20,6 +20,18 @@ def _ingest(args: argparse.Namespace) -> int:
     return ingest.run()
 
 
+def _build(args: argparse.Namespace) -> int:
+    from explab import build
+
+    return build.run()
+
+
+def _check(args: argparse.Namespace) -> int:
+    from explab import check
+
+    return check.run()
+
+
 def _ga4_login(args: argparse.Namespace) -> int:
     from explab.ga4 import client
 
@@ -30,8 +42,8 @@ def _ga4_login(args: argparse.Namespace) -> int:
 # The order of HANDLERS is the order in which `all` runs them.
 HANDLERS: dict[str, Handler | None] = {
     "ingest": _ingest,
-    "build": None,
-    "check": None,
+    "build": _build,
+    "check": _check,
     "analyze": None,
     "export": None,
 }
