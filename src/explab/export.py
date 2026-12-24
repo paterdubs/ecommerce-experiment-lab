@@ -47,6 +47,8 @@ MAX_TABLE_ROWS = 10_000
 # Balance limit of the causal criterion: the largest SMD between the arms.
 MAX_SMD = 0.01
 MAIN_SEGMENT = "A"
+# Folders that another command owns (`explab ga4 extract`): kept, without a warning.
+OWNED_ELSEWHERE = frozenset(("ga4",))
 
 # Names that would point at a person, a session or a row of the raw files.
 FORBIDDEN_COLUMNS = frozenset(
@@ -273,7 +275,11 @@ def publish(files: dict[str, bytes], published_dir: Path, staging_root: Path) ->
     finally:
         shutil.rmtree(temporary, ignore_errors=True)
 
-    warnings = [f"giữ nguyên file lạ, không do lệnh này tạo: {path.name}" for path in foreign]
+    warnings = [
+        f"giữ nguyên file lạ, không do lệnh này tạo: {path.name}"
+        for path in foreign
+        if not (path.name in OWNED_ELSEWHERE and path.is_dir())
+    ]
     warnings += [f"đã bỏ file của lần xuất trước: {name}" for name in stale]
     return warnings
 

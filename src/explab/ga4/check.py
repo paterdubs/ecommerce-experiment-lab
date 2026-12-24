@@ -252,9 +252,10 @@ def dry_run(*, connection: client.BigQuery | None = None) -> int:
     total = 0
     try:
         connection = connection or client.connect(echo=lambda _: None)
-        params = queries.date_params()
         for name in queries.NAMES:
-            result = connection.run_query(queries.read_sql(name), params=params, dry_run_only=True)
+            result = connection.run_query(
+                queries.read_sql(name), params=queries.params_for(name), dry_run_only=True
+            )
             total += result.estimated_bytes
             print(f"{name}.sql: {client.format_bytes(result.estimated_bytes)}")
     except (client.BigQueryError, OSError) as error:

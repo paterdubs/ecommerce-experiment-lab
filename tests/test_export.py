@@ -22,7 +22,8 @@ def write(path, rows):
 
 
 def snapshot(directory):
-    return {p.name: p.read_bytes() for p in sorted(directory.iterdir())}
+    # Folders such as ga4/ belong to other commands and have their own tests.
+    return {p.name: p.read_bytes() for p in sorted(directory.iterdir()) if p.is_file()}
 
 
 @pytest.fixture
@@ -111,7 +112,7 @@ def test_license_separates_the_sources(published):
     asos, project_part = rest.split("## Bảng không suy ra")
 
     assert "CC BY-NC-SA 4.0" in criteo and "thương mại" in criteo
-    assert "Chưa có dữ liệu GA4" in project_part
+    assert "`ga4/`" in project_part and "không ghi giấy phép dữ liệu" in project_part
     parts = {"criteo": criteo, "asos": asos, "project": project_part}
     for table in export.TABLES:
         for source, part in parts.items():
@@ -347,3 +348,16 @@ def test_committed_data_is_current(published):
     committed = snapshot(config.PUBLISHED_DIR)
     # Only the files of this command: other commands may add their own tables later.
     assert {name: committed.get(name) for name in snapshot(published)} == snapshot(published)
+
+
+def test_the_ga4_folder_is_kept_without_a_warning(project, capsys):
+    published = project[1]
+    (published / "ga4").mkdir(parents=True)
+    (published / "ga4" / "funnel.parquet").write_bytes(b"x")
+    (published / "notes.txt").write_text("y", encoding="utf-8")
+
+    assert run(project) == 0
+
+    err = capsys.readouterr().err
+    assert "notes.txt" in err and "ga4" not in err
+    assert (published / "ga4" / "funnel.parquet").read_bytes() == b"x"

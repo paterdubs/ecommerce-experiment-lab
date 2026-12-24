@@ -576,7 +576,15 @@ dẫn ngay trong bảng.
 
 ## GA4
 
-**Chưa có dữ liệu GA4** trong thư mục này.
+Thư mục con `ga4/` chứa số tổng hợp của phễu, do `explab ga4 extract` tạo (danh sách file
+và mã SHA-256 trong `ga4/manifest.json`).
+
+- Nguồn: bộ GA4 mẫu công khai của Google
+  (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), mô tả tại
+  <https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset>.
+- Giấy phép: trang chính thức không ghi giấy phép dữ liệu; chỉ có số tổng hợp. Giấy phép
+  MIT của mã nguồn không được hiểu là giấy phép cho các số này.
+- Không có `user_pseudo_id` hay mã định danh nào.
 
 Các tác giả nguồn không bảo trợ hay xác nhận dự án này.
 """

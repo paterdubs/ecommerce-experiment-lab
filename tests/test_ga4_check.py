@@ -246,7 +246,7 @@ def test_dry_run_prints_every_file_and_the_total_without_running(capsys):
 
     out = capsys.readouterr().out
     assert all(f"{name}.sql: 1,00 GiB" in out for name in queries.NAMES)
-    assert "5,00 GiB" in out
+    assert f"{len(queries.NAMES)},00 GiB" in out
     assert [(name, dry) for name, dry, _ in connection.calls] == [(n, True) for n in queries.NAMES]
 
 

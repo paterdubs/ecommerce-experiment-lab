@@ -56,6 +56,12 @@ def _ga4_dry_run(args: argparse.Namespace) -> int:
     return check.dry_run()
 
 
+def _ga4_extract(args: argparse.Namespace) -> int:
+    from explab.ga4 import extract
+
+    return extract.run()
+
+
 def _ga4_check(args: argparse.Namespace) -> int:
     from explab.ga4 import check
 
@@ -74,7 +80,7 @@ HANDLERS: dict[str, Handler | None] = {
 GA4_HANDLERS: dict[str, Handler | None] = {
     "login": _ga4_login,
     "dry-run": _ga4_dry_run,
-    "extract": None,
+    "extract": _ga4_extract,
     "check": _ga4_check,
 }
 

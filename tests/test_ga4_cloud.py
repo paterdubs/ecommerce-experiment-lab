@@ -9,11 +9,16 @@ import pytest
 from test_ga4_sql import (
     EVENTS,
     EXPECTED,
+    FIXTURE_MAIN,
     FIXTURES,
     FULL_RANGE,
     QUERIES,
     answers,  # noqa: F401 - reused fixture, built on the `results` fixture below
+    as_counter,
+    as_tuples,
     metrics,
+    python_daily_users,
+    python_step_user_ratio,
     read_sql,
 )
 
@@ -65,11 +70,27 @@ def results():
     lines = (FIXTURES / EXPECTED["file"]).read_text(encoding="utf-8")
     params = queries.date_params(FULL_RANGE["start_suffix"], FULL_RANGE["end_suffix"])
     params.append(bigquery.ArrayQueryParameter("events", "STRING", lines.splitlines()))
+    main = [bigquery.ScalarQueryParameter(k, "STRING", v) for k, v in FIXTURE_MAIN.items()]
     connection = client.connect()
     return {
-        name: list(connection.run_query(on_fixture(read_sql(name)), params=params).rows)
+        name: list(
+            connection.run_query(
+                on_fixture(read_sql(name)),
+                params=params + main if name in queries.PERIOD_NAMES else params,
+            ).rows
+        )
         for name in QUERIES
     }
+
+
+def test_step_user_ratio(results):
+    expected = python_step_user_ratio(EVENTS, *FIXTURE_MAIN.values())
+    assert as_counter(results["step_user_ratio"]) == expected
+
+
+def test_daily_users(results):
+    expected = python_daily_users(EVENTS, *FIXTURE_MAIN.values(), FULL_RANGE["end_suffix"])
+    assert as_tuples(results["daily_users"]) == expected
 
 
 @pytest.mark.parametrize("key", [key for key in EXPECTED if key != "file"])

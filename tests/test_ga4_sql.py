@@ -15,7 +15,8 @@ table name). Everything else is translated by sqlglot alone.
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import duckdb
@@ -23,6 +24,7 @@ import pytest
 import sqlglot
 from sqlglot import exp
 
+from explab.ga4 import queries
 from explab.stats.ratio import ratio_from_table
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,11 +38,21 @@ EVENTS = [
 
 SOURCE_PREFIX = "events_"
 SOURCE_TABLE = "bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*"
-QUERIES = ("overview", "traps", "funnel", "user_ratio", "crosscheck")
-SHARING_QUERIES = ("overview", "traps", "funnel", "user_ratio")
+QUERIES = (
+    "overview",
+    "traps",
+    "funnel",
+    "user_ratio",
+    "crosscheck",
+    "step_user_ratio",
+    "daily_users",
+)
+SHARING_QUERIES = tuple(name for name in QUERIES if name != "crosscheck")
 SHARED_START = "-- >>> shared:"
 SHARED_END = "-- <<< shared"
 FULL_RANGE = {"start_suffix": "20201101", "end_suffix": "20210131"}
+# The fixture has three days; the real main period is replaced by the last two.
+FIXTURE_MAIN = {"main_start": "20201102", "main_end": "20201103"}
 PLACEHOLDERS = {"<Other>", "(not set)", "(data deleted)"}
 UNKNOWN_KINDS = ("null", "empty", "<Other>", "(not set)", "(data deleted)")
 
@@ -77,6 +89,27 @@ OUTPUT_COLUMNS = {
     ],
     "user_ratio": ["sessions", "converting_sessions", "users"],
     "crosscheck": ["metric", "dimension", "n", "revenue"],
+    "step_user_ratio": [
+        "period",
+        "dimension",
+        "value",
+        "step_from",
+        "step_to",
+        "funnel",
+        "sessions_from",
+        "sessions_to",
+        "users",
+    ],
+    "daily_users": [
+        "session_date",
+        "step_number",
+        "step_name",
+        "sessions",
+        "users",
+        "new_users",
+        "new_users_purchasing_14d",
+        "follow_up_complete",
+    ],
 }
 
 
@@ -123,7 +156,9 @@ def load(events: list[dict], path: Path) -> duckdb.DuckDBPyConnection:
     return connection
 
 
-def run(connection, sql: str, params: dict[str, str] = FULL_RANGE) -> list[dict]:
+def run(connection, sql: str, params: dict[str, str] | None = None) -> list[dict]:
+    if params is None:
+        params = FULL_RANGE | (FIXTURE_MAIN if "@main_start" in sql else {})
     cursor = connection.execute(to_duckdb(sql), params)
     names = [column[0] for column in cursor.description]
     return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
@@ -379,6 +414,221 @@ def test_data_deleted_is_unknown(tmp_path):
     assert traps[("session_values", f"medium: {gone}")] == 2
 
 
+# --- Queries behind the extracted tables, against a second computation in Python. ---
+
+PLACEHOLDER_OR_EMPTY = PLACEHOLDERS | {None, ""}
+
+
+def python_sessions(events: list[dict]) -> list[dict]:
+    """The session rules of `docs/SYSTEM_DESIGN.md` section 5, written without SQL."""
+    grouped = defaultdict(list)
+    for e in events:
+        ids = [p["value"]["int_value"] for p in e["event_params"] if p["key"] == "ga_session_id"]
+        if e["user_pseudo_id"] is not None and ids and ids[0] is not None:
+            grouped[e["user_pseudo_id"], ids[0]].append(e)
+
+    def clean(value):
+        return "unknown" if value in PLACEHOLDER_OR_EMPTY else value
+
+    out = []
+    for (user, _), rows in grouped.items():
+        first = min(
+            rows,
+            key=lambda e: (
+                e["event_timestamp"],
+                e["event_name"] != "session_start",
+                e["event_name"],
+                e["event_date"],
+            ),
+        )
+        source = clean(first["traffic_source"]["source"])
+        medium = clean(first["traffic_source"]["medium"])
+        unknown = "unknown" in (source, medium)
+        times, earliest = [], 0
+        for step in EXPECTED["steps"]:
+            found = [
+                e["event_timestamp"]
+                for e in rows
+                if e["event_name"] == step and e["event_timestamp"] >= earliest
+            ]
+            if not found:
+                break
+            earliest = min(found)
+            times.append(earliest)
+        out.append(
+            {
+                "user": user,
+                "date": first["event_date"],
+                "device": clean(first["device"]["category"]),
+                "channel": "unknown" if unknown else f"{source} / {medium}",
+                "times": times,
+                "depth": len(times),
+                "bought": any(e["event_name"] == "purchase" for e in rows),
+                "names": {e["event_name"] for e in rows},
+            }
+        )
+    return out
+
+
+def python_step_user_ratio(events, main_start, main_end) -> Counter:
+    sessions = python_sessions(events)
+    people = Counter()
+    for period in ("full", "main"):
+        part = [s for s in sessions if period == "full" or main_start <= s["date"] <= main_end]
+        groups = defaultdict(list)
+        for s in part:
+            keys = (("all", "all"), ("device", s["device"]), ("channel", s["channel"]))
+            for dimension, value in keys:
+                groups[dimension, value, s["user"]].append(s)
+        for (dimension, value, _), rows in groups.items():
+            for number, step in enumerate(EXPECTED["steps"], start=1):
+                reached = sum(step in s["names"] for s in rows)
+                key = (period, dimension, value, "all_sessions", number, "open")
+                people[(*key, len(rows), reached)] += 1
+            for start, end in ((1, 2), (2, 3), (3, 4), (4, 5), (1, 5)):
+                n_from = sum(s["depth"] >= start for s in rows)
+                n_to = sum(s["depth"] >= end for s in rows)
+                if n_from:
+                    key = (period, dimension, value, str(start), end, "closed", n_from, n_to)
+                    people[key] += 1
+            if dimension == "all":
+                bought = sum(s["bought"] for s in rows)
+                key = (period, "all", "all", "all_sessions", 5, "any_purchase", len(rows), bought)
+                people[key] += 1
+    return people
+
+
+def days_between(first: str, later: str) -> int:
+    return (datetime.strptime(later, "%Y%m%d") - datetime.strptime(first, "%Y%m%d")).days
+
+
+def python_daily_users(events, main_start, main_end, data_end) -> list[tuple]:
+    sessions = python_sessions(events)
+    rows = []
+    for step in (1, 2, 3, 4):
+        reached = [
+            s for s in sessions if s["depth"] >= step and main_start <= s["date"] <= main_end
+        ]
+        first = {}
+        for s in reached:
+            date, time = first.get(s["user"], (s["date"], s["times"][step - 1]))
+            first[s["user"]] = (min(date, s["date"]), min(time, s["times"][step - 1]))
+        buyers = {
+            user
+            for user, (date, time) in first.items()
+            for s in sessions
+            if s["user"] == user
+            and s["depth"] == 5
+            and s["times"][4] >= time
+            and 0 <= days_between(date, s["date"]) < 14
+        }
+        for day in sorted({s["date"] for s in reached}):
+            today = [s for s in reached if s["date"] == day]
+            new = [user for user, (date, _) in first.items() if date == day]
+            rows.append(
+                (
+                    day,
+                    step,
+                    EXPECTED["steps"][step - 1],
+                    len(today),
+                    len({s["user"] for s in today}),
+                    len(new),
+                    len(buyers.intersection(new)),
+                    days_between(day, data_end) >= 13,
+                )
+            )
+    return sorted(rows)
+
+
+def as_counter(rows: list[dict]) -> Counter:
+    columns = OUTPUT_COLUMNS["step_user_ratio"]
+    return Counter({tuple(r[c] for c in columns[:-1]): r["users"] for r in rows})
+
+
+def as_tuples(rows: list[dict]) -> list[tuple]:
+    return [tuple(r[c] for c in OUTPUT_COLUMNS["daily_users"]) for r in rows]
+
+
+PERIODS_TO_TRY = [("20201101", "20201103"), ("20201102", "20201103"), ("20201101", "20201101")]
+
+
+@pytest.mark.parametrize(("start", "end"), PERIODS_TO_TRY)
+def test_step_user_ratio_matches_python(connection, start, end):
+    params = FULL_RANGE | {"main_start": start, "main_end": end}
+    rows = run(connection, read_sql("step_user_ratio"), params)
+    assert as_counter(rows) == python_step_user_ratio(EVENTS, start, end)
+
+
+@pytest.mark.parametrize(("start", "end"), PERIODS_TO_TRY)
+@pytest.mark.parametrize("data_end", ["20201115", "20210131"])
+def test_daily_users_matches_python(connection, start, end, data_end):
+    params = {"start_suffix": "20201101", "end_suffix": data_end}
+    params |= {"main_start": start, "main_end": end}
+    rows = run(connection, read_sql("daily_users"), params)
+    assert as_tuples(rows) == python_daily_users(EVENTS, start, end, data_end)
+
+
+def test_full_period_matches_user_ratio(results):
+    full = [
+        (r["sessions_from"], r["sessions_to"], r["users"])
+        for r in results["step_user_ratio"]
+        if (r["period"], r["funnel"]) == ("full", "any_purchase")
+    ]
+    assert full == [tuple(r.values()) for r in results["user_ratio"]]
+
+
+def test_open_rows_add_up_to_the_open_funnel(results):
+    opened = [0] * 5
+    for r in results["step_user_ratio"]:
+        if (r["period"], r["dimension"], r["funnel"]) == ("full", "all", "open"):
+            opened[r["step_to"] - 1] += r["sessions_to"] * r["users"]
+    assert opened == EXPECTED["open_funnel"]
+
+
+def on(date: str, *args, **kwargs) -> dict:
+    return {**event(*args, **kwargs), "event_date": date}
+
+
+def test_session_over_midnight_at_the_period_boundary_is_not_cut(tmp_path):
+    steps = EXPECTED["steps"]
+    events = [on("20201125", "a", 1, 10 + i, step) for i, step in enumerate(steps[:2])]
+    events += [on("20201126", "a", 1, 20 + i, step) for i, step in enumerate(steps[2:])]
+    events.append(on("20201126", "b", 1, 30, "session_start"))
+    connection = load(events, tmp_path / "midnight.jsonl")
+    params = FULL_RANGE | {"main_start": "20201126", "main_end": "20210131"}
+
+    rows = run(connection, read_sql("step_user_ratio"), params)
+    whole = {
+        (r["period"], r["sessions_from"], r["sessions_to"], r["users"])
+        for r in rows
+        if (r["dimension"], r["step_from"], r["step_to"]) == ("all", "1", 5)
+    }
+    # "a" started on the 25th: all five steps in 'full', nothing in 'main'.
+    assert whole == {("full", 1, 1, 1), ("full", 1, 0, 1), ("main", 1, 0, 1)}
+    daily = run(connection, read_sql("daily_users"), params)
+    assert [(r["session_date"], r["step_number"]) for r in daily] == [("20201126", 1)]
+
+
+@pytest.mark.parametrize(("bought_on", "counted"), [("20201114", 1), ("20201115", 0)])
+def test_fourteen_day_window_includes_the_first_day(tmp_path, bought_on, counted):
+    events = [on("20201101", "a", 1, 10, "session_start")]
+    events += [on(bought_on, "a", 2, 20 + i, s) for i, s in enumerate(EXPECTED["steps"])]
+    connection = load(events, tmp_path / "window.jsonl")
+    params = FULL_RANGE | {"main_start": "20201101", "main_end": "20201101"}
+    [row] = run(connection, read_sql("daily_users"), params)
+    assert (row["new_users"], row["new_users_purchasing_14d"]) == (1, counted)
+
+
+def test_purchase_before_the_step_was_first_reached_does_not_count(tmp_path):
+    steps = EXPECTED["steps"]
+    events = [on("20201101", "a", 1, 10 + i, s) for i, s in enumerate(steps)]
+    events += [on("20201102", "a", 2, 30, "session_start")]
+    connection = load(events, tmp_path / "before.jsonl")
+    params = FULL_RANGE | {"main_start": "20201102", "main_end": "20201102"}
+    [row] = run(connection, read_sql("daily_users"), params)
+    assert (row["new_users"], row["new_users_purchasing_14d"]) == (1, 0)
+
+
 # --- Mutations: a plausible mistake in the SQL must change the answers. ---
 
 
@@ -450,7 +700,8 @@ def test_source_is_filtered_by_parameters_and_only_allowed_columns(name):
         assert "@start_suffix" in where and "@end_suffix" in where
         read = {".".join(part.name for part in c.parts) for c in select.find_all(exp.Column)}
         assert read <= ALLOWED_SOURCE_COLUMNS, read - ALLOWED_SOURCE_COLUMNS
-    assert set(re.findall(r"@(\w+)", tree.sql(dialect="bigquery"))) == set(FULL_RANGE)
+    expected = set(FULL_RANGE) | (set(FIXTURE_MAIN) if name in queries.PERIOD_NAMES else set())
+    assert set(re.findall(r"@(\w+)", tree.sql(dialect="bigquery"))) == expected
 
 
 @pytest.mark.parametrize("name", QUERIES)
