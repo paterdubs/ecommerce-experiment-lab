@@ -96,11 +96,17 @@ def limits() -> None:
         "dịch thật.\n"
         "- Nguyên nhân của chỗ lệch là giả thuyết, chưa chứng minh.\n"
         "- Việc tách 8 đoạn là suy luận của dự án, không phải thông tin được công bố.\n"
-        "- Không có mã người dùng: dòng trùng hệt nhau được giữ nguyên, mỗi dòng coi là một "
-        "người.\n"
+        "- Criteo không có mã người dùng: dòng trùng hệt nhau được giữ nguyên, mỗi dòng coi "
+        "là một người.\n"
         "- Không có cột thời gian trong Criteo, nên “ngày” ở phần chia giả là giả.\n"
         "- Trên ASOS, các chỉ số không phải nhị phân và cách dựng lại biên chỉ là xấp xỉ.\n"
-        "- Độ phủ và sai lầm loại I chỉ đúng cho các cấu hình đã mô phỏng."
+        "- Độ phủ và sai lầm loại I chỉ đúng cho các cấu hình đã mô phỏng.\n"
+        "- Phễu GA4 là số mô tả: không nói vì sao người dùng rời đi, và so sánh giữa thiết "
+        "bị hay kênh không phải quan hệ nhân quả.\n"
+        "- Phễu GA4 chỉ dùng 26/11/2020 đến 31/01/2021, vì trước đó thêm giỏ gần như không "
+        "được ghi. Kỳ này trùng mùa mua sắm, không đại diện cho cả năm.\n"
+        "- Dữ liệu GA4 đã bị làm mờ và đã cũ, khoảng một phần ba số phiên không rõ kênh. "
+        "Đừng suy rộng ra thị trường khác."
     )
 
 
@@ -114,7 +120,11 @@ def sources() -> None:
         "cùng giấy phép.\n"
         "- [ASOS Digital Experiments](https://osf.io/64jsb/), giấy phép "
         "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): ghi công ASOS.\n"
-        "- Dữ liệu cho phần phễu GA4: **chưa có**."
+        "- [Dữ liệu GA4 mẫu]"
+        "(https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) "
+        "của Google (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), 01/11/2020 "
+        "đến 31/01/2021, dùng cho trang phễu. Giấy phép dữ liệu **chưa xác minh** (trang "
+        "chính thức không ghi); ở đây chỉ công bố số tổng hợp."
     )
     literature = load("a_literature")
     st.markdown("**Hai bài liên quan**")

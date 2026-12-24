@@ -109,11 +109,13 @@ def test_every_column_is_described(published):
 def test_license_separates_the_sources(published):
     text = (published / "LICENSE.md").read_text("utf-8")
     criteo, rest = text.split("## ASOS Digital Experiments Dataset: CC BY 4.0")
-    asos, project_part = rest.split("## Bảng không suy ra")
+    asos, rest = rest.split("## Bảng không suy ra")
+    project_part, ga4 = rest.split("## GA4: giấy phép dữ liệu chưa xác minh")
 
     assert "CC BY-NC-SA 4.0" in criteo and "thương mại" in criteo
-    assert "`ga4/`" in project_part and "không ghi giấy phép dữ liệu" in project_part
-    parts = {"criteo": criteo, "asos": asos, "project": project_part}
+    assert "`ga4/`" in ga4 and "không ghi giấy phép dữ liệu" in ga4
+    assert "**chưa xác minh**" in ga4 and "creativecommons" not in ga4
+    parts = {"criteo": criteo, "asos": asos, "project": project_part, "ga4": ga4}
     for table in export.TABLES:
         for source, part in parts.items():
             listed = f"`{table.name}.csv`" in part.split("\n\n- ")[0]
@@ -361,3 +363,33 @@ def test_the_ga4_folder_is_kept_without_a_warning(project, capsys):
     err = capsys.readouterr().err
     assert "notes.txt" in err and "ga4" not in err
     assert (published / "ga4" / "funnel.parquet").read_bytes() == b"x"
+
+
+# --- funnel tables -----------------------------------------------------------------------
+
+
+def test_publishes_the_funnel_tables_the_web_reads_and_not_the_plan(published):
+    names = {p.name for p in published.glob("d_*.csv")}
+
+    assert names == {f"{t.name}.csv" for t in export.TABLES if t.source == "ga4"}
+    assert {"d_dropoff.csv", "d_segments.csv", "d_baseline.csv"} <= names
+    assert not [name for name in names if name.startswith("d_plan")]
+
+
+def test_funnel_groups_stay_text_and_counts_stay_whole(published):
+    segments = export.load_table("d_segments", published)
+
+    assert {"desktop", "unknown"} <= set(segments["value"])
+    assert str(segments["n_users"].dtype) == "Int64"
+    assert str(segments["reliable"].dtype) == "boolean"
+
+
+@pytest.mark.parametrize("column", sorted(export.ALLOWED_COUNT_COLUMNS))
+def test_head_count_columns_are_allowed_by_exact_name(column):
+    export.check_tables(one_table((column,)), {"bad": [{column: "10"}]})
+
+
+@pytest.mark.parametrize("column", ["users", "n_user_ids", "new_users", "user_count"])
+def test_other_columns_about_users_are_still_refused(column):
+    with pytest.raises(export.ExportError, match=column):
+        export.check_tables(one_table((column,)), {"bad": [{column: "10"}]})

@@ -24,7 +24,7 @@ class Table:
     """
 
     name: str
-    source: str  # "criteo", "asos" or "project"
+    source: str  # "criteo", "asos", "ga4" or "project"
     title: str
     columns: tuple[str, ...]
     annotations: str = ""
@@ -231,6 +231,94 @@ TABLES = (
         ),
     ),
     Table(
+        "d_period_totals",
+        "ga4",
+        "Phễu GA4: số phiên tới từng bước theo kỳ, phễu đóng và mở",
+        _columns(
+            "period first_date last_date days funnel step_number step_name sessions all_sessions "
+            "days_without_step"
+        ),
+    ),
+    Table(
+        "d_funnel_rates",
+        "ga4",
+        "Phễu GA4: tỷ lệ qua bước của mọi người, khoảng tin cậy tính theo người",
+        _columns(
+            "period funnel dimension value step_from_name step_to_name sessions_from sessions_to "
+            "n_users rate ci_low ci_high design_effect reliable"
+        ),
+    ),
+    Table(
+        "d_dropoff",
+        "ga4",
+        "Phễu đóng: số phiên mất ở mỗi bước và bước được chọn để thử",
+        _columns(
+            "period step_from_name step_to_name sessions_from sessions_to sessions_lost "
+            "people_reached eligible chosen"
+        ),
+    ),
+    Table(
+        "d_robustness",
+        "ga4",
+        "Các phép kiểm xem lựa chọn bước có đổi theo cách giải thích khác không",
+        _columns("check step_from_name step_to_name chosen_step_value compared_value holds"),
+    ),
+    Table(
+        "d_weekly",
+        "ga4",
+        "Tỷ lệ qua bước theo tuần, kỳ chính",
+        _columns(
+            "week first_date last_date days step_from_name step_to_name sessions_from "
+            "sessions_to rate"
+        ),
+    ),
+    Table(
+        "d_segments",
+        "ga4",
+        "Phễu đóng theo thiết bị và theo kênh ghi ở traffic_source (không có bảng chéo)",
+        _columns(
+            "period funnel dimension value step_from_name step_to_name sessions_from sessions_to "
+            "n_users rate ci_low ci_high reliable sessions_lost share_of_sessions_from "
+            "share_of_sessions_lost"
+        ),
+    ),
+    Table(
+        "d_segment_compare",
+        "ga4",
+        "So mỗi nhóm với nhóm mốc, kỳ chính (chỉ mô tả, xấp xỉ)",
+        _columns(
+            "dimension value reference step_from_name step_to_name rate n_users reference_rate "
+            "reference_n_users difference ci_low ci_high ci_excludes_zero"
+        ),
+    ),
+    Table(
+        "d_baseline",
+        "ga4",
+        "Tỷ lệ nền để lên kế hoạch thử, theo bước vào",
+        _columns(
+            "metric scenario entry_step step_name first_date last_date days unit n rate ci_low "
+            "ci_high"
+        ),
+    ),
+    Table(
+        "d_traffic",
+        "ga4",
+        "Lượng người mới tới mỗi bước mỗi ngày",
+        _columns("scenario entry_step step_name first_date last_date new_users_per_day"),
+    ),
+    Table(
+        "d_data_quality",
+        "ga4",
+        "Số đo về dữ liệu GA4 bị làm mờ hoặc ghi thiếu",
+        _columns("issue period count of share source"),
+    ),
+    Table(
+        "d_aa",
+        "ga4",
+        "A/A trên người dùng GA4: tỷ lệ báo động giả của hai cách tính sai số",
+        _columns("metric method alpha false_alarm_rate mc_standard_error runs seed"),
+    ),
+    Table(
         "a_limits",
         "project",
         "Giới hạn đo được của chẩn đoán λ (mô phỏng)",
@@ -284,7 +372,9 @@ _TYPES = {
         "segment outcome reading group scenario method features_used features_dropped warnings "
         "max_smd_feature control_vs_unexposed_feature split_from ci95_set ci99_set diagnosis "
         "rule experiment_id subset code description threshold verdict diagnosis_library "
-        "library99 meets_95 meets_99 source url item what_was_tested segment_lambda_diagnosis"
+        "library99 meets_95 meets_99 source url item what_was_tested segment_lambda_diagnosis "
+        "period first_date last_date funnel step_name step_from_name step_to_name dimension "
+        "check reference metric scenario unit issue"
     ),
     "int": (
         "n_treatment n_control n_exposed n_unexposed n events dof splits seed weights_tried "
@@ -292,10 +382,15 @@ _TYPES = {
         "comparisons_without_usable_rows rows bad_rows comparisons_last_row_left_out looks_min "
         "looks_max naive_ever naive_final naive_lost obf_ever obf_final obf_lost new_data_ever "
         "new_data_lost both_directions naive_lost_first_before_half obf_ever_but_final_not_1_96 "
-        "final_1_96_but_obf_never valid_rows schedule_looks"
+        "final_1_96_but_obf_never valid_rows schedule_looks "
+        "days step_number sessions all_sessions days_without_step sessions_from sessions_to "
+        "n_users "
+        "sessions_lost people_reached chosen_step_value compared_value week reference_n_users "
+        "entry_step count of"
     ),
     "bool": (
-        "srm_mismatch f3_gap_changes_sign binary last_row_left_out segment_meets_causal_criterion"
+        "srm_mismatch f3_gap_changes_sign binary last_row_left_out segment_meets_causal_criterion "
+        "reliable eligible chosen holds ci_excludes_zero"
     ),
 }
 # In the per-comparison table these flags are true/false, not counts.
@@ -489,6 +584,66 @@ _DOCS = {
     "segment_lambda_ci99_high": "Cận trên khoảng 99% của λ đoạn",
     "segment_lambda_diagnosis": "Chẩn đoán λ của đoạn",
 }
+_DOCS |= {
+    "period": "Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ)",
+    "first_date": "Ngày đầu (YYYYMMDD)",
+    "last_date": "Ngày cuối (YYYYMMDD)",
+    "days": "Số ngày",
+    "funnel": "closed: phiên đi đủ bước theo thứ tự; open: phiên có hành động đó",
+    "step_number": "Thứ tự bước, 1 đến 5",
+    "step_name": "Bước: session_start, view_item, add_to_cart, begin_checkout, purchase",
+    "step_from_name": "Bước xuất phát (all_sessions: mọi phiên, phễu mở)",
+    "step_to_name": "Bước đến",
+    "sessions": "Số phiên",
+    "all_sessions": "Số phiên của cả kỳ đó",
+    "days_without_step": "Số ngày không phiên nào tới bước này",
+    "dimension": "Cách chia nhóm: all, device (thiết bị), channel (kênh ghi ở traffic_source)",
+    "sessions_from": "Số phiên tới bước xuất phát",
+    "sessions_to": "Số phiên đi tiếp tới bước đến",
+    "n_users": "Số người đứng sau tỷ lệ",
+    "ci_low": "Cận dưới khoảng tin cậy 95%",
+    "ci_high": "Cận trên khoảng tin cậy 95%",
+    "design_effect": "Hệ số thiết kế: phương sai tính theo người chia phương sai tính theo phiên",
+    "reliable": "Đủ dữ liệu để khoảng tin cậy đáng dùng không",
+    "sessions_lost": "Số phiên không đi tiếp",
+    "people_reached": "Số người từng tới bước xuất phát",
+    "eligible": "Bước có được xét chọn không (người dùng đã xem sản phẩm)",
+    "chosen": "Bước được chọn để thử",
+    "check": "Tên phép kiểm",
+    "chosen_step_value": "Giá trị của bước được chọn trong phép kiểm",
+    "compared_value": "Giá trị đem so trong phép kiểm",
+    "holds": "Lựa chọn bước có còn đứng không",
+    "week": "Tuần thứ mấy của kỳ chính",
+    "share_of_sessions_from": "Phần của nhóm trong số phiên tới bước xuất phát",
+    "share_of_sessions_lost": "Phần của nhóm trong số phiên mất",
+    "reference": "Nhóm mốc",
+    "reference_rate": "Tỷ lệ của nhóm mốc",
+    "reference_n_users": "Số người của nhóm mốc",
+    "difference": "Tỷ lệ của nhóm trừ tỷ lệ của nhóm mốc (mô tả, không phải tác động)",
+    "ci_excludes_zero": "Khoảng của hiệu số có không chứa 0 không",
+    "metric": "Chỉ số: next_step (người có đi sang bước kế), next_step_per_session (tính theo "
+    "phiên), purchase_14d (người mua trong 14 ngày)",
+    "entry_step": "Bước mà người được đưa vào thí nghiệm, 1 đến 4",
+    "unit": "Đơn vị của tỷ lệ: person (người) hoặc session (phiên)",
+    "new_users_per_day": "Số người lần đầu trong kỳ chính tới bước đó, trung bình mỗi ngày",
+    "issue": "Vấn đề dữ liệu được đếm",
+    "count": "Số trường hợp",
+    "of": "Trên tổng số",
+    "share": "count chia of",
+}
+
+# A few names mean something else in one table than in the others.
+_TABLE_DOCS = {
+    ("d_funnel_rates", "value"): "Nhóm (all: mọi người)",
+    ("d_segments", "value"): "Thiết bị hoặc kênh; unknown là kênh không rõ",
+    ("d_segment_compare", "value"): "Nhóm được so",
+    ("d_baseline", "scenario"): "Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january",
+    ("d_traffic", "scenario"): "Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january",
+    ("d_baseline", "n"): "Số người, hoặc số phiên khi unit là session",
+    ("d_data_quality", "source"): "Nguồn của số đếm: funnel hoặc bảng kiểm dữ liệu",
+    ("d_aa", "method"): "delta_method (tính theo người) hoặc sessions_as_independent",
+}
+
 for _metric in SENSITIVITY_METRICS:
     for _end, _word in (("low", "Nhỏ nhất"), ("high", "Lớn nhất")):
         _DOCS[f"{_metric}_sensitivity_{_end}"] = (
@@ -501,6 +656,8 @@ _LOW_HIGH = {"low": "Cận dưới", "high": "Cận trên"}
 def column_type(table: str, column: str) -> str:
     if table == "a_literature" and column == "value":
         return "float"
+    if table.startswith("d_") and column == "value":
+        return "str"
     if table == "validation_checks" and column in ("value", "runs", "mc_error", "seed"):
         return "str" if column == "value" else "float"
     if table == "c_asos_pairs" and column in _PAIR_FLAGS:
@@ -511,7 +668,9 @@ def column_type(table: str, column: str) -> str:
     return "float"
 
 
-def column_doc(column: str) -> str:
+def column_doc(column: str, table: str = "") -> str:
+    if (table, column) in _TABLE_DOCS:
+        return _TABLE_DOCS[table, column]
     if column in _DOCS:
         return _DOCS[column]
     base, separator, end = column.rpartition("_ci95_")
@@ -534,7 +693,7 @@ def license_text(tables: Sequence[Table]) -> str:
 
 Thư mục này **chỉ chứa số tổng hợp**: số đếm, tỷ lệ, ước lượng và kết quả mô phỏng.
 Không có dòng nào mô tả một người, và không có dữ liệu gốc. Giấy phép được tách theo
-nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo và ASOS.
+nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
 
 ## Criteo Uplift v2.1: CC BY-NC-SA 4.0
 
@@ -566,7 +725,7 @@ Các file: {_files_of(tables, "asos")}.
 - Đã biến đổi: từ số tổng hợp theo mốc thời gian, dự án tính z, biên tuần tự, rồi tóm
   tắt theo cặp so sánh và theo chỉ số. Mã thí nghiệm là mã ẩn danh của nguồn.
 
-## Bảng không suy ra từ hai bộ dữ liệu trên
+## Bảng không suy ra từ Criteo, ASOS hay GA4
 
 Các file: {_files_of(tables, "project")}.
 
@@ -574,16 +733,22 @@ Các file: {_files_of(tables, "project")}.
 MIT, xem `LICENSE` ở gốc kho), và vài con số trích từ công trình đã công bố, có đường
 dẫn ngay trong bảng.
 
-## GA4
+## GA4: giấy phép dữ liệu chưa xác minh
+
+Các file: {_files_of(tables, "ga4")}.
 
 Thư mục con `ga4/` chứa số tổng hợp của phễu, do `explab ga4 extract` tạo (danh sách file
-và mã SHA-256 trong `ga4/manifest.json`).
+và mã SHA-256 trong `ga4/manifest.json`). Các file `d_*.csv` ở trên được tính từ thư mục đó.
 
 - Nguồn: bộ GA4 mẫu công khai của Google
   (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), mô tả tại
   <https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset>.
-- Giấy phép: trang chính thức không ghi giấy phép dữ liệu; chỉ có số tổng hợp. Giấy phép
+- Giấy phép dữ liệu: **chưa xác minh**. Trang chính thức không ghi giấy phép dữ liệu, nên
+  dự án không khẳng định giấy phép nào; ở đây chỉ có số tổng hợp, có ghi nguồn. Giấy phép
   MIT của mã nguồn không được hiểu là giấy phép cho các số này.
+- Đã biến đổi: từ số đếm theo ngày, thiết bị, kênh và số người, dự án tính tỷ lệ phễu,
+  khoảng tin cậy, tỷ lệ nền và phép chia giả.
+- Dữ liệu nguồn đã bị Google làm mờ; các số này không phải số thật của một cửa hàng.
 - Không có `user_pseudo_id` hay mã định danh nào.
 
 Các tác giả nguồn không bảo trợ hay xác nhận dự án này.
@@ -604,5 +769,5 @@ def readme_text(tables: Sequence[Table]) -> str:
     for table in tables:
         lines += ["", f"## {table.name}.csv", "", table.title + ".", "", "| Cột | Mô tả |"]
         lines += ["|---|---|"]
-        lines += [f"| `{c}` | {column_doc(c)} |" for c in published_columns(table)]
+        lines += [f"| `{c}` | {column_doc(c, table.name)} |" for c in published_columns(table)]
     return "\n".join(lines) + "\n"

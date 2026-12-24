@@ -6,7 +6,16 @@ import numpy as np
 import streamlit as st
 from ui.charts import mde_chart, show
 from ui.compute import cached_design, mde_curve
-from ui.format import decimals_apart, num, short
+from ui.data import DataUnavailable
+from ui.format import decimals_apart, num, pct, short
+from ui.funnel_data import (
+    ADD_TO_CART,
+    BASELINES,
+    PURCHASE,
+    PURCHASE_JANUARY,
+    Baseline,
+    baseline,
+)
 from ui.inputs import MAX_COUNT, Form, parse_count, parse_percent, warn_bad_choices
 from ui.style import small_print
 
@@ -16,6 +25,7 @@ RELATIVE, POINTS = "tương đối", "điểm %"
 MAX_PLANNED_LOOKS = 28
 CURVE_POINTS = 40
 MAX_WEEKS = 520  # ten years: beyond this a plan is not a plan
+FOLLOW_UP_WEEKS = 2  # "bought within 14 days" is only known two weeks after the last person
 # Assumed numbers; while they are all untouched the result is labelled as an example.
 EXAMPLE = {"base": "2,236", "lift": "10", "split": "50", "daily": "10.000"}
 
@@ -27,6 +37,55 @@ def is_example() -> bool:
         and not st.session_state.get("p_peek")
         and (st.session_state.get("p_unit", RELATIVE) == RELATIVE)
     )
+
+
+def carried_baseline() -> Baseline | None:
+    """The funnel baseline named in the link, while the field still holds its value."""
+    key = st.query_params.get("nguon")
+    if key not in BASELINES:
+        return None
+    try:
+        found = baseline(key)
+    except (DataUnavailable, KeyError, IndexError, ValueError):
+        return None
+    return found if st.session_state.get("base") == found.base_text else None
+
+
+def needs_follow_up(found: Baseline | None) -> bool:
+    return found is not None and found.key in (PURCHASE, PURCHASE_JANUARY)
+
+
+def say_where_from(found: Baseline) -> None:
+    traffic = (
+        f" và {found.daily_text} người mới mỗi ngày"
+        if st.session_state.get("daily") == found.daily_text
+        else ""
+    )
+    text = (
+        f"Tỷ lệ nền {pct(found.rate)}{traffic} lấy từ phễu GA4 mẫu của Google: "
+        f"{found.measure}, đo {found.period} (n = {num(found.people)} người). Đây không phải số "
+        "của bạn; mức tăng và tỷ lệ chia vẫn là số giả định."
+    )
+    text += (
+        f"\n\nCách tính số tuần ở đây: {found.unit_words} (mỗi người một lần), {found.season}, "
+        "công thức ở mục “Xem cách tính”. "
+    )
+    if found.key == PURCHASE_JANUARY:
+        text += "Tháng 1 là mùa thấp hơn, nên cần lâu hơn nền cả kỳ."
+    else:
+        text += "Nền cả kỳ cho thời gian thử ngắn hơn nền tháng 1."
+    if found.key == ADD_TO_CART:
+        text += (
+            " Bản thiết kế thí nghiệm của dự án (`reports/experiment_design.md`) tính thận trọng "
+            "hơn: theo phiên, nền tháng 1, có nhân hệ số thiết kế vì phiên của cùng một người "
+            "giống nhau, nên cần nhiều tuần hơn số ở đây."
+        )
+    if needs_follow_up(found):
+        text += (
+            f" Phải theo dõi thêm {FOLLOW_UP_WEEKS} tuần sau khi nhận người cuối; các ô “số tuần” "
+            "và hình bên dưới chỉ tính thời gian nhận người."
+        )
+    st.info(text, icon=":material/filter_alt:")
 
 
 def not_feasible(plan: SampleSize) -> None:
@@ -49,12 +108,18 @@ st.title("Cần bao nhiêu người", anchor=False)
 st.markdown(
     "Cho biết thí nghiệm cần bao nhiêu người và chạy bao lâu. Nhập kế hoạch của bạn ở phía dưới."
 )
-warn_bad_choices({"p_unit": (RELATIVE, POINTS), "p_peek": ("true", "false", "True", "False")})
+warn_bad_choices(
+    {
+        "p_unit": (RELATIVE, POINTS),
+        "p_peek": ("true", "false", "True", "False"),
+        "nguon": tuple(BASELINES),
+    }
+)
 top = st.container()
 form = Form()
 
 st.subheader("Kế hoạch của bạn", anchor=False)
-small_print("Các số đang điền sẵn là số giả định, hãy thay bằng số của bạn.")
+small_print("Các số đang điền sẵn là số giả định hoặc số mẫu, hãy thay bằng số của bạn.")
 left, right = st.columns(2)
 with left:
     base = form.field(
@@ -125,6 +190,7 @@ if not form.errors:
         form.errors.append("Tỷ lệ hiện tại cộng mức tăng phải nhỏ hơn 100%.")
 
 with top:
+    source = carried_baseline()
     if form.errors:
         st.error(
             "\n".join(f"- {e}" for e in form.errors),
@@ -156,14 +222,20 @@ with top:
             with st.container(border=True, key="verdict_plain"):
                 if is_example():
                     st.badge("Ví dụ với số giả định", icon=":material/edit:", color="blue")
+                after = f", cộng {FOLLOW_UP_WEEKS} tuần theo dõi" if needs_follow_up(source) else ""
+                if source is not None:
+                    after += f" ({source.unit_words}, {source.season})"
                 st.header(
-                    f"Cần {num(plan.total_users)} người, chạy {num(weeks)} tuần.", anchor=False
+                    f"Cần {num(plan.total_users)} người, chạy {num(weeks)} tuần{after}.",
+                    anchor=False,
                 )
                 st.write(
                     f"Tức là {groups}. Đủ để có 80% khả năng phát hiện mức tăng từ "
                     f"{num(rates[0], decimals)}% lên {num(rates[1], decimals)}% "
                     "nếu nó có thật (ngưỡng 5%, hai phía)."
                 )
+            if source is not None:
+                say_where_from(source)
             if weeks > 52:
                 st.warning(
                     "Lâu hơn một năm. Hãy chấp nhận mức tăng lớn hơn hoặc chọn chỉ số có tỷ lệ "

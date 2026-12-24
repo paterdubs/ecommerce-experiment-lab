@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import csv
+import shutil
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from explab import config
 from explab.decision import decide
 
 HOME = str(Path(__file__).resolve().parents[1] / "app" / "Home.py")
@@ -15,6 +18,7 @@ PAGES = {
     "co_mau": "app_pages/co_mau.py",
     "nhin_tron": "app_pages/nhin_tron.py",
     "thi_nghiem_that": "app_pages/thi_nghiem_that.py",
+    "pheu": "app_pages/pheu.py",
     "phuong_phap": "app_pages/phuong_phap.py",
 }
 
@@ -207,6 +211,7 @@ def texts(at: AppTest) -> str:
         ("co_mau", "cần bao nhiêu người và chạy bao lâu"),
         ("nhin_tron", "xem kết quả giữa chừng"),
         ("thi_nghiem_that", "đo cách nào thì đúng"),
+        ("pheu", "người dùng rời đi ở bước nào"),
         ("phuong_phap", "đã kiểm ra sao"),
     ],
 )
@@ -222,6 +227,7 @@ def test_links_to_the_other_pages(name):
         "co_mau": "Cần bao nhiêu người",
         "nhin_tron": "Nhìn trộm",
         "thi_nghiem_that": "Thí nghiệm thật",
+        "pheu": "Phễu mua hàng",
         "phuong_phap": "Phương pháp và giới hạn",
     }
     expected = [title for key, title in titles.items() if key != name]
@@ -270,3 +276,171 @@ def test_example_label_on_sample_size_page():
     label = "Ví dụ với số giả định"
     assert label in texts(open_page("co_mau"))
     assert label not in texts(open_page("co_mau", lift="12"))
+
+
+# --- the funnel page ---------------------------------------------------------------------
+
+
+def test_funnel_conclusion_shows_the_chosen_step_and_the_bigger_one():
+    at = open_page("pheu")
+    assert headline(at) == (
+        "Nên thử ở bước xem → thêm giỏ: chỉ 26,3% phiên đi tiếp, mất 40.025 phiên."
+    )
+    words = texts(at)
+    assert "vào trang → xem sản phẩm mất nhiều hơn (213.043 phiên)" in words
+    assert "không chọn vì" in words
+    assert "26/11/2020–31/01/2021" in words and "không được ghi" in words
+    assert "không phải quan hệ nhân quả" in words
+    assert "n = 44.217 người" in words and "[25,9; 26,7]%" in words
+    assert "n = 207.629 người" in at.subheader[0].value
+
+
+@pytest.mark.parametrize(
+    ("query", "title", "sentence"),
+    [
+        ({"theo": "Thiết bị"}, "Điện thoại:", "Chưa đủ bằng chứng là điện thoại khác máy tính bàn"),
+        ({"theo": "Thiết bị", "tb": "Máy tính bàn"}, "Máy tính bàn:", "là nhóm mốc"),
+        (
+            {"theo": "Kênh", "kenh": "shop.googlemerchandisestore.com / referral"},
+            "Kênh shop.googlemerchandisestore.com / referral:",
+            "cao hơn kênh google / organic 5,4 điểm %",
+        ),
+        (
+            {"theo": "Kênh", "kenh": "unknown"},
+            "Kênh không rõ (unknown):",
+            "cao hơn kênh google / organic 2,9 điểm %",
+        ),
+    ],
+)
+def test_funnel_filters(query, title, sentence):
+    at = open_page("pheu", **query)
+    assert headline(at).startswith(title)
+    assert sentence in texts(at)
+    assert "(đang xem)**" in texts(at)
+    assert not at.warning[0].value.startswith("Đường dẫn")
+
+
+def test_channel_view_says_what_the_channel_is():
+    at = open_page("pheu", theo="Kênh")
+    assert any("Kênh ghi ở `traffic_source`" in box.value for box in at.info)
+    assert "không có bảng chéo" in texts(at)
+
+
+def test_bad_funnel_link_falls_back_without_echoing_it():
+    at = open_page("pheu", theo="<img src=x>", tb="9", kenh="zzz", nen="abc")
+    assert headline(at).startswith("Nên thử")
+    assert "không hợp lệ (theo, tb, kenh, nen)" in at.warning[0].value
+    assert not any("<img" in box.value for box in [*at.warning, *at.markdown])
+
+
+def published_sample_size(metric: str, scenario: str) -> dict:
+    """The 10% row for people who viewed a product, as `reports/results/` has it."""
+    with (config.RESULTS_DIR / "d_sample_size.csv").open(encoding="utf-8", newline="") as handle:
+        return next(
+            row
+            for row in csv.DictReader(handle)
+            if (row["metric"], row["scenario"], row["step_name"], row["relative_mde"])
+            == (metric, scenario, "view_item", "0.1")
+        )
+
+
+@pytest.mark.parametrize(
+    ("choice", "metric", "scenario", "words"),
+    [
+        ("Thêm giỏ, cả kỳ", "next_step", "all", "thêm giỏ, tính theo người, nền cả kỳ"),
+        (
+            "Mua trong 14 ngày, cả kỳ",
+            "purchase_14d",
+            "all",
+            "mua trong 14 ngày, tính theo người, nền cả kỳ",
+        ),
+        (
+            "Mua trong 14 ngày, tháng 1",
+            "purchase_14d",
+            "january",
+            "mua trong 14 ngày, tính theo người, nền tháng 1",
+        ),
+    ],
+)
+def test_button_carries_the_baseline_to_the_sample_size_page(choice, metric, scenario, words):
+    at = open_page("pheu", nen=choice)
+    assert "người mới xem sản phẩm mỗi ngày" in texts(at)
+    assert at.button[0].label.startswith("Mang ")
+    at.button[0].click().run()
+    assert not at.exception
+
+    expected = published_sample_size(metric, scenario)
+    total = f"{int(expected['total_users']):,}".replace(",", ".")
+    assert headline(at).startswith(f"Cần {total} người, chạy {expected['enrolment_weeks']} tuần")
+    assert f"({words})" in headline(at)
+    assert ("cộng 2 tuần theo dõi" in headline(at)) == (metric == "purchase_14d")
+    note = at.info[0].value
+    assert "phễu GA4" in note and "Cách tính số tuần" in note and words.split(",")[-1] in note
+    assert ("experiment_design.md" in note) == (metric == "next_step")
+
+
+def test_the_button_says_which_way_the_season_bends_the_length():
+    assert "ngắn hơn nền tháng 1" in open_page("pheu").warning[0].value
+    january = open_page("pheu", nen="Mua trong 14 ngày, tháng 1")
+    assert any("dài hơn so với nền cả kỳ" in box.value for box in january.info)
+
+
+def test_source_note_disappears_once_the_baseline_is_changed():
+    at = open_page("co_mau", base="26,68657", daily="660", nguon="ga4-gio")
+    assert "phễu GA4" in at.info[0].value
+    at.text_input(key="base").set_value("3").run()
+    assert not at.exception
+    assert not at.info
+    assert "nền" not in headline(at)
+
+
+def test_unknown_source_in_the_link_is_reported_not_echoed():
+    at = open_page("co_mau", nguon="<b>x</b>")
+    assert "không hợp lệ (nguon)" in at.warning[0].value
+    assert "<b>" not in at.warning[0].value
+
+
+@pytest.fixture
+def without_funnel_tables(tmp_path, monkeypatch):
+    """A copy of the published folder with the funnel tables gone; the real one stays put."""
+    directory = tmp_path / "published"
+    shutil.copytree(config.PUBLISHED_DIR, directory)
+    removed = list(directory.glob("d_*.csv"))
+    assert removed
+    for path in removed:
+        path.unlink()
+    monkeypatch.setattr(config, "PUBLISHED_DIR", directory)
+    return directory
+
+
+def test_funnel_page_says_the_data_is_missing(without_funnel_tables):
+    message = error_text(open_page("pheu"))
+    assert "phễu" in message and "Các trang khác vẫn dùng được" in message
+
+
+@pytest.mark.parametrize("name", [name for name in PAGES if name != "pheu"])
+def test_other_pages_run_without_the_funnel_data(without_funnel_tables, name):
+    at = open_page(name)
+    assert headline(at)
+    assert not at.error
+
+
+def test_sample_size_page_ignores_a_source_it_cannot_read(without_funnel_tables):
+    at = open_page("co_mau", base="26,68657", daily="660", nguon="ga4-gio")
+    assert "8.884" in headline(at)
+    assert not at.info and not at.error
+
+
+def test_damaged_funnel_table_gives_a_message(tmp_path, monkeypatch):
+    directory = tmp_path / "published"
+    shutil.copytree(config.PUBLISHED_DIR, directory)
+    path = directory / "d_dropoff.csv"
+    path.write_text(path.read_text("utf-8").splitlines()[0] + "\n", encoding="utf-8")
+    monkeypatch.setattr(config, "PUBLISHED_DIR", directory)
+    assert "thiếu hoặc hỏng" in error_text(open_page("pheu"))
+
+
+def test_method_page_describes_the_funnel_data():
+    words = texts(open_page("phuong_phap"))
+    assert "ga4_obfuscated_sample_ecommerce" in words and "chưa xác minh" in words
+    assert "chưa có" not in words

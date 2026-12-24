@@ -487,6 +487,191 @@ Bảng kiểm chứng thư viện thống kê.
 | `meets_95` | Đạt tiêu chí nhân quả với khoảng 95% (có, không) |
 | `meets_99` | Đạt tiêu chí nhân quả với khoảng 99% (có, không) |
 
+## d_period_totals.csv
+
+Phễu GA4: số phiên tới từng bước theo kỳ, phễu đóng và mở.
+
+| Cột | Mô tả |
+|---|---|
+| `period` | Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ) |
+| `first_date` | Ngày đầu (YYYYMMDD) |
+| `last_date` | Ngày cuối (YYYYMMDD) |
+| `days` | Số ngày |
+| `funnel` | closed: phiên đi đủ bước theo thứ tự; open: phiên có hành động đó |
+| `step_number` | Thứ tự bước, 1 đến 5 |
+| `step_name` | Bước: session_start, view_item, add_to_cart, begin_checkout, purchase |
+| `sessions` | Số phiên |
+| `all_sessions` | Số phiên của cả kỳ đó |
+| `days_without_step` | Số ngày không phiên nào tới bước này |
+
+## d_funnel_rates.csv
+
+Phễu GA4: tỷ lệ qua bước của mọi người, khoảng tin cậy tính theo người.
+
+| Cột | Mô tả |
+|---|---|
+| `period` | Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ) |
+| `funnel` | closed: phiên đi đủ bước theo thứ tự; open: phiên có hành động đó |
+| `dimension` | Cách chia nhóm: all, device (thiết bị), channel (kênh ghi ở traffic_source) |
+| `value` | Nhóm (all: mọi người) |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `sessions_from` | Số phiên tới bước xuất phát |
+| `sessions_to` | Số phiên đi tiếp tới bước đến |
+| `n_users` | Số người đứng sau tỷ lệ |
+| `rate` | Tỷ lệ (0 đến 1) |
+| `ci_low` | Cận dưới khoảng tin cậy 95% |
+| `ci_high` | Cận trên khoảng tin cậy 95% |
+| `design_effect` | Hệ số thiết kế: phương sai tính theo người chia phương sai tính theo phiên |
+| `reliable` | Đủ dữ liệu để khoảng tin cậy đáng dùng không |
+
+## d_dropoff.csv
+
+Phễu đóng: số phiên mất ở mỗi bước và bước được chọn để thử.
+
+| Cột | Mô tả |
+|---|---|
+| `period` | Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ) |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `sessions_from` | Số phiên tới bước xuất phát |
+| `sessions_to` | Số phiên đi tiếp tới bước đến |
+| `sessions_lost` | Số phiên không đi tiếp |
+| `people_reached` | Số người từng tới bước xuất phát |
+| `eligible` | Bước có được xét chọn không (người dùng đã xem sản phẩm) |
+| `chosen` | Bước được chọn để thử |
+
+## d_robustness.csv
+
+Các phép kiểm xem lựa chọn bước có đổi theo cách giải thích khác không.
+
+| Cột | Mô tả |
+|---|---|
+| `check` | Tên phép kiểm |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `chosen_step_value` | Giá trị của bước được chọn trong phép kiểm |
+| `compared_value` | Giá trị đem so trong phép kiểm |
+| `holds` | Lựa chọn bước có còn đứng không |
+
+## d_weekly.csv
+
+Tỷ lệ qua bước theo tuần, kỳ chính.
+
+| Cột | Mô tả |
+|---|---|
+| `week` | Tuần thứ mấy của kỳ chính |
+| `first_date` | Ngày đầu (YYYYMMDD) |
+| `last_date` | Ngày cuối (YYYYMMDD) |
+| `days` | Số ngày |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `sessions_from` | Số phiên tới bước xuất phát |
+| `sessions_to` | Số phiên đi tiếp tới bước đến |
+| `rate` | Tỷ lệ (0 đến 1) |
+
+## d_segments.csv
+
+Phễu đóng theo thiết bị và theo kênh ghi ở traffic_source (không có bảng chéo).
+
+| Cột | Mô tả |
+|---|---|
+| `period` | Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ) |
+| `funnel` | closed: phiên đi đủ bước theo thứ tự; open: phiên có hành động đó |
+| `dimension` | Cách chia nhóm: all, device (thiết bị), channel (kênh ghi ở traffic_source) |
+| `value` | Thiết bị hoặc kênh; unknown là kênh không rõ |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `sessions_from` | Số phiên tới bước xuất phát |
+| `sessions_to` | Số phiên đi tiếp tới bước đến |
+| `n_users` | Số người đứng sau tỷ lệ |
+| `rate` | Tỷ lệ (0 đến 1) |
+| `ci_low` | Cận dưới khoảng tin cậy 95% |
+| `ci_high` | Cận trên khoảng tin cậy 95% |
+| `reliable` | Đủ dữ liệu để khoảng tin cậy đáng dùng không |
+| `sessions_lost` | Số phiên không đi tiếp |
+| `share_of_sessions_from` | Phần của nhóm trong số phiên tới bước xuất phát |
+| `share_of_sessions_lost` | Phần của nhóm trong số phiên mất |
+
+## d_segment_compare.csv
+
+So mỗi nhóm với nhóm mốc, kỳ chính (chỉ mô tả, xấp xỉ).
+
+| Cột | Mô tả |
+|---|---|
+| `dimension` | Cách chia nhóm: all, device (thiết bị), channel (kênh ghi ở traffic_source) |
+| `value` | Nhóm được so |
+| `reference` | Nhóm mốc |
+| `step_from_name` | Bước xuất phát (all_sessions: mọi phiên, phễu mở) |
+| `step_to_name` | Bước đến |
+| `rate` | Tỷ lệ (0 đến 1) |
+| `n_users` | Số người đứng sau tỷ lệ |
+| `reference_rate` | Tỷ lệ của nhóm mốc |
+| `reference_n_users` | Số người của nhóm mốc |
+| `difference` | Tỷ lệ của nhóm trừ tỷ lệ của nhóm mốc (mô tả, không phải tác động) |
+| `ci_low` | Cận dưới khoảng tin cậy 95% |
+| `ci_high` | Cận trên khoảng tin cậy 95% |
+| `ci_excludes_zero` | Khoảng của hiệu số có không chứa 0 không |
+
+## d_baseline.csv
+
+Tỷ lệ nền để lên kế hoạch thử, theo bước vào.
+
+| Cột | Mô tả |
+|---|---|
+| `metric` | Chỉ số: next_step (người có đi sang bước kế), next_step_per_session (tính theo phiên), purchase_14d (người mua trong 14 ngày) |
+| `scenario` | Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january |
+| `entry_step` | Bước mà người được đưa vào thí nghiệm, 1 đến 4 |
+| `step_name` | Bước: session_start, view_item, add_to_cart, begin_checkout, purchase |
+| `first_date` | Ngày đầu (YYYYMMDD) |
+| `last_date` | Ngày cuối (YYYYMMDD) |
+| `days` | Số ngày |
+| `unit` | Đơn vị của tỷ lệ: person (người) hoặc session (phiên) |
+| `n` | Số người, hoặc số phiên khi unit là session |
+| `rate` | Tỷ lệ (0 đến 1) |
+| `ci_low` | Cận dưới khoảng tin cậy 95% |
+| `ci_high` | Cận trên khoảng tin cậy 95% |
+
+## d_traffic.csv
+
+Lượng người mới tới mỗi bước mỗi ngày.
+
+| Cột | Mô tả |
+|---|---|
+| `scenario` | Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january |
+| `entry_step` | Bước mà người được đưa vào thí nghiệm, 1 đến 4 |
+| `step_name` | Bước: session_start, view_item, add_to_cart, begin_checkout, purchase |
+| `first_date` | Ngày đầu (YYYYMMDD) |
+| `last_date` | Ngày cuối (YYYYMMDD) |
+| `new_users_per_day` | Số người lần đầu trong kỳ chính tới bước đó, trung bình mỗi ngày |
+
+## d_data_quality.csv
+
+Số đo về dữ liệu GA4 bị làm mờ hoặc ghi thiếu.
+
+| Cột | Mô tả |
+|---|---|
+| `issue` | Vấn đề dữ liệu được đếm |
+| `period` | Kỳ: main (26/11/2020–31/01/2021), before_main (01–25/11/2020), full (cả kỳ) |
+| `count` | Số trường hợp |
+| `of` | Trên tổng số |
+| `share` | count chia of |
+| `source` | Nguồn của số đếm: funnel hoặc bảng kiểm dữ liệu |
+
+## d_aa.csv
+
+A/A trên người dùng GA4: tỷ lệ báo động giả của hai cách tính sai số.
+
+| Cột | Mô tả |
+|---|---|
+| `metric` | Chỉ số: next_step (người có đi sang bước kế), next_step_per_session (tính theo phiên), purchase_14d (người mua trong 14 ngày) |
+| `method` | delta_method (tính theo người) hoặc sessions_as_independent |
+| `alpha` | Mức ý nghĩa hai phía |
+| `false_alarm_rate` | Tỷ lệ báo động giả đo được |
+| `mc_standard_error` | Sai số chuẩn do mô phỏng |
+| `runs` | Số lượt mô phỏng |
+| `seed` | Seed của bộ sinh số ngẫu nhiên |
+
 ## a_limits.csv
 
 Giới hạn đo được của chẩn đoán λ (mô phỏng).

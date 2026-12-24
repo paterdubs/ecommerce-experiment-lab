@@ -12,6 +12,7 @@ MUTED = "#4A5260"
 GRID = "#E3DED1"
 BLUE = "#0B6E99"
 RUST = "#BC5215"
+OTHER = "#8F897A"  # neutral: steps that are not the chosen one
 
 
 def base_layout(figure: go.Figure, height: int) -> go.Figure:
@@ -181,4 +182,60 @@ def peeking_chart(fixed: list[float], sequential: list[float]) -> go.Figure:
         range=[0.5, len(looks) + 0.5],
     )
     figure.update_yaxes(title_text="Đã báo động giả (%)", range=[0, max(100 * max(fixed) * 1.2, 9)])
+    return figure
+
+
+def drop_chart(
+    labels: list[str],
+    lost: list[int],
+    rates: list[float],
+    eligible: list[bool],
+    chosen: list[bool],
+) -> go.Figure:
+    """Sessions lost at each funnel step, first step on top.
+
+    The step's name and numbers sit above its bar, so nothing is cut off on a phone, and the
+    words "được chọn" / "không xét" say what colour and hatching also show.
+    """
+    positions = list(range(len(labels)))
+    colors = [BLUE if picked else OTHER for picked in chosen]
+    figure = go.Figure(
+        go.Bar(
+            x=lost,
+            y=positions,
+            orientation="h",
+            width=0.26,
+            marker={
+                "color": colors,
+                "pattern": {"shape": ["" if ok else "/" for ok in eligible], "fgcolor": "#FBFAF7"},
+            },
+            customdata=[[label, 100 * rate] for label, rate in zip(labels, rates, strict=True)],
+            hovertemplate=(
+                "%{customdata[0]}<br>mất %{x:,.0f} phiên<br>"
+                "%{customdata[1]:.1f}% đi tiếp<extra></extra>"
+            ),
+        )
+    )
+    for position, label, count, rate, ok, picked in zip(
+        positions, labels, lost, rates, eligible, chosen, strict=True
+    ):
+        tag = " · được chọn" if picked else "" if ok else " · không xét"
+        figure.add_annotation(
+            x=0,
+            y=position,
+            yshift=14,  # the text stands on this line, clear of the bar below it
+            yanchor="bottom",
+            xanchor="left",
+            align="left",
+            showarrow=False,
+            text=(f"<b>{label}</b>{tag}<br>mất {num(count)} phiên · {num(100 * rate, 1)}% đi tiếp"),
+        )
+    base_layout(figure, 90 + 78 * len(labels))
+    figure.update_xaxes(
+        title_text="Số phiên không đi tiếp",
+        rangemode="tozero",
+        tickformat=",d",
+        nticks=5,
+    )
+    figure.update_yaxes(visible=False, range=[len(labels) - 0.7, -0.85])
     return figure

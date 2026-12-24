@@ -1573,6 +1573,548 @@
       ]
     },
     {
+      "name": "d_period_totals",
+      "source": "ga4",
+      "rows": 30,
+      "file": "d_period_totals.csv",
+      "bytes": 1986,
+      "sha256": "1c76ead4920d6b6988117a651a2654bd4ddc506cc8217ebd630707860cffb268",
+      "columns": [
+        {
+          "name": "period",
+          "type": "str"
+        },
+        {
+          "name": "first_date",
+          "type": "str"
+        },
+        {
+          "name": "last_date",
+          "type": "str"
+        },
+        {
+          "name": "days",
+          "type": "int"
+        },
+        {
+          "name": "funnel",
+          "type": "str"
+        },
+        {
+          "name": "step_number",
+          "type": "int"
+        },
+        {
+          "name": "step_name",
+          "type": "str"
+        },
+        {
+          "name": "sessions",
+          "type": "int"
+        },
+        {
+          "name": "all_sessions",
+          "type": "int"
+        },
+        {
+          "name": "days_without_step",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "d_funnel_rates",
+      "source": "ga4",
+      "rows": 20,
+      "file": "d_funnel_rates.csv",
+      "bytes": 3049,
+      "sha256": "c5e7564120e6200a2c1bb23bf0d9204c5c46573b8215819d0815ecae71e5510b",
+      "columns": [
+        {
+          "name": "period",
+          "type": "str"
+        },
+        {
+          "name": "funnel",
+          "type": "str"
+        },
+        {
+          "name": "dimension",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "str"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "sessions_from",
+          "type": "int"
+        },
+        {
+          "name": "sessions_to",
+          "type": "int"
+        },
+        {
+          "name": "n_users",
+          "type": "int"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        },
+        {
+          "name": "ci_low",
+          "type": "float"
+        },
+        {
+          "name": "ci_high",
+          "type": "float"
+        },
+        {
+          "name": "design_effect",
+          "type": "float"
+        },
+        {
+          "name": "reliable",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "d_dropoff",
+      "source": "ga4",
+      "rows": 8,
+      "file": "d_dropoff.csv",
+      "bytes": 615,
+      "sha256": "9bf553ad8e56de6b08f7068d4310580fad7b506b579c16b48387b07b92f3bccb",
+      "columns": [
+        {
+          "name": "period",
+          "type": "str"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "sessions_from",
+          "type": "int"
+        },
+        {
+          "name": "sessions_to",
+          "type": "int"
+        },
+        {
+          "name": "sessions_lost",
+          "type": "int"
+        },
+        {
+          "name": "people_reached",
+          "type": "int"
+        },
+        {
+          "name": "eligible",
+          "type": "bool"
+        },
+        {
+          "name": "chosen",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "d_robustness",
+      "source": "ga4",
+      "rows": 5,
+      "file": "d_robustness.csv",
+      "bytes": 473,
+      "sha256": "1b50889e9540e150906ccb560d3cf1b53421c4d06df18eeab04a5ff8100151aa",
+      "columns": [
+        {
+          "name": "check",
+          "type": "str"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "chosen_step_value",
+          "type": "int"
+        },
+        {
+          "name": "compared_value",
+          "type": "int"
+        },
+        {
+          "name": "holds",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "d_weekly",
+      "source": "ga4",
+      "rows": 40,
+      "file": "d_weekly.csv",
+      "bytes": 3080,
+      "sha256": "4881f8109cd955fbf4f4c5be6d04a35d065d1586b5779b15f2238742b9a36334",
+      "columns": [
+        {
+          "name": "week",
+          "type": "int"
+        },
+        {
+          "name": "first_date",
+          "type": "str"
+        },
+        {
+          "name": "last_date",
+          "type": "str"
+        },
+        {
+          "name": "days",
+          "type": "int"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "sessions_from",
+          "type": "int"
+        },
+        {
+          "name": "sessions_to",
+          "type": "int"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "d_segments",
+      "source": "ga4",
+      "rows": 80,
+      "file": "d_segments.csv",
+      "bytes": 14799,
+      "sha256": "d5838412ebd459b1cdf1bdcc15055d0b9190cc99d46ebe186e11a45b4ca30689",
+      "columns": [
+        {
+          "name": "period",
+          "type": "str"
+        },
+        {
+          "name": "funnel",
+          "type": "str"
+        },
+        {
+          "name": "dimension",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "str"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "sessions_from",
+          "type": "int"
+        },
+        {
+          "name": "sessions_to",
+          "type": "int"
+        },
+        {
+          "name": "n_users",
+          "type": "int"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        },
+        {
+          "name": "ci_low",
+          "type": "float"
+        },
+        {
+          "name": "ci_high",
+          "type": "float"
+        },
+        {
+          "name": "reliable",
+          "type": "bool"
+        },
+        {
+          "name": "sessions_lost",
+          "type": "int"
+        },
+        {
+          "name": "share_of_sessions_from",
+          "type": "float"
+        },
+        {
+          "name": "share_of_sessions_lost",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "d_segment_compare",
+      "source": "ga4",
+      "rows": 30,
+      "file": "d_segment_compare.csv",
+      "bytes": 5573,
+      "sha256": "a2335cc65eea683e539308c6a8586dcfa397ca5f1030b8d7459b12518b528268",
+      "columns": [
+        {
+          "name": "dimension",
+          "type": "str"
+        },
+        {
+          "name": "value",
+          "type": "str"
+        },
+        {
+          "name": "reference",
+          "type": "str"
+        },
+        {
+          "name": "step_from_name",
+          "type": "str"
+        },
+        {
+          "name": "step_to_name",
+          "type": "str"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        },
+        {
+          "name": "n_users",
+          "type": "int"
+        },
+        {
+          "name": "reference_rate",
+          "type": "float"
+        },
+        {
+          "name": "reference_n_users",
+          "type": "int"
+        },
+        {
+          "name": "difference",
+          "type": "float"
+        },
+        {
+          "name": "ci_low",
+          "type": "float"
+        },
+        {
+          "name": "ci_high",
+          "type": "float"
+        },
+        {
+          "name": "ci_excludes_zero",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "d_baseline",
+      "source": "ga4",
+      "rows": 28,
+      "file": "d_baseline.csv",
+      "bytes": 3749,
+      "sha256": "cc592b35af6134633ec58b5c4252bb7488f2bcbac401992f4c7dc986bd60a817",
+      "columns": [
+        {
+          "name": "metric",
+          "type": "str"
+        },
+        {
+          "name": "scenario",
+          "type": "str"
+        },
+        {
+          "name": "entry_step",
+          "type": "int"
+        },
+        {
+          "name": "step_name",
+          "type": "str"
+        },
+        {
+          "name": "first_date",
+          "type": "str"
+        },
+        {
+          "name": "last_date",
+          "type": "str"
+        },
+        {
+          "name": "days",
+          "type": "int"
+        },
+        {
+          "name": "unit",
+          "type": "str"
+        },
+        {
+          "name": "n",
+          "type": "int"
+        },
+        {
+          "name": "rate",
+          "type": "float"
+        },
+        {
+          "name": "ci_low",
+          "type": "float"
+        },
+        {
+          "name": "ci_high",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "d_traffic",
+      "source": "ga4",
+      "rows": 12,
+      "file": "d_traffic.csv",
+      "bytes": 762,
+      "sha256": "ff0caca4e6292ad2c432e0c204335a086fa42174a0f8f4ca56c431940c3d4106",
+      "columns": [
+        {
+          "name": "scenario",
+          "type": "str"
+        },
+        {
+          "name": "entry_step",
+          "type": "int"
+        },
+        {
+          "name": "step_name",
+          "type": "str"
+        },
+        {
+          "name": "first_date",
+          "type": "str"
+        },
+        {
+          "name": "last_date",
+          "type": "str"
+        },
+        {
+          "name": "new_users_per_day",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "d_data_quality",
+      "source": "ga4",
+      "rows": 17,
+      "file": "d_data_quality.csv",
+      "bytes": 1356,
+      "sha256": "85fd595af0f0b90cf507bdbbe5271de1de1488474e94b6efdaf471e8b6878ac6",
+      "columns": [
+        {
+          "name": "issue",
+          "type": "str"
+        },
+        {
+          "name": "period",
+          "type": "str"
+        },
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "of",
+          "type": "int"
+        },
+        {
+          "name": "share",
+          "type": "float"
+        },
+        {
+          "name": "source",
+          "type": "str"
+        }
+      ]
+    },
+    {
+      "name": "d_aa",
+      "source": "ga4",
+      "rows": 10,
+      "file": "d_aa.csv",
+      "bytes": 973,
+      "sha256": "17a4c9c624c2cc248892d2511d838ab3f303c6b0646a4ed5ab035b17f32e255f",
+      "columns": [
+        {
+          "name": "metric",
+          "type": "str"
+        },
+        {
+          "name": "method",
+          "type": "str"
+        },
+        {
+          "name": "alpha",
+          "type": "float"
+        },
+        {
+          "name": "false_alarm_rate",
+          "type": "float"
+        },
+        {
+          "name": "mc_standard_error",
+          "type": "float"
+        },
+        {
+          "name": "runs",
+          "type": "int"
+        },
+        {
+          "name": "seed",
+          "type": "int"
+        }
+      ]
+    },
+    {
       "name": "a_limits",
       "source": "project",
       "rows": 2,
@@ -1636,13 +2178,13 @@
   "documents": [
     {
       "file": "LICENSE.md",
-      "bytes": 3661,
-      "sha256": "01234da9b3b33b7b37df5e4ea8020e8d076083ece459cdfb54f8eca0ff2f4962"
+      "bytes": 4408,
+      "sha256": "063907740d26461145d3e8f191aebf56bf43c8613189775bb7e7f4d8d854e17f"
     },
     {
       "file": "README.md",
-      "bytes": 35890,
-      "sha256": "ba23369ae691ece492451332623758c7ff8df15548e2c57e19e366f314317535"
+      "bytes": 44354,
+      "sha256": "68fe357a230b18223790a4dc0829fdd72d40f1cab9a99b06b37facefe747d426"
     }
   ]
 }

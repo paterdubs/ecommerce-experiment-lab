@@ -1,0 +1,9 @@
+period,step_from_name,step_to_name,sessions_from,sessions_to,sessions_lost,people_reached,eligible,chosen
+main,session_start,view_item,267358,54315,213043,207629,False,False
+main,view_item,add_to_cart,54315,14290,40025,44217,True,True
+main,add_to_cart,begin_checkout,14290,5089,9201,11800,True,False
+main,begin_checkout,purchase,5089,2707,2382,4569,True,False
+full,session_start,view_item,354857,75264,279593,267116,False,False
+full,view_item,add_to_cart,75264,14892,60372,59980,True,False
+full,add_to_cart,begin_checkout,14892,5325,9567,12317,True,False
+full,begin_checkout,purchase,5325,2802,2523,4784,True,False

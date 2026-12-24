@@ -58,6 +58,8 @@ FORBIDDEN_COLUMNS = frozenset(
 )
 # Identifiers that describe an experiment, not a person.
 ALLOWED_ID_COLUMNS = frozenset(("experiment_id", "variant_id", "metric_id"))
+# Head counts, not identities. Exact names only: any other column that mentions a user is refused.
+ALLOWED_COUNT_COLUMNS = frozenset(("n_users", "reference_n_users", "new_users_per_day"))
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}")
 # Checks that repeat the headline effects without any of the warnings that go with them.
 BARE_EFFECT_CODE = re.compile(r"^G-(ITT|CACE)-")
@@ -176,7 +178,8 @@ def check_tables(tables: Sequence[Table], data: dict[str, list[Row]]) -> None:
         for column in published_columns(table):
             name = column.strip().lower()
             is_id = name.endswith("_id") and name not in ALLOWED_ID_COLUMNS
-            if name in FORBIDDEN_COLUMNS or is_id or "email" in name or "user" in name:
+            names_a_user = "user" in name and name not in ALLOWED_COUNT_COLUMNS
+            if name in FORBIDDEN_COLUMNS or is_id or "email" in name or names_a_user:
                 raise ExportError(f"{table.name} có cột định danh hoặc mức người dùng: {column}")
         for row in rows:
             if any(EMAIL.search(value) for value in row.values()):

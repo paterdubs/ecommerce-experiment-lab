@@ -2,7 +2,7 @@
 
 Thư mục này **chỉ chứa số tổng hợp**: số đếm, tỷ lệ, ước lượng và kết quả mô phỏng.
 Không có dòng nào mô tả một người, và không có dữ liệu gốc. Giấy phép được tách theo
-nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo và ASOS.
+nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
 
 ## Criteo Uplift v2.1: CC BY-NC-SA 4.0
 
@@ -34,7 +34,7 @@ Các file: `c_asos_summary.csv`, `c_asos_pairs.csv`, `c_asos_looks.csv`.
 - Đã biến đổi: từ số tổng hợp theo mốc thời gian, dự án tính z, biên tuần tự, rồi tóm
   tắt theo cặp so sánh và theo chỉ số. Mã thí nghiệm là mã ẩn danh của nguồn.
 
-## Bảng không suy ra từ hai bộ dữ liệu trên
+## Bảng không suy ra từ Criteo, ASOS hay GA4
 
 Các file: `c_design.csv`, `a_limits.csv`, `a_literature.csv`.
 
@@ -42,16 +42,22 @@ Các file: `c_design.csv`, `a_limits.csv`, `a_literature.csv`.
 MIT, xem `LICENSE` ở gốc kho), và vài con số trích từ công trình đã công bố, có đường
 dẫn ngay trong bảng.
 
-## GA4
+## GA4: giấy phép dữ liệu chưa xác minh
+
+Các file: `d_period_totals.csv`, `d_funnel_rates.csv`, `d_dropoff.csv`, `d_robustness.csv`, `d_weekly.csv`, `d_segments.csv`, `d_segment_compare.csv`, `d_baseline.csv`, `d_traffic.csv`, `d_data_quality.csv`, `d_aa.csv`.
 
 Thư mục con `ga4/` chứa số tổng hợp của phễu, do `explab ga4 extract` tạo (danh sách file
-và mã SHA-256 trong `ga4/manifest.json`).
+và mã SHA-256 trong `ga4/manifest.json`). Các file `d_*.csv` ở trên được tính từ thư mục đó.
 
 - Nguồn: bộ GA4 mẫu công khai của Google
   (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), mô tả tại
   <https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset>.
-- Giấy phép: trang chính thức không ghi giấy phép dữ liệu; chỉ có số tổng hợp. Giấy phép
+- Giấy phép dữ liệu: **chưa xác minh**. Trang chính thức không ghi giấy phép dữ liệu, nên
+  dự án không khẳng định giấy phép nào; ở đây chỉ có số tổng hợp, có ghi nguồn. Giấy phép
   MIT của mã nguồn không được hiểu là giấy phép cho các số này.
+- Đã biến đổi: từ số đếm theo ngày, thiết bị, kênh và số người, dự án tính tỷ lệ phễu,
+  khoảng tin cậy, tỷ lệ nền và phép chia giả.
+- Dữ liệu nguồn đã bị Google làm mờ; các số này không phải số thật của một cửa hàng.
 - Không có `user_pseudo_id` hay mã định danh nào.
 
 Các tác giả nguồn không bảo trợ hay xác nhận dự án này.
