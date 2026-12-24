@@ -1,0 +1,32 @@
+# Light "lab notebook" look: warm paper, dark ink, serif headings.
+# Fonts are the Source family bundled with Streamlit, so nothing is loaded from elsewhere.
+[theme]
+base = "light"
+primaryColor = "#0B5F85"
+backgroundColor = "#FBFAF7"
+secondaryBackgroundColor = "#F1EEE6"
+textColor = "#141A24"
+borderColor = "#CFC8B8"
+linkColor = "#0B5F85"
+font = "sans-serif"
+headingFont = "serif"
+headingFontSizes = ["1.3rem", "1.75rem", "1.15rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [600, 700, 600, 600, 600, 600]
+baseRadius = "6px"
+showWidgetBorder = true
+paddingTop = "2rem"
+greenTextColor = "#14532D"
+redTextColor = "#8F2414"
+orangeTextColor = "#6E4700"
+violetTextColor = "#4C2A85"
+grayTextColor = "#4A5260"
+# st.warning writes with the yellow text colour.
+yellowTextColor = "#6E4700"
+chartCategoricalColors = ["#0B6E99", "#BC5215"]
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

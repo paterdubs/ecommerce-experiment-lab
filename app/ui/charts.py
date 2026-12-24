@@ -1,0 +1,182 @@
+"""Plotly figures sharing one look. Titles are page headings, so they wrap on phones."""
+
+from __future__ import annotations
+
+import plotly.graph_objects as go
+import streamlit as st
+
+from ui.format import num, short
+
+INK = "#1C2430"
+MUTED = "#4A5260"
+GRID = "#E3DED1"
+BLUE = "#0B6E99"
+RUST = "#BC5215"
+
+
+def _base(figure: go.Figure, height: int) -> go.Figure:
+    figure.update_layout(
+        height=height,
+        margin={"l": 8, "r": 8, "t": 8, "b": 8},
+        separators=",.",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font={"color": INK, "size": 13},
+        showlegend=False,
+        dragmode=False,
+    )
+    axis = {
+        "gridcolor": GRID,
+        "zeroline": False,
+        "fixedrange": True,
+        "automargin": True,
+        "tickfont": {"color": INK},
+        "title_font": {"color": MUTED},
+    }
+    figure.update_xaxes(**axis)
+    figure.update_yaxes(**axis)
+    return figure
+
+
+def show(figure: go.Figure, alt: str) -> None:
+    st.plotly_chart(figure, alt=alt, config={"displayModeBar": False})
+
+
+def interval_chart(
+    difference: float, ci: tuple[float, float], mde: float | None, color: str
+) -> go.Figure:
+    """One difference and its interval against "no change" and the needed gain (points)."""
+    estimate, low, high = 100 * difference, 100 * ci[0], 100 * ci[1]
+    target = None if mde is None else 100 * mde
+    marks = [low, high, 0.0] + ([] if target is None else [target])
+    span = max(marks) - min(marks) or 1.0
+    # "0" is written left of its line and the needed gain right of its own, so neither label is
+    # ever crossed by the other line, however close they are. The range leaves room for both.
+    start = min(min(marks) - 0.1 * span, -0.45 * span)
+    end = max(max(marks) + 0.1 * span, 0.0 if target is None else target + 0.5 * span)
+
+    figure = go.Figure(
+        go.Scatter(
+            x=[estimate],
+            y=[0],
+            mode="markers",
+            marker={"size": 14, "color": color},
+            error_x={
+                "type": "data",
+                "symmetric": False,
+                "array": [high - estimate],
+                "arrayminus": [estimate - low],
+                "color": color,
+                "thickness": 4,
+                "width": 10,
+            },
+            hovertemplate=(
+                f"Chênh {num(estimate, 3, signed=True)} điểm %<br>"
+                f"từ {num(low, 3, signed=True)} đến {num(high, 3, signed=True)}<extra></extra>"
+            ),
+        )
+    )
+    figure.add_vline(x=0, line={"color": INK, "width": 1.5})
+    figure.add_annotation(
+        x=0, y=0.85, text="0: không đổi", showarrow=False, xanchor="right", xshift=-4
+    )
+    if target is not None:
+        figure.add_vline(x=target, line={"color": MUTED, "width": 1.5, "dash": "dash"})
+        figure.add_annotation(
+            x=target,
+            y=-0.8,
+            showarrow=False,
+            xanchor="left",
+            xshift=4,
+            text=f"bạn cần {num(target, 2 if target >= 0.01 else 3, signed=True)}",
+        )
+    _base(figure, 190)
+    figure.update_xaxes(
+        range=[start, end],
+        title="Nhóm thử trừ nhóm chứng (điểm %)",
+    )
+    figure.update_yaxes(visible=False, range=[-1.2, 1.2])
+    return figure
+
+
+def mde_chart(
+    weeks: list[int], effects: list[float], suffix: str, target: float, needed_weeks: int
+) -> go.Figure:
+    """Smallest detectable increase against the length of the experiment."""
+    figure = go.Figure(
+        go.Scatter(
+            x=weeks,
+            y=effects,
+            mode="lines+markers",
+            line={"color": BLUE, "width": 2},
+            marker={"size": [13 if w == needed_weeks else 4 for w in weeks], "color": BLUE},
+            hovertemplate=f"%{{x}} tuần: thấy được từ %{{y:.3~f}}{suffix}<extra></extra>",
+        )
+    )
+    figure.add_hline(y=target, line={"color": MUTED, "width": 1.5, "dash": "dash"})
+    figure.add_annotation(
+        xref="paper",
+        x=1,
+        y=target,
+        yanchor="bottom",
+        xanchor="right",
+        showarrow=False,
+        text=f"mức bạn muốn: {short(target)}{suffix}",
+    )
+    _base(figure, 320)
+    figure.update_xaxes(title="Số tuần chạy")
+    figure.update_yaxes(title=f"Mức tăng nhỏ nhất thấy được ({suffix.strip()})", rangemode="tozero")
+    return figure
+
+
+def peeking_chart(fixed: list[float], sequential: list[float]) -> go.Figure:
+    """Cumulative false alarm rate after each look, two stopping rules."""
+    looks = list(range(1, len(fixed) + 1))
+    series = (
+        ("Ngưỡng 1,96 mỗi lần", fixed, RUST, "solid", "circle", "bottom"),
+        ("Biên O'Brien-Fleming", sequential, BLUE, "dot", "diamond", "top"),
+    )
+    figure = go.Figure()
+    for name, values, color, dash, symbol, anchor in series:
+        percent = [100 * v for v in values]
+        figure.add_scatter(
+            x=looks,
+            y=percent,
+            name=name,
+            mode="lines+markers",
+            line={"color": color, "width": 2, "dash": dash},
+            marker={"size": 8, "color": color, "symbol": symbol},
+            hovertemplate=f"{name}<br>sau lần %{{x}}: %{{y:.1f}}%<extra></extra>",
+        )
+        figure.add_annotation(
+            x=looks[-1],
+            y=percent[-1],
+            text=f"{num(percent[-1], 1)}%",
+            showarrow=False,
+            yanchor=anchor,
+            bgcolor="#FBFAF7",
+            xanchor="right",
+            yshift=6 if anchor == "bottom" else -6,
+        )
+    figure.add_hline(y=5, line={"color": MUTED, "width": 1.5, "dash": "dash"})
+    figure.add_annotation(
+        xref="paper",
+        x=0.3,
+        y=5,
+        yanchor="top",
+        xanchor="left",
+        showarrow=False,
+        text="mức đã định: 5%",
+    )
+    _base(figure, 340)
+    figure.update_layout(
+        showlegend=True,
+        legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0},
+    )
+    figure.update_xaxes(
+        title="Lần nhìn",
+        dtick=1 if len(looks) <= 10 else len(looks) // 7,
+        range=[0.5, len(looks) + 0.5],
+    )
+    figure.update_yaxes(title="Đã báo động giả (%)", range=[0, max(100 * max(fixed) * 1.2, 9)])
+    return figure
