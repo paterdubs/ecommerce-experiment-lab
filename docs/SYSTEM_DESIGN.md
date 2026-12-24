@@ -137,7 +137,7 @@ SHA-256: file Criteo `2716e1bf…16dc`, file ASOS (CSV) `aa0cc3f8…ce22`. Mã �
 
 ### Khôi phục 8 đoạn
 
-File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm thử hoặc nhóm chứng. [Bài báo gốc](https://ar5iv.labs.arxiv.org/html/2111.10106) nói bộ dữ liệu ghép từ nhiều thí nghiệm, tất cả được lấy mẫu lại về cùng tỷ lệ 85%. Áp tỷ lệ này lên độ dài các khối thì chia được đúng 8 đoạn, lệch dưới 1 người mỗi đoạn. Hai bằng chứng độc lập:
+File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm thử hoặc nhóm chứng. [Bài báo gốc](https://ar5iv.labs.arxiv.org/html/2111.10106) nói bộ dữ liệu ghép từ nhiều thí nghiệm, tất cả được lấy mẫu lại về cùng tỷ lệ 85%. Áp tỷ lệ này lên độ dài các khối thì chia được đúng 8 đoạn, lệch dưới 1 người mỗi đoạn. Riêng tỷ lệ 85/15 chưa đủ để xác định cách chia, vì gộp hai đoạn cạnh nhau vẫn ra đúng tỷ lệ đó. Cách chia ở đây thêm hai quy ước: mỗi đoạn gồm đúng một dải nhóm thử và một dải nhóm chứng, và điểm cắt giữa khối được làm tròn tới người gần nhất, đi từ đầu file. Vì vậy điểm cắt giữa khối có thể lệch khoảng một người. Hai bằng chứng độc lập:
 
 - Cả 8 đoạn đều đạt đúng 85/15 dù chỉ có 3 điểm cắt được tự chọn; 5 đẳng thức còn lại khớp mà không cần chỉnh gì.
 - Tại ba ranh giới nằm giữa một khối, đặc trưng đổi đột ngột. Ví dụ quanh dòng 6.555.058, trung bình `f0` của 5.000 dòng trước là 21,7 và 5.000 dòng sau là 17,0.
@@ -181,6 +181,16 @@ File Criteo xếp thành 13 khối liên tiếp, mỗi khối chỉ gồm nhóm 
 | MDE | Mức thay đổi nhỏ nhất muốn phát hiện, do người dùng chọn vì lý do kinh doanh |
 | Phiên GA4 | (`user_pseudo_id`, `ga_session_id`) |
 | Phễu GA4 | `session_start` → `view_item` → `add_to_cart` → `begin_checkout` → `purchase`, đúng thứ tự thời gian trong một phiên |
+
+**Quy ước đếm phễu GA4:**
+
+- Hai event cùng dấu thời gian được tính là đúng thứ tự (so sánh "lớn hơn hoặc bằng").
+- Mỗi bước của phễu đóng lấy event sớm nhất không trước bước liền trước, nên chuỗi "thêm giỏ, xem hàng, thêm giỏ" vẫn đạt bước thêm giỏ.
+- Phiên không có `session_start` không vào phễu đóng, nhưng vẫn được đếm trong phễu mở. Phễu mở là số phiên có event đó, không xét bước trước.
+- Phiên qua nửa đêm không bị tách. Ngày, thiết bị và kênh thu hút lần đầu của phiên lấy ở event đầu tiên. Kênh là `source / medium`.
+- "Không rõ" gồm NULL, chuỗi rỗng, `<Other>` và `(not set)`. Các loại này gộp thành một nhóm khi báo cáo và được đếm riêng khi kiểm tra dữ liệu.
+- Đơn hàng cần `transaction_id` rõ ràng. Doanh thu của một đơn tính một lần, lấy ở event sớm nhất. Event mua hàng không có mã được báo riêng.
+- "Phiên có mua" trong `ga4_user_ratio` là phiên có event `purchase`, không đòi đi hết phễu đóng.
 
 Mặc định: kiểm định hai phía, α = 0,05, power 80%. SRM dùng ngưỡng p < 0,001 vì kiểm tra lặp lại nhiều lần.
 
