@@ -323,7 +323,7 @@ def test_funnel_filters(query, title, sentence):
 def test_channel_view_says_what_the_channel_is():
     at = open_page("pheu", theo="Kênh")
     assert any("Kênh ghi ở `traffic_source`" in box.value for box in at.info)
-    assert "không có bảng chéo" in texts(at)
+    assert "ô ghép thiết bị × kênh có số phiên nhưng không có phân phối theo người" in texts(at)
 
 
 def test_bad_funnel_link_falls_back_without_echoing_it():

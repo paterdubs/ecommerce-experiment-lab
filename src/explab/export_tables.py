@@ -275,7 +275,8 @@ TABLES = (
     Table(
         "d_segments",
         "ga4",
-        "Phễu đóng theo thiết bị và theo kênh ghi ở traffic_source (không có bảng chéo)",
+        "Phễu đóng chia một chiều: theo thiết bị hoặc theo kênh ghi ở traffic_source (số phiên "
+        "ghép hai chiều nằm ở ga4/funnel.parquet)",
         _columns(
             "period funnel dimension value step_from_name step_to_name sessions_from sessions_to "
             "n_users rate ci_low ci_high reliable sessions_lost share_of_sessions_from "
@@ -640,6 +641,10 @@ _TABLE_DOCS = {
     ("d_baseline", "scenario"): "Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january",
     ("d_traffic", "scenario"): "Giai đoạn: all (cả kỳ chính), holiday (26/11–31/12), january",
     ("d_baseline", "n"): "Số người, hoặc số phiên khi unit là session",
+    ("d_baseline", "ci_low"): "Cận dưới khoảng tin cậy 95%; dòng theo phiên (unit là session) "
+    "coi các phiên là độc lập nên khoảng hơi hẹp",
+    ("d_baseline", "ci_high"): "Cận trên khoảng tin cậy 95%; dòng theo phiên (unit là session) "
+    "coi các phiên là độc lập nên khoảng hơi hẹp",
     ("d_data_quality", "source"): "Nguồn của số đếm: funnel hoặc bảng kiểm dữ liệu",
     ("d_aa", "method"): "delta_method (tính theo người) hoặc sessions_as_independent",
 }
@@ -692,8 +697,10 @@ def license_text(tables: Sequence[Table]) -> str:
     return f"""# Giấy phép của dữ liệu trong thư mục này
 
 Thư mục này **chỉ chứa số tổng hợp**: số đếm, tỷ lệ, ước lượng và kết quả mô phỏng.
-Không có dòng nào mô tả một người, và không có dữ liệu gốc. Giấy phép được tách theo
-nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
+Không có mã người dùng và không có dữ liệu gốc. Đây là số đếm tổng hợp, nhưng một số
+nhóm chỉ gồm một người (có dòng `users = 1` trong `ga4/step_user_ratio.parquet` và
+`ga4/user_ratio.parquet`). Giấy phép được tách theo nguồn. Giấy phép MIT của mã nguồn
+không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
 
 ## Criteo Uplift v2.1: CC BY-NC-SA 4.0
 

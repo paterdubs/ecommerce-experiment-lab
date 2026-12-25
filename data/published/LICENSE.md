@@ -1,8 +1,10 @@
 # Giấy phép của dữ liệu trong thư mục này
 
 Thư mục này **chỉ chứa số tổng hợp**: số đếm, tỷ lệ, ước lượng và kết quả mô phỏng.
-Không có dòng nào mô tả một người, và không có dữ liệu gốc. Giấy phép được tách theo
-nguồn. Giấy phép MIT của mã nguồn không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
+Không có mã người dùng và không có dữ liệu gốc. Đây là số đếm tổng hợp, nhưng một số
+nhóm chỉ gồm một người (có dòng `users = 1` trong `ga4/step_user_ratio.parquet` và
+`ga4/user_ratio.parquet`). Giấy phép được tách theo nguồn. Giấy phép MIT của mã nguồn
+không áp dụng cho số suy ra từ Criteo, ASOS và GA4.
 
 ## Criteo Uplift v2.1: CC BY-NC-SA 4.0
 

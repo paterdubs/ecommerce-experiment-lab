@@ -2178,13 +2178,13 @@
   "documents": [
     {
       "file": "LICENSE.md",
-      "bytes": 4408,
-      "sha256": "063907740d26461145d3e8f191aebf56bf43c8613189775bb7e7f4d8d854e17f"
+      "bytes": 4568,
+      "sha256": "39f9749c2c4fd35447e22e4b2042aa2ea6ad6421ffae311dcc5c4d69c11b6a54"
     },
     {
       "file": "README.md",
-      "bytes": 44354,
-      "sha256": "68fe357a230b18223790a4dc0829fdd72d40f1cab9a99b06b37facefe747d426"
+      "bytes": 44604,
+      "sha256": "9348c6f5976f7c546d9e03c8e36c3ec662d5fa0b91530ae5d9b0ce405b6769ed"
     }
   ]
 }

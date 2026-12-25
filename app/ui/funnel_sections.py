@@ -67,7 +67,8 @@ def choose_group() -> Group | None:
     else:
         group = None
     small_print(
-        "Chọn theo thiết bị hoặc theo kênh, không cùng lúc: số đã công bố không có bảng chéo."
+        "Chọn theo thiết bị hoặc theo kênh, không cùng lúc: ô ghép thiết bị × kênh có số phiên "
+        "nhưng không có phân phối theo người, nên không tính được khoảng tin cậy."
     )
     return group
 

@@ -139,7 +139,7 @@ docs/           METHODS, design
 | Own formulas in numpy and scipy | Calling statsmodels directly | They have to be validated; statsmodels is only the reference in tests |
 | Computing from per-group sums and cross-products | Loading 14 million rows into memory | No fourth moments, so Lin regression uses classical OLS errors, not sandwich errors |
 | Keeping the λ threshold and reporting segment A as failing, with sensitivity | Loosening the threshold so segment A passes | The headline result is weaker and needs a caveat everywhere |
-| Extracting GA4 aggregates once; app and analysis read files | Querying BigQuery on every use | Only the extracted cuts are available: there is no device by channel table |
+| Extracting GA4 aggregates once; app and analysis read files | Querying BigQuery on every use | The app filters by device or by channel, not both: the device by channel cells have session counts but no per-user distribution, so no confidence interval can be computed for them |
 
 ## Limitations
 
@@ -164,4 +164,4 @@ These datasets come from different companies and are not merged into one story. 
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Peeking on real timestamps | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Funnel, experiment design | **Unverified**: the official page states no data license. This repository holds only aggregates, no user identifiers |
 
-Source code: [MIT](LICENSE). Aggregate tables: [data/published/LICENSE.md](data/published/LICENSE.md). The source authors do not endorse this project.
+The [MIT](LICENSE) license covers the source code. Numbers derived from the datasets, including those in documents and images, follow the license of their source, not MIT. Details by folder: [data/published/](data/published/LICENSE.md), [reports/results/](reports/results/LICENSE.md), [reports/audit/out/](reports/audit/out/LICENSE.md). The source authors do not endorse this project.

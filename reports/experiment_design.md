@@ -4,7 +4,7 @@
 
 ## 1. Vấn đề và thay đổi
 
-Sau khi xem sản phẩm, bước thêm vào giỏ mất nhiều **phiên** (lượt ghé) nhất. Tháng 1, 19,6% phiên xem sản phẩm có thêm giỏ. Dữ liệu **không cho biết vì sao**.
+Sau khi xem sản phẩm, bước thêm vào giỏ mất nhiều **phiên** (lượt ghé) nhất. Vào trang → xem sản phẩm mất nhiều hơn (213.043 so với 40.025 phiên); không chọn vì giả định nhiều lượt ghé không định mua. Tháng 1, 19,6% phiên xem sản phẩm có thêm giỏ. Dữ liệu **không cho biết vì sao**.
 
 - **Giả thuyết của người thiết kế:** có người không thêm giỏ vì chưa thấy ngay nút, giá, kích cỡ, còn hàng.
 - **Thay đổi:** đưa bốn thứ đó lên màn hình đầu của trang sản phẩm, mọi thiết bị, không đổi giá. Trước khi dựng, quan sát vài người dùng thật; họ vướng chỗ khác thì sửa chỗ đó.

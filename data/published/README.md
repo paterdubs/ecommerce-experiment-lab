@@ -572,7 +572,7 @@ Tỷ lệ qua bước theo tuần, kỳ chính.
 
 ## d_segments.csv
 
-Phễu đóng theo thiết bị và theo kênh ghi ở traffic_source (không có bảng chéo).
+Phễu đóng chia một chiều: theo thiết bị hoặc theo kênh ghi ở traffic_source (số phiên ghép hai chiều nằm ở ga4/funnel.parquet).
 
 | Cột | Mô tả |
 |---|---|
@@ -629,8 +629,8 @@ Tỷ lệ nền để lên kế hoạch thử, theo bước vào.
 | `unit` | Đơn vị của tỷ lệ: person (người) hoặc session (phiên) |
 | `n` | Số người, hoặc số phiên khi unit là session |
 | `rate` | Tỷ lệ (0 đến 1) |
-| `ci_low` | Cận dưới khoảng tin cậy 95% |
-| `ci_high` | Cận trên khoảng tin cậy 95% |
+| `ci_low` | Cận dưới khoảng tin cậy 95%; dòng theo phiên (unit là session) coi các phiên là độc lập nên khoảng hơi hẹp |
+| `ci_high` | Cận trên khoảng tin cậy 95%; dòng theo phiên (unit là session) coi các phiên là độc lập nên khoảng hơi hẹp |
 
 ## d_traffic.csv
 

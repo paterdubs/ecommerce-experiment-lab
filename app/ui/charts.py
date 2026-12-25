@@ -135,12 +135,15 @@ def mde_chart(
 def peeking_chart(fixed: list[float], sequential: list[float]) -> go.Figure:
     """Cumulative false alarm rate after each look, two stopping rules."""
     looks = list(range(1, len(fixed) + 1))
+    # With a single look both rules give the same point, so it gets one label and the
+    # name of the 5% line moves to the empty left side.
+    single = len(looks) == 1
     series = (
-        ("Ngưỡng 1,96 mỗi lần", fixed, RUST, "solid", "circle", "bottom"),
-        ("Biên O'Brien-Fleming", sequential, BLUE, "dot", "diamond", "top"),
+        ("Ngưỡng 1,96 mỗi lần", fixed, RUST, "solid", "circle"),
+        ("Biên O'Brien-Fleming", sequential, BLUE, "dot", "diamond"),
     )
     figure = go.Figure()
-    for name, values, color, dash, symbol, anchor in series:
+    for name, values, color, dash, symbol in series:
         percent = [100 * v for v in values]
         figure.add_scatter(
             x=looks,
@@ -151,20 +154,23 @@ def peeking_chart(fixed: list[float], sequential: list[float]) -> go.Figure:
             marker={"size": 8, "color": color, "symbol": symbol},
             hovertemplate=f"{name}<br>sau lần %{{x}}: %{{y:.1f}}%<extra></extra>",
         )
+        if single and values is sequential:
+            continue
+        # Above the end point: both lines arrive from below, so a label underneath hides them.
         figure.add_annotation(
             x=looks[-1],
             y=percent[-1],
             text=f"{num(percent[-1], 1)}%",
             showarrow=False,
-            yanchor=anchor,
+            yanchor="bottom",
             bgcolor="#FBFAF7",
             xanchor="right",
-            yshift=6 if anchor == "bottom" else -6,
+            yshift=6,
         )
     figure.add_hline(y=5, line={"color": MUTED, "width": 1.5, "dash": "dash"})
     figure.add_annotation(
         xref="paper",
-        x=0.3,
+        x=0 if single else 0.3,
         y=5,
         yanchor="top",
         xanchor="left",

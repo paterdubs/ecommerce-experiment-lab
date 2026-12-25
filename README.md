@@ -139,7 +139,7 @@ docs/           METHODS, thiết kế
 | Tự cài công thức bằng numpy, scipy | Gọi thẳng statsmodels | Phải tự kiểm chứng; statsmodels chỉ dùng để đối chiếu trong test |
 | Tính từ tổng và tích chéo của từng nhóm | Nạp 14 triệu dòng vào bộ nhớ | Không có mômen bậc bốn, nên sai số của hồi quy Lin là OLS cổ điển, không phải sandwich |
 | Giữ ngưỡng λ đã đặt, báo đoạn A là không đạt kèm độ nhạy | Nới ngưỡng cho đoạn A qua | Kết luận chính yếu hơn và phải ghi chú ở mọi nơi |
-| Trích số tổng hợp GA4 một lần, web và phân tích đọc file | Truy vấn BigQuery mỗi lần dùng | Chỉ xem được những cách chia đã trích: không có bảng chéo thiết bị với kênh |
+| Trích số tổng hợp GA4 một lần, web và phân tích đọc file | Truy vấn BigQuery mỗi lần dùng | Web chỉ cho chọn thiết bị hoặc kênh: ô ghép thiết bị × kênh có số phiên nhưng không có phân phối theo người, nên không tính được khoảng tin cậy |
 
 ## Hạn chế
 
@@ -164,4 +164,4 @@ docs/           METHODS, thiết kế
 | [ASOS Digital Experiments](https://osf.io/64jsb/). Liu, Cardoso, Couturier, McCoy (2021) | Xem sớm trên mốc thời gian thật | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [GA4 mẫu](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset) | Phễu, thiết kế thí nghiệm | **Chưa xác minh**: trang chính thức không ghi giấy phép dữ liệu. Repo chỉ chứa số tổng hợp, không có mã người dùng |
 
-Mã nguồn: [MIT](LICENSE). Số tổng hợp: [data/published/LICENSE.md](data/published/LICENSE.md). Các tác giả nguồn không bảo trợ hay xác nhận dự án này.
+Giấy phép [MIT](LICENSE) áp cho mã nguồn. Số dẫn xuất từ các bộ dữ liệu, kể cả số trong tài liệu và ảnh, theo giấy phép của nguồn, không theo MIT. Chi tiết theo thư mục: [data/published/](data/published/LICENSE.md), [reports/results/](reports/results/LICENSE.md), [reports/audit/out/](reports/audit/out/LICENSE.md). Các tác giả nguồn không bảo trợ hay xác nhận dự án này.

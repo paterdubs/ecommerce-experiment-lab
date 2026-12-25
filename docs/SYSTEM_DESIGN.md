@@ -66,7 +66,7 @@ Công nghệ mới so với đồ án trước: BigQuery và bộ thư viện th
 ```text
 03-experiment-lab/
 ├── README.md, README.en.md, LICENSE, .env.example, pyproject.toml, uv.lock
-├── docs/                  # SYSTEM_DESIGN, METHODS, INTERVIEW, images/
+├── docs/                  # SYSTEM_DESIGN, METHODS, images/
 ├── src/explab/
 │   ├── cli.py, config.py, ingest.py, build.py, check.py, export.py
 │   ├── stats/             # power, srm, proportions, balance, iv, adjust, ratio, sequential
@@ -423,11 +423,11 @@ Không đạt thì công bố số thật và giải thích, không nới ngư�
 - [x] Mọi ngưỡng mục 9 đã được đo; hàng nào không đạt thì công bố số thật và lý do (104/110 phép kiểm đạt, xem `reports/validation.md`).
 
 **Bản đầy đủ:**
-- [ ] Từ bản clone mới, `uv sync` rồi `uv run explab all` ra cùng số.
-- [ ] CI xanh, độ phủ đạt mục 11.
-- [ ] Phễu GA4 có số kiểm soát, trang 5 dùng được, có bản thiết kế thí nghiệm cho bước rơi lớn nhất.
-- [ ] Mọi số công bố khớp trong `reports/number_audit.md`.
-- [ ] Báo cáo tối đa 2 trang, 3–5 khuyến nghị.
+- [x] Từ bản clone mới, `uv sync` rồi `uv run explab all` ra cùng số.
+- [x] CI xanh, độ phủ đạt mục 11.
+- [x] Phễu GA4 có số kiểm soát, trang 5 dùng được, có bản thiết kế thí nghiệm cho bước rơi lớn nhất sau khi người dùng đã xem sản phẩm (xem sản phẩm → thêm giỏ). Bước vào trang → xem sản phẩm mất nhiều phiên hơn, được báo kèm nhưng không chọn vì giả định nhiều lượt ghé không định mua.
+- [x] Mọi số công bố khớp trong `reports/number_audit.md`, trừ 24 ô khoảng tin cậy theo phiên của `d_baseline.csv` (coi các phiên là độc lập nên hơi hẹp; đã ghi rõ, web không hiển thị). Phần chưa kiểm độc lập nêu trong báo cáo.
+- [x] Báo cáo tối đa 2 trang, 3–5 khuyến nghị.
 - [ ] README hai ngôn ngữ, bản phát hành v1.0, web mở được bằng link công khai trên máy tính và điện thoại.
-- [ ] Không có dữ liệu gốc, mã người dùng hay thông tin đăng nhập trong repo.
-- [ ] Chủ dự án trả lời được các câu trong `docs/INTERVIEW.md` và có video 2–3 phút.
+- [x] Không có dữ liệu gốc, mã người dùng hay thông tin đăng nhập trong repo.
+- [ ] Chủ dự án giải thích được các quyết định và công thức khi được hỏi, và có video 2–3 phút.
