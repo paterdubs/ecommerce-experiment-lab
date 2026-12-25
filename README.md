@@ -4,6 +4,8 @@
 
 Công cụ giúp chuyên viên phân tích sản phẩm quyết định **một thử nghiệm A/B có đáng tin không, có nên tung bản mới không, và cần bao nhiêu người**. Dự án cũng phân tích một phễu mua hàng để chọn bước đáng thử.
 
+**Dùng thử:** https://ecommerce-experiment-lab.streamlit.app (không cần đăng nhập; nếu web đang ngủ, bấm nút đánh thức rồi chờ một chút)
+
 ![Trang kết luận thí nghiệm, mở sẵn với một ví dụ dùng số giả định](docs/images/ket-luan.png)
 
 ## Ba phát hiện

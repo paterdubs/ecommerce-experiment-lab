@@ -4,6 +4,8 @@
 
 A tool that helps a product analyst decide **whether an A/B test can be trusted, whether the new version should ship, and how many users are needed**. The project also analyses a purchase funnel to pick a step worth testing. The web app and the linked reports are in Vietnamese.
 
+**Try it:** https://ecommerce-experiment-lab.streamlit.app (no sign-in; if the app is asleep, press the wake-up button and wait a moment)
+
 ![Verdict page, pre-filled with an example that uses assumed numbers](docs/images/ket-luan.png)
 
 ## Three findings

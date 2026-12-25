@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "explab"
-version = "0.1.0"
+version = "1.0.0"
 description = "Funnel analysis and trustworthy A/B test statistics on public e-commerce and advertising data"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
